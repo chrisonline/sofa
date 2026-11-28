@@ -551,6 +551,10 @@ msgstr "백업"
 msgid "backups."
 msgstr "백업."
 
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Blur episode images"
+msgstr ""
+
 #: apps/web/src/components/titles/title-availability.tsx
 #~ msgid "Buy"
 #~ msgstr ""
@@ -1026,6 +1030,10 @@ msgstr "백업을 삭제하시겠습니까?"
 msgid "Deleted {0, plural, one {# file} other {# files}}, freed {freed}"
 msgstr "{0, plural, other {파일 #개}} 삭제됨, {freed} 공간 확보"
 
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Description hidden to avoid spoilers. Show"
+msgstr ""
+
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Device code expired. Please try again."
 msgstr "기기 코드가 만료되었습니다. 다시 시도해주세요."
@@ -1198,6 +1206,10 @@ msgstr "에피소드 {episodeNumber}"
 #: apps/native/src/components/titles/episode-row.tsx
 msgid "Episode {episodeNumber}, {episodeLabel}"
 msgstr "에피소드 {episodeNumber}, {episodeLabel}"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Episode {epNum}"
+msgstr ""
 
 #: packages/i18n/src/errors.ts
 msgid "Episode not found"
@@ -1479,6 +1491,10 @@ msgstr "예약 백업 설정 업데이트 실패"
 msgid "Failed to update setting"
 msgstr "설정 업데이트 실패"
 
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Failed to update spoiler protection"
+msgstr ""
+
 #: apps/native/src/hooks/use-title-actions.ts
 #: apps/web/src/components/title-card.tsx
 #: apps/web/src/components/titles/use-title-actions.ts
@@ -1619,6 +1635,18 @@ msgstr "시스템 상태"
 #: apps/web/src/components/dashboard/welcome-header.tsx
 msgid "Here's what's happening with your library"
 msgstr "라이브러리의 현황입니다"
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Hide details of unwatched episodes in series you've started. Click an episode to reveal it."
+msgstr ""
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Hide episode descriptions"
+msgstr ""
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Hide episode titles"
+msgstr ""
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "Highest rated"
@@ -3166,6 +3194,10 @@ msgstr "설정 안내"
 msgid "Setup required"
 msgstr "초기 설정 필요"
 
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Show episode {epNum} details"
+msgstr ""
+
 #: apps/native/src/components/ui/expandable-text.tsx
 #: apps/web/src/components/expandable-text.tsx
 msgid "Show less"
@@ -3309,6 +3341,10 @@ msgstr "필모그래피 정렬"
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "Spanish"
 msgstr "스페인어"
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Spoiler protection"
+msgstr ""
 
 #: apps/web/src/components/dashboard/stats-section.tsx
 msgid "Start exploring"
@@ -3595,6 +3631,10 @@ msgstr "예약 백업 토글"
 #: apps/web/src/components/ui/sidebar.tsx
 msgid "Toggle Sidebar"
 msgstr "사이드바 토글"
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Toggle spoiler protection"
+msgstr ""
 
 #: apps/native/src/lib/widgets.ts
 #: packages/i18n/src/date-buckets.ts

@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useSpoilerSettings } from "@/lib/spoilers";
 import { thumbHashToUrl } from "@/lib/thumbhash";
 
 import { useQuickWatchEpisode } from "./use-quick-watch";
@@ -31,7 +32,15 @@ export interface ContinueWatchingItemProps {
 export function ContinueWatchingCard({ item }: { item: ContinueWatchingItemProps }) {
   const { t } = useLingui();
   const { watchEpisode, pendingId } = useQuickWatchEpisode();
-  const stillUrl = item.nextEpisode?.stillPath ?? item.title.backdropPath ?? null;
+  // The next episode is unwatched by definition: under spoiler protection, show the
+  // series backdrop instead of its still, and optionally hide its title.
+  const spoilers = useSpoilerSettings();
+  const isProtected = spoilers.enabled && item.watchedEpisodes > 0;
+  const hideStill = isProtected && spoilers.blurImages;
+  const hideEpisodeName = isProtected && spoilers.hideTitles;
+  const episodeStill = hideStill ? null : item.nextEpisode?.stillPath;
+  const episodeStillHash = hideStill ? null : item.nextEpisode?.stillThumbHash;
+  const stillUrl = episodeStill ?? item.title.backdropPath ?? null;
   const progress = item.totalEpisodes > 0 ? (item.watchedEpisodes / item.totalEpisodes) * 100 : 0;
   const watchedEpisodes = item.watchedEpisodes;
   const totalEpisodes = item.totalEpisodes;
@@ -53,7 +62,7 @@ export function ContinueWatchingCard({ item }: { item: ContinueWatchingItemProps
         <div
           className="bg-muted relative aspect-video overflow-hidden rounded-t-xl"
           style={(() => {
-            const hash = item.nextEpisode?.stillThumbHash ?? item.title.backdropThumbHash;
+            const hash = episodeStillHash ?? item.title.backdropThumbHash;
             const url = thumbHashToUrl(hash);
             return url ? { backgroundImage: `url(${url})`, backgroundSize: "cover" } : undefined;
           })()}
@@ -61,7 +70,7 @@ export function ContinueWatchingCard({ item }: { item: ContinueWatchingItemProps
           {stillUrl ? (
             <img
               src={stillUrl}
-              alt={item.nextEpisode?.name ?? item.title.title}
+              alt={(hideEpisodeName ? null : item.nextEpisode?.name) ?? item.title.title}
               loading="lazy"
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"
@@ -82,7 +91,7 @@ export function ContinueWatchingCard({ item }: { item: ContinueWatchingItemProps
                 <span className="me-0.5 font-mono text-xs text-white/60 [word-spacing:-0.25em]">
                   S{item.nextEpisode.seasonNumber} E{item.nextEpisode.episodeNumber}
                 </span>{" "}
-                {item.nextEpisode.name}
+                {hideEpisodeName ? null : item.nextEpisode.name}
               </p>
             </div>
           )}

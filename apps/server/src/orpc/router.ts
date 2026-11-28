@@ -50,6 +50,8 @@ export const implementedRouter = {
     removeAvatar: account.removeAvatar,
     platforms: account.platforms,
     updatePlatforms: account.updatePlatformsHandler,
+    preferences: account.preferences,
+    updatePreferences: account.updatePreferences,
     integrations: {
       list: account.integrationsList,
       create: account.integrationsCreate,

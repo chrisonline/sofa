@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { useSpoilerSettings } from "@/lib/spoilers";
 import { thumbHashToUrl } from "@/lib/thumbhash";
 import type { UpcomingItem } from "@sofa/api/schemas";
 import { formatLocalDate } from "@sofa/i18n/date-buckets";
@@ -36,6 +37,10 @@ function hasAired(date: string): boolean {
 export function UpcomingRow({ item }: { item: UpcomingItem }) {
   const { t } = useLingui();
   const { watchEpisode, pendingId } = useQuickWatchEpisode();
+  // Upcoming episodes are unwatched; hide their titles for shows the user has started
+  const spoilers = useSpoilerSettings();
+  const hideEpisodeName =
+    spoilers.hideTitles && (item.userStatus === "watching" || item.userStatus === "caught_up");
 
   const quickWatchEpisodeId =
     item.titleType === "tv" && item.episodeId && hasAired(item.date) ? item.episodeId : null;
@@ -62,7 +67,9 @@ export function UpcomingRow({ item }: { item: UpcomingItem }) {
       item.seasonNumber != null && item.episodeNumber != null
         ? `S${item.seasonNumber}E${item.episodeNumber}`
         : null;
-    subtitle = [episodeLabel, item.episodeName].filter(Boolean).join(" \u00b7 ");
+    subtitle = [episodeLabel, hideEpisodeName ? null : item.episodeName]
+      .filter(Boolean)
+      .join(" \u00b7 ");
   }
 
   return (

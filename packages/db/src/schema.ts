@@ -526,6 +526,21 @@ export const importJobs = sqliteTable(
   ],
 );
 
+// ─── User Preferences ───────────────────────────────────────────────
+
+export const userPreferences = sqliteTable("userPreferences", {
+  userId: text("userId")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  spoilerProtection: int("spoilerProtection", { mode: "boolean" }).notNull().default(false),
+  spoilerBlurImages: int("spoilerBlurImages", { mode: "boolean" }).notNull().default(true),
+  spoilerHideOverviews: int("spoilerHideOverviews", { mode: "boolean" }).notNull().default(true),
+  spoilerHideTitles: int("spoilerHideTitles", { mode: "boolean" }).notNull().default(false),
+  updatedAt: int("updatedAt", { mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
 // ─── App Settings ───────────────────────────────────────────────────
 
 export const appSettings = sqliteTable("appSettings", {
