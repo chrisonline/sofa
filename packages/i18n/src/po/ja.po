@@ -3912,6 +3912,10 @@ msgstr ""
 #~ msgid "Watch on {name}"
 #~ msgstr ""
 
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Watched"
+msgstr ""
+
 #: apps/native/src/components/titles/season-accordion.tsx
 #: apps/native/src/lib/title-actions.ts
 #: apps/web/src/components/titles/use-title-actions.ts

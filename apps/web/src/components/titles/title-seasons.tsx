@@ -254,131 +254,116 @@ export function TitleSeasons({
                           title={revealLabel}
                           className="absolute inset-0 flex items-center justify-center bg-black/20 text-white/80 transition-colors hover:bg-black/30 hover:text-white"
                         >
-                          <IconEye aria-hidden={true} className="size-4" />
+                          <IconEye aria-hidden={true} className="size-5" />
                         </button>
                       );
+                      const episodeCode = `E${String(epNum).padStart(2, "0")}`;
+                      const meta = [
+                        ep.airDate ? formatShortDate(ep.airDate) : null,
+                        ep.runtimeMinutes ? `${ep.runtimeMinutes} min` : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ");
+                      const watchLabel = isWatched
+                        ? t`Unmark episode ${epNum}`
+                        : t`Mark episode ${epNum} watched`;
                       return (
                         <div
                           key={ep.id}
-                          className={`border-border/30 border-b transition-colors last:border-b-0 ${isWatched ? "opacity-60" : ""}`}
+                          className="border-border/30 flex flex-col gap-3 border-b p-3 last:border-b-0 sm:flex-row sm:items-start sm:gap-4 sm:p-4"
                         >
-                          {/* Mobile: still banner above episode info */}
-                          {stillPath && (
-                            <div className="bg-muted relative aspect-video w-full overflow-hidden sm:hidden">
+                          {/* Episode still */}
+                          <div className="bg-muted relative aspect-video w-full shrink-0 overflow-hidden rounded-lg ring-1 ring-white/[0.06] sm:w-48 md:w-56">
+                            {stillPath ? (
                               <img
                                 src={stillPath}
                                 alt={stillAlt}
-                                width={600}
-                                height={338}
+                                width={448}
+                                height={252}
                                 loading="lazy"
                                 decoding="async"
-                                className={stillClass}
+                                className={`${stillClass} ${isWatched ? "opacity-50" : ""}`}
                               />
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                              <span className="absolute start-3 bottom-2 font-mono text-[10px] text-white/70">
-                                E{String(ep.episodeNumber).padStart(2, "0")}
-                              </span>
-                              {revealOverlay}
-                            </div>
-                          )}
-                          <div className="flex gap-3 px-4 py-3">
-                            <button
-                              type="button"
-                              aria-label={
-                                isWatched
-                                  ? t`Unmark episode ${epNum}`
-                                  : t`Mark episode ${epNum} watched`
-                              }
-                              onClick={() =>
-                                handleWatchEpisode(
-                                  ep.id,
-                                  season.seasonNumber,
-                                  ep.episodeNumber,
-                                  isWatched,
-                                )
-                              }
-                              disabled={watchingEp === ep.id}
-                              className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border-2 transition-all ${
-                                isWatched
-                                  ? "border-primary bg-primary text-primary-foreground"
-                                  : "border-muted-foreground/40 bg-muted-foreground/5 hover:border-primary/70 hover:bg-primary/10"
-                              }`}
-                            >
-                              {isWatched && (
-                                <motion.div
-                                  initial={{ scale: 0 }}
-                                  animate={{ scale: 1 }}
-                                  transition={{
-                                    type: "spring",
-                                    stiffness: 500,
-                                    damping: 15,
-                                  }}
-                                >
-                                  <IconCheck className="size-3.5" />
-                                </motion.div>
-                              )}
-                            </button>
-                            {/* Desktop: inline thumbnail */}
-                            {stillPath && (
-                              <div className="bg-muted relative hidden h-14 w-24 shrink-0 overflow-hidden rounded-md sm:block">
-                                <img
-                                  src={stillPath}
-                                  alt={stillAlt}
-                                  width={300}
-                                  height={169}
-                                  loading="lazy"
-                                  decoding="async"
-                                  className={stillClass}
+                            ) : (
+                              <div className="from-card via-secondary to-muted flex h-full items-center justify-center bg-gradient-to-br">
+                                <IconDeviceTvOld
+                                  aria-hidden={true}
+                                  className="text-muted-foreground/30 size-7"
                                 />
-                                {revealOverlay}
                               </div>
                             )}
-                            <div className="min-w-0 flex-1">
-                              <p className="text-sm">
-                                {/* Episode number shown inline on desktop, or mobile without still */}
-                                <span
-                                  className={`text-muted-foreground font-mono text-xs ${stillPath ? "hidden sm:inline" : ""}`}
+                            <span className="absolute start-2 bottom-2 rounded bg-black/65 px-1.5 py-0.5 font-mono text-[11px] text-white/90 backdrop-blur-sm">
+                              {episodeCode}
+                            </span>
+                            {isWatched && (
+                              <span className="bg-primary text-primary-foreground absolute end-2 top-2 flex size-6 items-center justify-center rounded-full shadow-md">
+                                <IconCheck aria-hidden={true} className="size-3.5" />
+                              </span>
+                            )}
+                            {revealOverlay}
+                          </div>
+
+                          {/* Episode info */}
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-start justify-between gap-3">
+                              <div className="min-w-0">
+                                <h3
+                                  className={`text-base leading-snug font-medium ${isWatched ? "text-muted-foreground" : ""}`}
                                 >
-                                  E{String(ep.episodeNumber).padStart(2, "0")}
-                                </span>
-                                <span className="hidden sm:inline"> </span>
-                                {hideName ? (
-                                  <button
-                                    type="button"
-                                    onClick={() => revealEpisode(ep.id)}
-                                    title={revealLabel}
-                                    className="text-muted-foreground font-medium italic hover:underline"
-                                  >
-                                    <Trans>Episode {epNum}</Trans>
-                                  </button>
-                                ) : (
-                                  <span className="font-medium">
-                                    {ep.name ?? <Trans>Untitled</Trans>}
-                                  </span>
+                                  {hideName ? (
+                                    <button
+                                      type="button"
+                                      onClick={() => revealEpisode(ep.id)}
+                                      title={revealLabel}
+                                      className="text-muted-foreground italic hover:underline"
+                                    >
+                                      <Trans>Episode {epNum}</Trans>
+                                    </button>
+                                  ) : (
+                                    (ep.name ?? <Trans>Untitled</Trans>)
+                                  )}
+                                </h3>
+                                {meta && (
+                                  <p className="text-muted-foreground mt-1 text-xs">{meta}</p>
                                 )}
-                              </p>
-                              <p className="text-muted-foreground text-xs">
-                                {ep.airDate ? formatShortDate(ep.airDate) : ""}
-                                {ep.airDate && ep.runtimeMinutes ? " · " : ""}
-                                {ep.runtimeMinutes ? `${ep.runtimeMinutes}m` : ""}
-                              </p>
-                              {hideOverview ? (
-                                <button
-                                  type="button"
-                                  onClick={() => revealEpisode(ep.id)}
-                                  className="text-muted-foreground/60 hover:text-muted-foreground mt-1 flex items-center gap-1 text-xs italic"
-                                >
-                                  <IconEye aria-hidden={true} className="size-3" />
-                                  <Trans>Description hidden to avoid spoilers. Show</Trans>
-                                </button>
-                              ) : (
-                                ep.overview && (
-                                  <p className="text-muted-foreground/70 mt-1 line-clamp-2 text-xs leading-relaxed">
-                                    {ep.overview}
-                                  </p>
-                                )
-                              )}
+                              </div>
+                              <Button
+                                variant={isWatched ? "default" : "outline"}
+                                size="lg"
+                                aria-label={watchLabel}
+                                title={watchLabel}
+                                aria-pressed={isWatched}
+                                onClick={() =>
+                                  handleWatchEpisode(
+                                    ep.id,
+                                    season.seasonNumber,
+                                    ep.episodeNumber,
+                                    isWatched,
+                                  )
+                                }
+                                disabled={watchingEp === ep.id}
+                                className="shrink-0 rounded-full px-3"
+                              >
+                                <IconCheck aria-hidden={true} />
+                                <Trans>Watched</Trans>
+                              </Button>
                             </div>
+                            {hideOverview ? (
+                              <button
+                                type="button"
+                                onClick={() => revealEpisode(ep.id)}
+                                className="text-muted-foreground/60 hover:text-muted-foreground mt-2 flex items-center gap-1.5 text-sm italic"
+                              >
+                                <IconEye aria-hidden={true} className="size-3.5" />
+                                <Trans>Description hidden to avoid spoilers. Show</Trans>
+                              </button>
+                            ) : (
+                              ep.overview && (
+                                <p className="text-muted-foreground mt-2 line-clamp-3 text-sm leading-relaxed">
+                                  {ep.overview}
+                                </p>
+                              )
+                            )}
                           </div>
                         </div>
                       );
