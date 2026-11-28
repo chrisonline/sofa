@@ -5,7 +5,6 @@ import {
   getSeasonsByTitleIds,
 } from "@sofa/db/queries/discovery";
 import {
-  getCompletedSeriesCount,
   getEpisodeWatchTotals,
   getLibraryTvTitles,
   getMonthlyEpisodeWatches,
@@ -204,7 +203,14 @@ export function getUserStatistics(userId: string, now = new Date()): UserStatist
   return {
     movies: { watched: movies?.titles ?? 0, watches: movies?.watches ?? 0, minutes: movieMinutes },
     episodes: { watched: eps?.episodes ?? 0, watches: eps?.watches ?? 0, minutes: episodeMinutes },
-    series: { started: eps?.series ?? 0, completed: getCompletedSeriesCount(userId) },
+    // Same rule as the progress page: a show is completed once every aired episode is
+    // watched and it has ended. The stored status usually stays "in_progress" for shows.
+    series: {
+      started: eps?.series ?? 0,
+      completed: getSeriesProgress(userId, localDateString(now)).filter(
+        (s) => s.userStatus === "completed",
+      ).length,
+    },
     ratings: {
       count: ratings?.count ?? 0,
       average: ratings?.average == null ? null : Math.round(ratings.average * 10) / 10,
