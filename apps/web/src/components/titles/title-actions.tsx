@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 
 import { LogWatchDialog } from "./log-watch-dialog";
+import { RefreshTitleButton } from "./refresh-title-button";
 import { StarRating } from "./star-rating";
 import { StatusButton } from "./status-button";
 import { useTitleContext, useTitleUserInfo } from "./title-context";
@@ -43,6 +44,7 @@ export function TitleActions() {
       {titleType === "movie" && <LogWatchDialog titleId={titleId} />}
       <Separator orientation="vertical" className="bg-border/50 mx-0.5 my-auto h-6" />
       <StarRating value={userRating ?? 0} onChange={handleRating} />
+      <RefreshTitleButton titleId={titleId} />
     </div>
   );
 }

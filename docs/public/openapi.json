@@ -2009,6 +2009,59 @@
         }
       }
     },
+    "/titles/{id}/refresh": {
+      "post": {
+        "operationId": "titles.refresh",
+        "summary": "Refresh title metadata",
+        "description": "Re-fetch a title's metadata from TMDB right away, regardless of when it was last updated: details, every season and episode, cast, trailer, availability and recommendations. Waits until the refresh finishes.",
+        "tags": [
+          "Titles"
+        ],
+        "parameters": [
+          {
+            "in": "path",
+            "required": true,
+            "name": "id",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Internal UUIDv7 identifier"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "404": {
+            "description": "Title not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/NotFound"
+                    },
+                    {
+                      "$ref": "#/components/schemas/UndefinedError"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/tracking/watch": {
       "post": {
         "operationId": "tracking.watch",
@@ -5731,6 +5784,7 @@
                     "enum": [
                       "scheduledBackup",
                       "nightlyRefreshLibrary",
+                      "fullRefreshLibrary",
                       "refreshAvailability",
                       "refreshRecommendations",
                       "refreshTvChildren",

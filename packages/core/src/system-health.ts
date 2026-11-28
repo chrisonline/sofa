@@ -59,6 +59,7 @@ export interface SystemHealthData {
 
 const JOB_NAMES = [
   "nightlyRefreshLibrary",
+  "fullRefreshLibrary",
   "refreshAvailability",
   "refreshRecommendations",
   "refreshTvChildren",

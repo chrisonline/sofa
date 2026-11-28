@@ -27,6 +27,7 @@ import {
   imageCacheEnabled,
 } from "@sofa/core/image-cache";
 import {
+  forceRefreshTitle,
   refreshRecommendations,
   refreshTitle,
   refreshTvChildren,
@@ -56,10 +57,19 @@ if (!globalForJobs.cronJobs) {
 }
 const jobs = globalForJobs.cronJobs;
 
-function schedule(name: string, cron: string, handler: () => Promise<void>) {
+/** Jobs that never run on a schedule — only when triggered from System health. */
+const manualJobs = new Set<string>();
+
+function schedule(
+  name: string,
+  cron: string,
+  handler: () => Promise<void>,
+  options: { manual?: boolean } = {},
+) {
+  if (options.manual) manualJobs.add(name);
   jobs.set(
     name,
-    new Cron(cron, { name, protect: true }, async () => {
+    new Cron(cron, { name, protect: true, paused: options.manual ?? false }, async () => {
       log.debug(`Running job: ${name}`);
       const startMs = performance.now();
       const run = startCronRun(name);
@@ -83,11 +93,15 @@ export function getJobSchedules(): {
   pattern: string;
   nextRunAt: string | null;
 }[] {
-  return Array.from(jobs.entries(), ([name, cron]) => ({
-    jobName: name,
-    pattern: cron.getPattern() ?? "",
-    nextRunAt: cron.nextRun()?.toISOString() ?? null,
-  }));
+  return Array.from(jobs.entries(), ([name, cron]) =>
+    manualJobs.has(name)
+      ? { jobName: name, pattern: "", nextRunAt: null }
+      : {
+          jobName: name,
+          pattern: cron.getPattern() ?? "",
+          nextRunAt: cron.nextRun()?.toISOString() ?? null,
+        },
+  );
 }
 
 /** Start a job by name without waiting for it to finish. */
@@ -131,6 +145,22 @@ async function nightlyRefreshLibrary() {
       log.warn(`Failed to refresh title ${id}:`, err);
       markTitleRefreshAttempted(id);
     },
+  );
+}
+
+// Manual only: re-fetch every library title from TMDB regardless of staleness,
+// including all seasons (e.g. after changing TMDB_LANGUAGE)
+async function fullRefreshLibrary() {
+  const libraryIds = getLibraryTitleIds();
+  log.info(`Fully refreshing ${libraryIds.length} library titles`);
+
+  await runIsolated(
+    libraryIds,
+    async (id) => {
+      await forceRefreshTitle(id);
+      await Bun.sleep(RATE_LIMIT_MS);
+    },
+    (id, err) => log.warn(`Failed to refresh title ${id}:`, err),
   );
 }
 
@@ -314,6 +344,8 @@ export function startJobs() {
 
   schedule("scheduledBackup", getBackupCronFromSettings(), scheduledBackupJob);
   schedule("nightlyRefreshLibrary", "0 3 * * *", nightlyRefreshLibrary);
+  // Pattern is a placeholder: the job is paused and only runs when triggered
+  schedule("fullRefreshLibrary", "0 0 1 1 *", fullRefreshLibrary, { manual: true });
   schedule("refreshAvailability", "0 */6 * * *", refreshAvailabilityJob);
   schedule("refreshRecommendations", "0 */12 * * *", refreshRecommendationsJob);
   schedule("refreshTvChildren", "30 */12 * * *", refreshTvChildrenJob);

@@ -1397,6 +1397,10 @@ msgstr "Falha ao limpar cache de imagens"
 msgid "Failed to purge metadata cache"
 msgstr "Falha ao limpar cache de metadados"
 
+#: apps/web/src/components/titles/refresh-title-button.tsx
+msgid "Failed to refresh metadata"
+msgstr ""
+
 #: apps/native/src/components/settings/integration-card.tsx
 #: apps/web/src/components/settings/integration-card.tsx
 msgid "Failed to regenerate {label} URL"
@@ -1534,6 +1538,10 @@ msgstr "Sexta-feira"
 #: apps/web/src/components/library/library-filters.tsx
 #~ msgid "From"
 #~ msgstr "From"
+
+#: apps/web/src/components/settings/system-health-section.tsx
+msgid "Full metadata refresh"
+msgstr ""
 
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
@@ -2071,6 +2079,10 @@ msgstr "Máx"
 #: apps/web/src/components/settings/account-section.tsx
 msgid "Member since {memberSince}"
 msgstr "Membro desde {memberSince}"
+
+#: apps/web/src/components/titles/refresh-title-button.tsx
+msgid "Metadata refreshed"
+msgstr ""
 
 #: apps/native/src/components/library/filter-sheet.tsx
 msgid "Min"
@@ -2760,9 +2772,17 @@ msgstr "Redirecionando…"
 msgid "Refresh"
 msgstr "Atualizar"
 
+#: apps/web/src/components/titles/refresh-title-button.tsx
+msgid "Refresh metadata"
+msgstr ""
+
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Refresh system health"
 msgstr "Atualizar status de saúde do sistema"
+
+#: apps/web/src/components/titles/refresh-title-button.tsx
+msgid "Refreshing metadata…"
+msgstr ""
 
 #: apps/native/src/components/settings/integration-card.tsx
 msgid "Regenerate"

@@ -2,7 +2,7 @@ import { ORPCError } from "@orpc/server";
 
 import { AppErrorCode } from "@sofa/api/errors";
 import { getRecommendationsForTitle } from "@sofa/core/discovery";
-import { getOrFetchTitle } from "@sofa/core/metadata";
+import { forceRefreshTitle, getOrFetchTitle } from "@sofa/core/metadata";
 import { getDisplayStatusesByTitleIds } from "@sofa/core/tracking";
 
 import { os } from "../context";
@@ -25,4 +25,13 @@ export const similar = os.titles.similar.use(authed).handler(({ input, context }
     recs.map((r) => r.id),
   );
   return { recommendations: recs, userStatuses };
+});
+
+export const refresh = os.titles.refresh.use(authed).handler(async ({ input }) => {
+  const result = await forceRefreshTitle(input.id);
+  if (!result)
+    throw new ORPCError("NOT_FOUND", {
+      message: "Title not found",
+      data: { code: AppErrorCode.TITLE_NOT_FOUND },
+    });
 });

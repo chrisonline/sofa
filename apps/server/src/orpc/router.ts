@@ -13,6 +13,7 @@ export const implementedRouter = {
   titles: {
     get: titles.get,
     similar: titles.similar,
+    refresh: titles.refresh,
   },
   tracking: {
     watch: tracking.watch,

@@ -302,9 +302,33 @@ async function fetchTitleByTmdbId(tmdbId: number, type: "movie" | "tv") {
   return row;
 }
 
-export async function refreshTitle(titleId: string) {
+export interface RefreshTitleOptions {
+  /**
+   * Re-fetch everything regardless of freshness: every season (not just the latest ones of a
+   * returning show), plus cast, trailer, availability and recommendations, awaited before
+   * returning. Used by manual refreshes, e.g. after changing TMDB_LANGUAGE.
+   */
+  full?: boolean;
+}
+
+/** In-flight full refreshes keyed by title id — coalesces repeated manual refresh clicks */
+const inflightFullRefreshes = new Map<string, ReturnType<typeof refreshTitle>>();
+
+/** Manually refresh a title's metadata from TMDB, always — no staleness check. */
+export function forceRefreshTitle(titleId: string): ReturnType<typeof refreshTitle> {
+  const inflight = inflightFullRefreshes.get(titleId);
+  if (inflight) return inflight;
+  const promise = refreshTitle(titleId, { full: true }).finally(() => {
+    inflightFullRefreshes.delete(titleId);
+  });
+  inflightFullRefreshes.set(titleId, promise);
+  return promise;
+}
+
+export async function refreshTitle(titleId: string, options: RefreshTitleOptions = {}) {
   const title = getTitleById(titleId);
   if (!title) return null;
+  const full = options.full ?? false;
 
   const now = new Date();
 
@@ -335,11 +359,13 @@ export async function refreshTitle(titleId: string) {
       lastFetchedAt: now,
     });
     upsertGenresTransaction(titleId, show.genres ?? []);
-    const onlySeasons = seasonsToRefresh(
-      show.status ?? null,
-      show.number_of_seasons,
-      getSeasonsForTitle(titleId).map((s) => s.seasonNumber),
-    );
+    const onlySeasons = full
+      ? undefined
+      : seasonsToRefresh(
+          show.status ?? null,
+          show.number_of_seasons,
+          getSeasonsForTitle(titleId).map((s) => s.seasonNumber),
+        );
     await refreshTvChildren(titleId, title.tmdbId, show.number_of_seasons, { onlySeasons });
   }
 
@@ -351,8 +377,22 @@ export async function refreshTitle(titleId: string) {
       updated.backdropPath,
       updated.type as "movie" | "tv",
     ).catch((err) => log.debug("Cache/thumbhash failed:", err));
-    refreshTrailer(updated.id).catch((err) => log.debug("Trailer enrichment failed:", err));
-    refreshCredits(updated.id).catch((err) => log.debug("Credits enrichment failed:", err));
+    const enrichment = [
+      refreshTrailer(updated.id).catch((err) => log.debug("Trailer enrichment failed:", err)),
+      refreshCredits(updated.id).catch((err) => log.debug("Credits enrichment failed:", err)),
+    ];
+    if (full) {
+      enrichment.push(
+        refreshAvailability(updated.id).catch((err) =>
+          log.debug("Availability enrichment failed:", err),
+        ),
+        refreshRecommendations(updated.id).catch((err) =>
+          log.debug("Recommendations enrichment failed:", err),
+        ),
+      );
+      await Promise.all(enrichment);
+      log.info(`Fully refreshed ${updated.type} "${updated.title}" (TMDB ${updated.tmdbId})`);
+    }
   }
   return updated;
 }

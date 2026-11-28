@@ -262,6 +262,7 @@ export const AdminSettingsUpdateInput = z
 const cronJobName = z.enum([
   "scheduledBackup",
   "nightlyRefreshLibrary",
+  "fullRefreshLibrary",
   "refreshAvailability",
   "refreshRecommendations",
   "refreshTvChildren",

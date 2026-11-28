@@ -115,6 +115,25 @@ export const contract = {
       )
       .input(IdParam)
       .output(TitleRecommendationsOutput),
+    refresh: oc
+      .meta(
+        openapi({
+          method: "POST",
+          path: "/titles/{id}/refresh",
+          tags: ["Titles"],
+          summary: "Refresh title metadata",
+          description:
+            "Re-fetch a title's metadata from TMDB right away, regardless of when it was last updated: details, every season and episode, cast, trailer, availability and recommendations. Waits until the refresh finishes.",
+        }),
+      )
+      .input(IdParam)
+      .output(z.void())
+      .errors({
+        NOT_FOUND: {
+          message: "Title not found",
+          data: appErrorData(AppErrorCode.TITLE_NOT_FOUND),
+        },
+      }),
   },
 
   // ─── Tracking ───────────────────────────────────────────────

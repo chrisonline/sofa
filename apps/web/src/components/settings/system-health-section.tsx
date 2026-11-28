@@ -313,6 +313,7 @@ function BackgroundJobsCard({
 
   const JOB_LABELS: Record<string, string> = {
     nightlyRefreshLibrary: t`Library refresh`,
+    fullRefreshLibrary: t`Full metadata refresh`,
     refreshAvailability: t`Availability`,
     refreshRecommendations: t`Recommendations`,
     refreshTvChildren: t`TV episodes`,
