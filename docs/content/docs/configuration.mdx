@@ -126,6 +126,14 @@ When OIDC is enabled, account linking is active by default. If a user logs in vi
 | `false` | `false` | Both login methods available. OIDC users must have a pre-existing account with a matching email. |
 | `false` | `true` | OIDC only, no auto-registration. Admin must create accounts first via the registration toggle. |
 
+## Streaming Region
+
+| Variable       | Default | Description |
+| -------------- | ------- | ----------- |
+| `WATCH_REGION` | `US`    | Country whose streaming providers are shown on title pages and used by the Explore filters, as an ISO 3166-1 code (e.g. `AT`, `DE`, `GB`) |
+
+Streaming availability comes from TMDB (powered by JustWatch) and differs per country. After changing the region, existing titles switch over at the next availability refresh (every 6 hours), or right away when you refresh a title.
+
 ## TMDB Overrides
 
 | Variable              | Default                        | Description                |

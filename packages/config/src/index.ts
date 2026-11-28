@@ -22,7 +22,8 @@ export const TMDB_IMAGE_BASE_URL = process.env.TMDB_IMAGE_BASE_URL || "https://i
 
 // ─── Watch providers ──────────────────────────────────────────
 
-export const WATCH_REGION = process.env.WATCH_REGION || "US";
+/** ISO 3166-1 country whose streaming providers are shown (e.g. "AT", "DE"). */
+export const WATCH_REGION = (process.env.WATCH_REGION?.trim() || "US").toUpperCase();
 
 // ─── Dates ───────────────────────────────────────────────────
 

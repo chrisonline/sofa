@@ -1,17 +1,18 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, inArray, ne } from "drizzle-orm";
 
 import { db } from "../client";
 import { platformTmdbIds, platforms, titleAvailability } from "../schema";
 
+/**
+ * Replace all of a title's offers. Offers from every region are removed, so
+ * switching WATCH_REGION never leaves providers from the old region behind.
+ */
 export function replaceAvailabilityTransaction(
   titleId: string,
-  region: string,
   offers: (typeof titleAvailability.$inferInsert)[],
 ): void {
   db.transaction((tx) => {
-    tx.delete(titleAvailability)
-      .where(and(eq(titleAvailability.titleId, titleId), eq(titleAvailability.region, region)))
-      .run();
+    tx.delete(titleAvailability).where(eq(titleAvailability.titleId, titleId)).run();
 
     if (offers.length > 0) {
       tx.insert(titleAvailability).values(offers).onConflictDoNothing().run();
@@ -79,4 +80,15 @@ export function ensurePlatformForTmdbProvider(
 
     return mapping.platformId;
   });
+}
+
+/** Ids (from `titleIds`) that have stored offers from a region other than `region`. */
+export function getTitleIdsWithOffersOutsideRegion(titleIds: string[], region: string): string[] {
+  if (titleIds.length === 0) return [];
+  return db
+    .selectDistinct({ id: titleAvailability.titleId })
+    .from(titleAvailability)
+    .where(and(inArray(titleAvailability.titleId, titleIds), ne(titleAvailability.region, region)))
+    .all()
+    .map((r) => r.id);
 }
