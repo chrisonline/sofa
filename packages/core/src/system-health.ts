@@ -282,6 +282,7 @@ async function getEnvironmentHealth(): Promise<SystemHealthData["environment"]> 
       { name: "TMDB_API_BASE_URL", value: env("TMDB_API_BASE_URL") },
       { name: "TMDB_IMAGE_BASE_URL", value: env("TMDB_IMAGE_BASE_URL") },
       { name: "WATCH_REGION", value: env("WATCH_REGION") ?? "US" },
+      { name: "FALLBACK_REGIONS", value: env("FALLBACK_REGIONS") ?? "US" },
       // Image cache
       {
         name: "IMAGE_CACHE_ENABLED",

@@ -344,10 +344,11 @@ export async function getTrending(
   return data;
 }
 
-export async function getPopular(type: "movie" | "tv", page = 1) {
+/** `region` (ISO 3166-1) narrows popular movies to those released there; TV has no equivalent. */
+export async function getPopular(type: "movie" | "tv", page = 1, region?: string) {
   if (type === "movie") {
     const { data, error } = await client.GET("/3/movie/popular", {
-      params: { query: { page } },
+      params: { query: { page, ...(region ? { region } : {}) } },
     });
     if (error) throw new Error("TMDB API error: movie/popular");
     return data;

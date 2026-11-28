@@ -190,7 +190,7 @@ export async function getTrendingFeed(
 // ─── Popular ──────────────────────────────────────────────────
 
 export async function getPopularFeed(userId: string, input: { type: MediaType; page: number }) {
-  const data = await getPopular(input.type, input.page);
+  const data = await getPopular(input.type, input.page, WATCH_REGION);
   const baseItems = listResults(data)
     .filter((r) => r.poster_path)
     .map((r) => toBrowseItem(r, input.type));

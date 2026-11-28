@@ -7,6 +7,7 @@ import type { TmdbMovieDetails, TmdbTvDetails, TmdbVideo } from "@sofa/tmdb/clie
 import {
   ensureBrowseTitlesExist,
   extractMovieContentRating,
+  extractMovieReleaseDate,
   extractTvContentRating,
   pickBestTrailer,
 } from "../src/metadata";
@@ -218,6 +219,57 @@ describe("extractTvContentRating", () => {
       },
     } as unknown as TmdbTvDetails;
     expect(extractTvContentRating(show)).toBeNull();
+  });
+});
+
+describe("region-aware metadata", () => {
+  const movie = {
+    release_date: "2024-03-01",
+    release_dates: {
+      results: [
+        {
+          iso_3166_1: "US",
+          release_dates: [
+            { certification: "PG-13", type: 3, release_date: "2024-03-01T00:00:00Z" },
+          ],
+        },
+        {
+          iso_3166_1: "DE",
+          release_dates: [
+            { certification: "", type: 1, release_date: "2024-02-15T00:00:00Z" },
+            { certification: "12", type: 3, release_date: "2024-03-14T00:00:00Z" },
+            { certification: "12", type: 4, release_date: "2024-05-02T00:00:00Z" },
+          ],
+        },
+      ],
+    },
+  } as unknown as TmdbMovieDetails;
+
+  test("movie rating falls back through the region list", () => {
+    expect(extractMovieContentRating(movie, ["AT", "DE", "US"])).toBe("12");
+    expect(extractMovieContentRating(movie, ["AT"])).toBeNull();
+  });
+
+  test("tv rating uses the first region that has one", () => {
+    const show = {
+      content_ratings: {
+        results: [
+          { iso_3166_1: "US", rating: "TV-14" },
+          { iso_3166_1: "AT", rating: "" },
+          { iso_3166_1: "DE", rating: "12" },
+        ],
+      },
+    } as unknown as TmdbTvDetails;
+    expect(extractTvContentRating(show, ["AT", "DE"])).toBe("12");
+    expect(extractTvContentRating(show, ["GB"])).toBeNull();
+  });
+
+  test("release date is the earliest local non-premiere release", () => {
+    expect(extractMovieReleaseDate(movie, ["AT", "DE"])).toBe("2024-03-14");
+  });
+
+  test("release date falls back to the primary release date", () => {
+    expect(extractMovieReleaseDate(movie, ["AT"])).toBe("2024-03-01");
   });
 });
 

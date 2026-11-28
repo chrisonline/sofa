@@ -126,13 +126,18 @@ When OIDC is enabled, account linking is active by default. If a user logs in vi
 | `false` | `false` | Both login methods available. OIDC users must have a pre-existing account with a matching email. |
 | `false` | `true` | OIDC only, no auto-registration. Admin must create accounts first via the registration toggle. |
 
-## Streaming Region
+## Region
 
-| Variable       | Default | Description |
-| -------------- | ------- | ----------- |
-| `WATCH_REGION` | `US`    | Country whose streaming providers are shown on title pages and used by the Explore filters, as an ISO 3166-1 code (e.g. `AT`, `DE`, `GB`) |
+| Variable           | Default | Description |
+| ------------------ | ------- | ----------- |
+| `WATCH_REGION`     | `US`    | Your country, as an ISO 3166-1 code (e.g. `AT`, `DE`, `GB`). Used for streaming providers, age ratings, movie release dates and popular movies |
+| `FALLBACK_REGIONS` | `US`    | Comma-separated countries to use, in order, when TMDB has no age rating or release date for `WATCH_REGION` (e.g. `DE,GB`). Set it empty to use `WATCH_REGION` only |
 
-Streaming availability comes from TMDB (powered by JustWatch) and differs per country. After changing the region, existing titles switch over at the next availability refresh (every 6 hours), or right away when you refresh a title.
+- **Streaming providers** always come from `WATCH_REGION` only; there's no fallback, since another country's providers would be wrong. Availability comes from TMDB (powered by JustWatch). After changing the region, existing titles switch over at the next availability refresh (every 6 hours).
+- **Age ratings** use the first country in `WATCH_REGION`, then `FALLBACK_REGIONS`, that has one. TMDB often lacks ratings for smaller countries, so e.g. `WATCH_REGION=AT` with `FALLBACK_REGIONS=DE` shows German FSK ratings when no Austrian rating exists.
+- **Movie release dates** (used by Upcoming) are the earliest local cinema, digital, physical or TV release in the same countries, falling back to TMDB's primary release date.
+
+Age ratings and release dates of titles already in your library update the next time their metadata is refreshed.
 
 ## TMDB Overrides
 
