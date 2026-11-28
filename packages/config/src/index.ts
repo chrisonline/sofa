@@ -25,6 +25,26 @@ export const TMDB_IMAGE_BASE_URL = process.env.TMDB_IMAGE_BASE_URL || "https://i
 /** ISO 3166-1 country whose streaming providers are shown (e.g. "AT", "DE"). */
 export const WATCH_REGION = (process.env.WATCH_REGION?.trim() || "US").toUpperCase();
 
+const REGION_CODE_RE = /^[A-Z]{2}$/;
+
+/**
+ * Countries to try, in order, for region-specific metadata that is often missing
+ * for smaller countries (age ratings, local release dates): WATCH_REGION first,
+ * then FALLBACK_REGIONS (comma-separated, e.g. "DE,GB"; defaults to "US").
+ */
+export function resolveMetadataRegions(
+  watchRegion: string,
+  fallbackRegions: string | undefined,
+): string[] {
+  const fallbacks = (fallbackRegions ?? "US")
+    .split(",")
+    .map((r) => r.trim().toUpperCase())
+    .filter((r) => REGION_CODE_RE.test(r));
+  return [...new Set([watchRegion, ...fallbacks])];
+}
+
+export const METADATA_REGIONS = resolveMetadataRegions(WATCH_REGION, process.env.FALLBACK_REGIONS);
+
 // ─── Dates ───────────────────────────────────────────────────
 
 /**

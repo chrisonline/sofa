@@ -5,6 +5,7 @@ import type {
   ResolvedTitle,
   Season,
 } from "@sofa/api/schemas";
+import { METADATA_REGIONS } from "@sofa/config";
 import {
   batchUpsertEpisodes,
   ensureBrowseTitlesTransaction,
@@ -112,20 +113,53 @@ export function updateTitleWithArtInvalidation(
   if (backdropPathChanged) deleteOrphanedImage("backdrops", title.backdropPath);
 }
 
-/** @internal */
-export function extractMovieContentRating(movie: TmdbMovieDetails): string | null {
-  const us = movie.release_dates?.results?.find((r) => r.iso_3166_1 === "US");
-  if (!us) return null;
-  for (const rd of us.release_dates ?? []) {
-    if (rd.certification) return rd.certification;
+/** Age rating from the first region in `regions` that has one (WATCH_REGION, then fallbacks). */
+export function extractMovieContentRating(
+  movie: TmdbMovieDetails,
+  regions: readonly string[] = METADATA_REGIONS,
+): string | null {
+  for (const region of regions) {
+    const entry = movie.release_dates?.results?.find((r) => r.iso_3166_1 === region);
+    for (const rd of entry?.release_dates ?? []) {
+      if (rd.certification) return rd.certification;
+    }
   }
   return null;
 }
 
-/** @internal */
-export function extractTvContentRating(show: TmdbTvDetails): string | null {
-  const us = show.content_ratings?.results?.find((r) => r.iso_3166_1 === "US");
-  return us?.rating || null;
+/** Age rating from the first region in `regions` that has one (WATCH_REGION, then fallbacks). */
+export function extractTvContentRating(
+  show: TmdbTvDetails,
+  regions: readonly string[] = METADATA_REGIONS,
+): string | null {
+  for (const region of regions) {
+    const rating = show.content_ratings?.results?.find((r) => r.iso_3166_1 === region)?.rating;
+    if (rating) return rating;
+  }
+  return null;
+}
+
+// TMDB release types: 1 premiere, 2 limited theatrical, 3 theatrical, 4 digital,
+// 5 physical, 6 TV. Premieres (festivals) aren't a release people can watch.
+const LOCAL_RELEASE_TYPES = new Set([2, 3, 4, 5, 6]);
+
+/**
+ * Movie release date for the first region in `regions` that lists one (its earliest
+ * non-premiere release), falling back to TMDB's primary release date.
+ */
+export function extractMovieReleaseDate(
+  movie: TmdbMovieDetails,
+  regions: readonly string[] = METADATA_REGIONS,
+): string | null {
+  for (const region of regions) {
+    const entry = movie.release_dates?.results?.find((r) => r.iso_3166_1 === region);
+    const dates = (entry?.release_dates ?? [])
+      .filter((rd) => rd.release_date && LOCAL_RELEASE_TYPES.has(rd.type))
+      .map((rd) => (rd.release_date ?? "").slice(0, 10))
+      .toSorted();
+    if (dates.length > 0) return dates[0] ?? null;
+  }
+  return movie.release_date || null;
 }
 
 /** Title columns derived from TMDB TV details (everything except lastFetchedAt). */
@@ -199,7 +233,7 @@ async function fetchTitleByTmdbId(tmdbId: number, type: "movie" | "tv") {
           title: movie.title ?? existing.title,
           originalTitle: movie.original_title,
           overview: movie.overview,
-          releaseDate: movie.release_date || null,
+          releaseDate: extractMovieReleaseDate(movie),
           posterPath: movie.poster_path,
           backdropPath: movie.backdrop_path,
           popularity: movie.popularity,
@@ -253,7 +287,7 @@ async function fetchTitleByTmdbId(tmdbId: number, type: "movie" | "tv") {
       title: movie.title ?? "",
       originalTitle: movie.original_title,
       overview: movie.overview,
-      releaseDate: movie.release_date || null,
+      releaseDate: extractMovieReleaseDate(movie),
       posterPath: movie.poster_path,
       backdropPath: movie.backdrop_path,
       popularity: movie.popularity,
@@ -338,7 +372,7 @@ export async function refreshTitle(titleId: string, options: RefreshTitleOptions
       title: movie.title,
       originalTitle: movie.original_title,
       overview: movie.overview,
-      releaseDate: movie.release_date || null,
+      releaseDate: extractMovieReleaseDate(movie),
       posterPath: movie.poster_path,
       backdropPath: movie.backdrop_path,
       popularity: movie.popularity,
@@ -826,7 +860,7 @@ export async function getOrFetchTitle(
         title: movie.title,
         originalTitle: movie.original_title,
         overview: movie.overview,
-        releaseDate: movie.release_date || null,
+        releaseDate: extractMovieReleaseDate(movie),
         posterPath: movie.poster_path,
         backdropPath: movie.backdrop_path,
         popularity: movie.popularity,
