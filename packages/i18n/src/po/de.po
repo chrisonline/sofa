@@ -128,7 +128,7 @@ msgstr "{0, plural, one {# Titel} other {# Titel}}"
 #~ msgid "{0}/{1} episodes"
 #~ msgstr "{0}/{1} episodes"
 
-#: apps/web/src/components/stats/monthly-activity-chart.tsx
+#: apps/web/src/components/stats/activity-bar-chart.tsx
 msgid "{activeEpisodes, plural, one {# episode} other {# episodes}}, {activeMovies, plural, one {# movie} other {# movies}}"
 msgstr "{activeEpisodes, plural, one {# Folge} other {# Folgen}}, {activeMovies, plural, one {# Film} other {# Filme}}"
 
@@ -377,6 +377,10 @@ msgstr "Kontomenü"
 msgid "Actions"
 msgstr "Aktionen"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Activity"
+msgstr "Verlauf"
+
 #: apps/native/src/app/person/[id].tsx
 #: apps/native/src/components/search/recently-viewed-row-content.tsx
 #: apps/web/src/components/people/person-hero.tsx
@@ -484,6 +488,10 @@ msgstr "Alle Anbieter"
 #: apps/web/src/components/dashboard/stats-section.tsx
 msgid "All statistics"
 msgstr "Alle Statistiken"
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "All time"
+msgstr "Gesamt"
 
 #: apps/web/src/components/settings/registration-section.tsx
 msgid "Allow new users to create accounts"
@@ -657,6 +665,10 @@ msgstr "Einspielergebnis"
 #: apps/web/src/components/titles/title-availability.tsx
 msgid "Buy or Rent"
 msgstr ""
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "By weekday"
+msgstr "Nach Wochentag"
 
 #: apps/web/src/components/settings/danger-section.tsx
 msgid "Cache management"
@@ -1339,7 +1351,7 @@ msgstr "Episode als gesehen markiert"
 
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
-#: apps/web/src/components/stats/monthly-activity-chart.tsx
+#: apps/web/src/components/stats/activity-bar-chart.tsx
 #: apps/web/src/components/titles/title-seasons.tsx
 #: apps/web/src/routes/_app/stats.tsx
 msgid "Episodes"
@@ -1386,8 +1398,8 @@ msgid "Every {n}h"
 msgstr "Alle {n}h"
 
 #: apps/web/src/routes/_app/stats.tsx
-msgid "Everything you've watched, all time."
-msgstr "Alles, was du je gesehen hast."
+#~ msgid "Everything you've watched, all time."
+#~ msgstr "Alles, was du je gesehen hast."
 
 #: apps/web/src/routes/_app/history.tsx
 msgid "Everything you've watched, newest first."
@@ -1886,6 +1898,10 @@ msgstr "{importedCount} Einträge aus Sofa-Export importiert"
 msgid "Importing from {source}"
 msgstr "Importiere von {source}"
 
+#: apps/web/src/components/stats/top-actors-list.tsx
+msgid "in {count, plural, one {# title} other {# titles}}"
+msgstr "in {count, plural, one {# Titel} other {# Titeln}}"
+
 #: apps/native/src/app/(tabs)/(home)/index.tsx
 #~ msgid "In library"
 #~ msgstr ""
@@ -2001,6 +2017,10 @@ msgstr "letzte <0/>"
 #: apps/web/src/routes/_app/stats.tsx
 msgid "Last 12 months"
 msgstr "Letzte 12 Monate"
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Last 30 days"
+msgstr "Letzte 30 Tage"
 
 #: apps/web/src/components/settings/integration-card.tsx
 #~ msgid "Last event {0}"
@@ -2258,8 +2278,8 @@ msgid "Monday"
 msgstr "Montag"
 
 #: apps/web/src/components/stats/monthly-activity-chart.tsx
-msgid "Month"
-msgstr "Monat"
+#~ msgid "Month"
+#~ msgstr "Monat"
 
 #: apps/web/src/components/ui/breadcrumb.tsx
 msgid "More"
@@ -2281,9 +2301,17 @@ msgstr "Mehr Seiten"
 msgid "More Settings"
 msgstr "Weitere Einstellungen"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Most active day"
+msgstr "Aktivster Tag"
+
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "Most popular"
 msgstr "Beliebteste"
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Most watched actors"
+msgstr "Meistgesehene Schauspieler"
 
 #: apps/web/src/routes/_app/stats.tsx
 msgid "Most watched series"
@@ -2312,7 +2340,7 @@ msgstr "Film"
 #: apps/web/src/components/people/filmography-grid.tsx
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
-#: apps/web/src/components/stats/monthly-activity-chart.tsx
+#: apps/web/src/components/stats/activity-bar-chart.tsx
 #: apps/web/src/routes/_app/history.tsx
 #: apps/web/src/routes/_app/stats.tsx
 #: apps/web/src/routes/_app/upcoming.tsx
@@ -2675,6 +2703,10 @@ msgstr "Füge die obige Radarr-URL in das Feld \"List URL\" ein"
 #: apps/web/src/components/settings/integration-configs.tsx
 msgid "Paste the Sonarr URL above into the List URL field"
 msgstr "Füge die obige Sonarr-URL in das Feld \"List URL\" ein"
+
+#: apps/web/src/components/stats/activity-bar-chart.tsx
+msgid "Period"
+msgstr "Zeitraum"
 
 #: apps/web/src/components/settings/update-check-section.tsx
 msgid "Periodically check GitHub for new Sofa releases"
@@ -3688,6 +3720,10 @@ msgstr "Dies kann bei großen Bibliotheken einige Minuten dauern. Bitte schließ
 msgid "this month"
 msgstr "diesen Monat"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "This month"
+msgstr "Dieser Monat"
+
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
 msgid "This Month"
@@ -3759,6 +3795,10 @@ msgstr "Dadurch wird deine gesamte Datenbank durch die hochgeladene Datei ersetz
 msgid "this year"
 msgstr "dieses Jahr"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "This year"
+msgstr "Dieses Jahr"
+
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
 msgid "This Year"
@@ -3771,6 +3811,10 @@ msgstr "Donnerstag"
 #: apps/web/src/components/titles/log-watch-dialog.tsx
 msgid "Time (optional)"
 msgstr ""
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Time frame"
+msgstr "Zeitraum"
 
 #: apps/web/src/components/settings/backup-schedule-section.tsx
 msgid "Time:"
@@ -4143,11 +4187,15 @@ msgstr ""
 msgid "Watch some episodes to see your top series."
 msgstr "Schau ein paar Folgen, um deine Top-Serien zu sehen."
 
+#: apps/web/src/components/stats/top-actors-list.tsx
+msgid "Watch something to see the actors you see most."
+msgstr "Schau etwas, um zu sehen, welche Schauspieler du am häufigsten siehst."
+
 #: apps/web/src/components/stats/genre-bars.tsx
 msgid "Watch something to see your favorite genres."
 msgstr "Schau etwas, um deine Lieblingsgenres zu sehen."
 
-#: apps/web/src/components/stats/monthly-activity-chart.tsx
+#: apps/web/src/components/stats/activity-bar-chart.tsx
 #: apps/web/src/routes/_app/stats.tsx
 msgid "Watch time"
 msgstr "Zeit geschaut"
@@ -4183,9 +4231,17 @@ msgstr "S{seasonNum} E{epNum} als gesehen markiert"
 msgid "Watched S{sNum} E{eNum}"
 msgstr "S{sNum} E{eNum} als gesehen markiert"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Watches over time"
+msgstr "Gesehen im Zeitverlauf"
+
 #: apps/web/src/components/stats/monthly-activity-chart.tsx
-msgid "Watches per month"
-msgstr "Gesehen pro Monat"
+#~ msgid "Watches per month"
+#~ msgstr "Gesehen pro Monat"
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Watches per weekday"
+msgstr "Gesehen pro Wochentag"
 
 #: apps/native/src/app/(tabs)/(home)/upcoming.tsx
 #: apps/native/src/app/(tabs)/(library)/index.tsx
@@ -4243,6 +4299,10 @@ msgstr "Willkommen zurück, {name}"
 msgid "What do you watch on?"
 msgstr "Worauf schaust du?"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "What you've watched and when."
+msgstr "Was du gesehen hast und wann."
+
 #: apps/native/src/app/title/[id].tsx
 #: apps/web/src/components/titles/title-availability.tsx
 msgid "Where to Watch"
@@ -4276,6 +4336,10 @@ msgstr "Jahr"
 #: packages/i18n/src/date-buckets.ts
 msgid "Yesterday"
 msgstr ""
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "You watch the most on {busiestDay}."
+msgstr "Am meisten schaust du am {busiestDay}."
 
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 msgid "You'll be signed out to change the server URL."

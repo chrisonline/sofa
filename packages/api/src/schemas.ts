@@ -694,29 +694,65 @@ const watchTotalsSchema = z.object({
   minutes: z.number().describe("Total runtime of all watches in minutes"),
 });
 
+export const StatisticsInput = z
+  .object({
+    period: z
+      .enum(["all", "last12months", "thisYear", "thisMonth", "last30days", "year"])
+      .default("all")
+      .describe(
+        "Time frame: all time, the last 12 months, this calendar year, this month, the last 30 days, or a given year",
+      ),
+    year: z.coerce
+      .number()
+      .int()
+      .min(1900)
+      .max(3000)
+      .optional()
+      .describe('Calendar year when period is "year"'),
+  })
+  .meta({ description: "Time frame for the statistics" });
+
+const activityCountsSchema = {
+  movies: z.number().describe("Movie watches"),
+  episodes: z.number().describe("Episode watches"),
+  minutes: z.number().describe("Watch time in minutes"),
+};
+
 export const UserStatisticsOutput = z
   .object({
+    period: StatisticsInput.shape.period.unwrap(),
+    year: z.number().nullable().describe('Selected year when period is "year"'),
+    from: z.string().nullable().describe("Start of the time frame (ISO date); null for all time"),
+    to: z.string().describe("End of the time frame (ISO date, exclusive)"),
+    availableYears: z.array(z.number()).describe("Years with any watches, newest first"),
     movies: watchTotalsSchema.describe("Movie watch totals"),
     episodes: watchTotalsSchema.describe("Episode watch totals"),
     series: z.object({
-      started: z.number().describe("Shows with at least one watched episode"),
-      completed: z.number().describe("Shows marked completed"),
+      started: z.number().describe("Shows with a watched episode in the time frame"),
+      completed: z.number().describe("Shows completed, by their last watched episode"),
     }),
     ratings: z.object({
-      count: z.number().describe("Number of rated titles"),
+      count: z.number().describe("Number of ratings given"),
       average: z.number().nullable().describe("Average rating in stars (1-5)"),
     }),
     totalMinutes: z.number().describe("Total watch time in minutes"),
-    monthly: z
+    granularity: z.enum(["day", "month", "year"]).describe("Size of each activity bucket"),
+    activity: z
       .array(
         z.object({
-          month: z.string().describe("Calendar month (YYYY-MM)"),
-          movies: z.number().describe("Movie watches"),
-          episodes: z.number().describe("Episode watches"),
-          minutes: z.number().describe("Watch time in minutes"),
+          bucket: z.string().describe('Day, month or year ("YYYY-MM-DD", "YYYY-MM", "YYYY")'),
+          ...activityCountsSchema,
         }),
       )
-      .describe("Activity for the last 12 months, oldest first"),
+      .describe("Watch activity over the time frame, oldest first"),
+    weekdays: z
+      .array(
+        z.object({
+          weekday: z.number().describe("ISO weekday: 1 = Monday … 7 = Sunday"),
+          ...activityCountsSchema,
+        }),
+      )
+      .describe("Watch activity per weekday, Monday first"),
     topGenres: z
       .array(z.object({ name: z.string(), count: z.number().describe("Watched titles") }))
       .describe("Most watched genres"),
@@ -732,6 +768,17 @@ export const UserStatisticsOutput = z
         }),
       )
       .describe("Shows with the most watched episodes"),
+    topActors: z
+      .array(
+        z.object({
+          id: z.string().describe("Person ID"),
+          name: z.string(),
+          profilePath: z.string().nullable().describe("Profile photo URL"),
+          profileThumbHash: z.string().nullable(),
+          count: z.number().describe("Watched titles with this actor in the main cast"),
+        }),
+      )
+      .describe("Actors seen most often"),
   })
   .meta({ description: "The user's watch statistics" });
 

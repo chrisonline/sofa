@@ -2489,9 +2489,42 @@
       "get": {
         "operationId": "tracking.statistics",
         "summary": "Get watch statistics overview",
-        "description": "Fetch the user's all-time watch statistics: totals, watch time, monthly activity for the last 12 months, top genres and most watched shows.",
+        "description": "Fetch the user's watch statistics for a time frame: totals, watch time, activity over time and by weekday, top genres, most watched shows and actors.",
         "tags": [
           "Tracking"
+        ],
+        "parameters": [
+          {
+            "in": "query",
+            "name": "period",
+            "schema": {
+              "default": "all",
+              "description": "Time frame: all time, the last 12 months, this calendar year, this month, the last 30 days, or a given year",
+              "type": "string",
+              "enum": [
+                "all",
+                "last12months",
+                "thisYear",
+                "thisMonth",
+                "last30days",
+                "year"
+              ]
+            },
+            "allowEmptyValue": true,
+            "allowReserved": true
+          },
+          {
+            "in": "query",
+            "name": "year",
+            "schema": {
+              "description": "Calendar year when period is \"year\"",
+              "type": "integer",
+              "minimum": 1900,
+              "maximum": 3000
+            },
+            "allowEmptyValue": true,
+            "allowReserved": true
+          }
         ],
         "responses": {
           "200": {
@@ -2501,6 +2534,42 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "period": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "last12months",
+                        "thisYear",
+                        "thisMonth",
+                        "last30days",
+                        "year"
+                      ]
+                    },
+                    "year": {
+                      "description": "Selected year when period is \"year\"",
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "from": {
+                      "description": "Start of the time frame (ISO date); null for all time",
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "to": {
+                      "type": "string",
+                      "description": "End of the time frame (ISO date, exclusive)"
+                    },
+                    "availableYears": {
+                      "type": "array",
+                      "items": {
+                        "type": "number"
+                      },
+                      "description": "Years with any watches, newest first"
+                    },
                     "movies": {
                       "type": "object",
                       "properties": {
@@ -2554,11 +2623,11 @@
                       "properties": {
                         "started": {
                           "type": "number",
-                          "description": "Shows with at least one watched episode"
+                          "description": "Shows with a watched episode in the time frame"
                         },
                         "completed": {
                           "type": "number",
-                          "description": "Shows marked completed"
+                          "description": "Shows completed, by their last watched episode"
                         }
                       },
                       "required": [
@@ -2572,7 +2641,7 @@
                       "properties": {
                         "count": {
                           "type": "number",
-                          "description": "Number of rated titles"
+                          "description": "Number of ratings given"
                         },
                         "average": {
                           "description": "Average rating in stars (1-5)",
@@ -2592,14 +2661,23 @@
                       "type": "number",
                       "description": "Total watch time in minutes"
                     },
-                    "monthly": {
+                    "granularity": {
+                      "type": "string",
+                      "enum": [
+                        "day",
+                        "month",
+                        "year"
+                      ],
+                      "description": "Size of each activity bucket"
+                    },
+                    "activity": {
                       "type": "array",
                       "items": {
                         "type": "object",
                         "properties": {
-                          "month": {
+                          "bucket": {
                             "type": "string",
-                            "description": "Calendar month (YYYY-MM)"
+                            "description": "Day, month or year (\"YYYY-MM-DD\", \"YYYY-MM\", \"YYYY\")"
                           },
                           "movies": {
                             "type": "number",
@@ -2615,14 +2693,46 @@
                           }
                         },
                         "required": [
-                          "month",
+                          "bucket",
                           "movies",
                           "episodes",
                           "minutes"
                         ],
                         "additionalProperties": false
                       },
-                      "description": "Activity for the last 12 months, oldest first"
+                      "description": "Watch activity over the time frame, oldest first"
+                    },
+                    "weekdays": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "weekday": {
+                            "type": "number",
+                            "description": "ISO weekday: 1 = Monday … 7 = Sunday"
+                          },
+                          "movies": {
+                            "type": "number",
+                            "description": "Movie watches"
+                          },
+                          "episodes": {
+                            "type": "number",
+                            "description": "Episode watches"
+                          },
+                          "minutes": {
+                            "type": "number",
+                            "description": "Watch time in minutes"
+                          }
+                        },
+                        "required": [
+                          "weekday",
+                          "movies",
+                          "episodes",
+                          "minutes"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Watch activity per weekday, Monday first"
                     },
                     "topGenres": {
                       "type": "array",
@@ -2689,17 +2799,66 @@
                         "additionalProperties": false
                       },
                       "description": "Shows with the most watched episodes"
+                    },
+                    "topActors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Person ID"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "profilePath": {
+                            "description": "Profile photo URL",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "profileThumbHash": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "count": {
+                            "type": "number",
+                            "description": "Watched titles with this actor in the main cast"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "profilePath",
+                          "profileThumbHash",
+                          "count"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Actors seen most often"
                     }
                   },
                   "required": [
+                    "period",
+                    "year",
+                    "from",
+                    "to",
+                    "availableYears",
                     "movies",
                     "episodes",
                     "series",
                     "ratings",
                     "totalMinutes",
-                    "monthly",
+                    "granularity",
+                    "activity",
+                    "weekdays",
                     "topGenres",
-                    "topSeries"
+                    "topSeries",
+                    "topActors"
                   ],
                   "additionalProperties": false,
                   "description": "The user's watch statistics"

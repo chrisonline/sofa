@@ -169,10 +169,13 @@ export const logWatch = os.tracking.logWatch.use(authed).handler(({ input, conte
   }
 });
 
-export const statistics = os.tracking.statistics.use(authed).handler(({ context }) => {
-  const result = getUserStatistics(context.user.id);
+export const statistics = os.tracking.statistics.use(authed).handler(({ input, context }) => {
+  const result = getUserStatistics(context.user.id, { period: input.period, year: input.year });
   for (const series of result.topSeries) {
     series.posterPath = tmdbImageUrl(series.posterPath, "posters");
+  }
+  for (const actor of result.topActors) {
+    actor.profilePath = tmdbImageUrl(actor.profilePath, "profiles");
   }
   return result;
 });

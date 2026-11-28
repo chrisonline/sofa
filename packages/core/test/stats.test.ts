@@ -1,6 +1,14 @@
 import { beforeEach, describe, expect, test } from "vitest";
 
-import { episodes, genres, titleGenres, titles } from "@sofa/db/schema";
+import {
+  episodes,
+  genres,
+  persons,
+  titleCast,
+  titleGenres,
+  titles,
+  userRatings,
+} from "@sofa/db/schema";
 import {
   clearAllTables,
   eq,
@@ -91,6 +99,10 @@ describe("getUserStatistics", () => {
     insertMovieWatch(USER, "m-1", new Date(2026, 5, 2));
     insertMovieWatch(USER, "m-1", new Date(2026, 4, 2)); // rewatch
     insertRating(USER, "m-1", 4);
+    testDb
+      .update(userRatings)
+      .set({ ratedAt: new Date(2026, 5, 3) })
+      .run();
 
     const { episodeIds } = insertTvShow("tv-1", 11, 1, 3, {
       title: "Show",
@@ -105,7 +117,24 @@ describe("getUserStatistics", () => {
     testDb.insert(titleGenres).values({ titleId: "m-1", genreId: 18 }).run();
     testDb.insert(titleGenres).values({ titleId: "tv-1", genreId: 18 }).run();
 
-    const stats = getUserStatistics(USER, now);
+    // A main-cast actor in both titles, and a guest (billed 15th) in one
+    testDb
+      .insert(persons)
+      .values([
+        { id: "p-1", tmdbId: 1, name: "Lead" },
+        { id: "p-2", tmdbId: 2, name: "Guest" },
+      ])
+      .run();
+    testDb
+      .insert(titleCast)
+      .values([
+        { titleId: "m-1", personId: "p-1", displayOrder: 0 },
+        { titleId: "tv-1", personId: "p-1", displayOrder: 1 },
+        { titleId: "tv-1", personId: "p-2", displayOrder: 15 },
+      ])
+      .run();
+
+    const stats = getUserStatistics(USER, { period: "last12months", now });
 
     expect(stats.movies).toEqual({ watched: 1, watches: 2, minutes: 240 });
     expect(stats.episodes).toEqual({ watched: 3, watches: 3, minutes: 135 });
@@ -115,10 +144,65 @@ describe("getUserStatistics", () => {
     expect(stats.topGenres).toEqual([{ name: "Drama", count: 2 }]);
     expect(stats.topSeries[0]).toMatchObject({ id: "tv-1", episodes: 3, minutes: 135 });
 
-    expect(stats.monthly).toHaveLength(12);
-    const june = stats.monthly.at(-1);
-    expect(june).toEqual({ month: "2026-06", movies: 1, episodes: 3, minutes: 255 });
-    expect(stats.monthly.at(-2)).toMatchObject({ month: "2026-05", movies: 1, episodes: 0 });
+    expect(stats.topActors).toEqual([expect.objectContaining({ id: "p-1", count: 2 })]);
+
+    expect(stats.granularity).toBe("month");
+    expect(stats.activity).toHaveLength(12);
+    expect(stats.activity.at(-1)).toEqual({
+      bucket: "2026-06",
+      movies: 1,
+      episodes: 3,
+      minutes: 255,
+    });
+    expect(stats.activity.at(-2)).toMatchObject({ bucket: "2026-05", movies: 1, episodes: 0 });
+
+    // 2026-06-02 is a Tuesday, 2026-05-02 a Saturday, 2026-06-10 a Wednesday
+    expect(stats.weekdays.map((w) => w.movies + w.episodes)).toEqual([0, 1, 3, 0, 0, 1, 0]);
+    expect(stats.availableYears).toEqual([2026]);
+  });
+
+  test("this month only counts this month, by day", () => {
+    insertTitle({ id: "m-1", tmdbId: 10, type: "movie" });
+    insertMovieWatch(USER, "m-1", new Date(2026, 5, 2));
+    insertMovieWatch(USER, "m-1", new Date(2026, 4, 2));
+
+    const stats = getUserStatistics(USER, { period: "thisMonth", now: new Date(2026, 5, 15) });
+
+    expect(stats.movies.watches).toBe(1);
+    expect(stats.granularity).toBe("day");
+    expect(stats.activity).toHaveLength(30);
+    expect(stats.activity[1]).toMatchObject({ bucket: "2026-06-02", movies: 1 });
+  });
+
+  test("a past year is covered month by month", () => {
+    insertTitle({ id: "m-1", tmdbId: 10, type: "movie" });
+    insertMovieWatch(USER, "m-1", new Date(2024, 2, 5));
+    insertMovieWatch(USER, "m-1", new Date(2026, 2, 5));
+
+    const stats = getUserStatistics(USER, {
+      period: "year",
+      year: 2024,
+      now: new Date(2026, 5, 15),
+    });
+
+    expect(stats.movies.watches).toBe(1);
+    expect(stats.activity.map((a) => a.bucket)).toEqual(
+      Array.from({ length: 12 }, (_, i) => `2024-${String(i + 1).padStart(2, "0")}`),
+    );
+    expect(stats.availableYears).toEqual([2026, 2024]);
+  });
+
+  test("all time switches to years for long histories", () => {
+    insertTitle({ id: "m-1", tmdbId: 10, type: "movie" });
+    insertMovieWatch(USER, "m-1", new Date(2022, 2, 5));
+    insertMovieWatch(USER, "m-1", new Date(2026, 2, 5));
+
+    const stats = getUserStatistics(USER, { period: "all", now: new Date(2026, 5, 15) });
+
+    expect(stats.granularity).toBe("year");
+    expect(stats.activity.map((a) => a.bucket)).toEqual(["2022", "2023", "2024", "2025", "2026"]);
+    expect(stats.movies.watches).toBe(2);
+    expect(stats.from).toBeNull();
   });
 
   test("a fully watched, ended show counts as completed even if stored as in progress", () => {
@@ -140,11 +224,13 @@ describe("getUserStatistics", () => {
     expect(getUserStatistics(USER).series).toEqual({ started: 2, completed: 1 });
   });
 
-  test("an empty account has zero totals and 12 empty months", () => {
-    const stats = getUserStatistics(USER, new Date(2026, 0, 10));
+  test("an empty account has zero totals and empty buckets", () => {
+    const stats = getUserStatistics(USER, { now: new Date(2026, 0, 10) });
     expect(stats.totalMinutes).toBe(0);
     expect(stats.ratings.average).toBeNull();
-    expect(stats.monthly.every((m) => m.movies === 0 && m.episodes === 0)).toBe(true);
+    expect(stats.activity.length).toBeGreaterThan(0);
+    expect(stats.activity.every((m) => m.movies === 0 && m.episodes === 0)).toBe(true);
+    expect(stats.availableYears).toEqual([]);
   });
 });
 
