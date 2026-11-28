@@ -14,6 +14,7 @@ import type { ReactNode } from "react";
 import { ExpandableText } from "@/components/expandable-text";
 import { TmdbLogo } from "@/components/tmdb-logo";
 import { thumbHashToUrl } from "@/lib/thumbhash";
+import { useTitleStatusLabel } from "@/lib/title-status";
 import type { ColorPalette, ResolvedTitle } from "@sofa/api/schemas";
 
 import { GenreCollapse } from "./genre-collapse";
@@ -31,6 +32,7 @@ export function TitleHero({
   children?: ReactNode;
 }) {
   const { t } = useLingui();
+  const statusLabel = useTitleStatusLabel();
   const dateStr = title.releaseDate ?? title.firstAirDate;
   const year = dateStr?.slice(0, 4);
   const palette = title.colorPalette;
@@ -169,7 +171,7 @@ export function TitleHero({
                 !(title.type === "tv" && title.status === "Returning Series") && (
                   <span className="inline-flex items-center gap-1">
                     <StatusIcon status={title.status} />
-                    {title.status}
+                    {statusLabel(title.status)}
                   </span>
                 )}
               <a

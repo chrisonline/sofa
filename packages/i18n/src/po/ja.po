@@ -555,6 +555,10 @@ msgstr "件のバックアップ。"
 msgid "Blur episode images"
 msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Box office"
+msgstr ""
+
 #: apps/web/src/components/titles/title-availability.tsx
 #~ msgid "Buy"
 #~ msgstr ""
@@ -596,6 +600,10 @@ msgstr "キャンセル"
 #: apps/web/src/components/settings/account-section.tsx
 msgid "Cancel editing"
 msgstr "編集をキャンセル"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Canceled"
+msgstr ""
 
 #: apps/native/src/app/title/[id].tsx
 #: apps/web/src/components/titles/cast-carousel.tsx
@@ -1034,6 +1042,10 @@ msgstr "{0, plural, other {# ファイル}}を削除し、{freed}を解放しま
 msgid "Description hidden to avoid spoilers. Show"
 msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Details"
+msgstr ""
+
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Device code expired. Please try again."
 msgstr "デバイスコードの有効期限が切れました。再試行してください。"
@@ -1160,6 +1172,10 @@ msgstr "<0>Playback Stop</0>通知タイプを有効にしてください"
 #: apps/web/src/components/settings/integration-configs.tsx
 msgid "Enable the <0>Playback</0> event category"
 msgstr "<0>Playback</0>イベントカテゴリを有効にしてください"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Ended"
+msgstr ""
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "English"
@@ -1774,6 +1790,10 @@ msgstr "{source}からインポート中"
 #: apps/web/src/components/dashboard/stats-display.tsx
 msgid "In Library"
 msgstr "ライブラリ内"
+
+#: apps/web/src/lib/title-status.ts
+msgid "In production"
+msgstr ""
 
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
@@ -2465,6 +2485,10 @@ msgstr "または"
 #~ msgid "OR"
 #~ msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Original language"
+msgstr ""
+
 #: apps/native/src/app/+not-found.tsx
 msgid "Page Not Found"
 msgstr "ページが見つかりません"
@@ -2540,6 +2564,14 @@ msgstr "人物"
 msgid "Person not found"
 msgstr "人物が見つかりません"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Pilot"
+msgstr ""
+
+#: apps/web/src/lib/title-status.ts
+msgid "Planned"
+msgstr ""
+
 #: apps/web/src/components/titles/trailer-dialog.tsx
 msgid "Play trailer"
 msgstr "トレーラーを再生"
@@ -2582,6 +2614,10 @@ msgstr "人気"
 msgid "Portuguese"
 msgstr "ポルトガル語"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Post-production"
+msgstr ""
+
 #: apps/web/src/components/landing-page.tsx
 msgid "Powered by <0><1/><2>Sofa</2></0>"
 msgstr ""
@@ -2616,6 +2652,10 @@ msgstr "プライマリ"
 #: apps/web/src/components/people/person-hero.tsx
 msgid "Producer"
 msgstr "プロデューサー"
+
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Production budget"
+msgstr ""
 
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #: apps/web/src/components/settings/account-section.tsx
@@ -2858,6 +2898,10 @@ msgstr "登録を有効にしました"
 msgid "Release Date"
 msgstr "リリース日"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Released"
+msgstr ""
+
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
 msgid "Remove"
@@ -2999,10 +3043,18 @@ msgstr "再試行"
 msgid "Return home"
 msgstr "ホームに戻る"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Returning series"
+msgstr ""
+
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Review what was found and choose what to import."
 msgstr "見つかったものを確認し、インポートする項目を選択してください。"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Rumored"
+msgstr ""
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Run now"
@@ -3390,6 +3442,7 @@ msgstr "インポートを開始中..."
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/titles/title-details.tsx
 msgid "Status"
 msgstr "ステータス"
 

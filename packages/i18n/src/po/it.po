@@ -555,6 +555,10 @@ msgstr "backup."
 msgid "Blur episode images"
 msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Box office"
+msgstr ""
+
 #: apps/web/src/components/titles/title-availability.tsx
 #~ msgid "Buy"
 #~ msgstr ""
@@ -596,6 +600,10 @@ msgstr "Annulla"
 #: apps/web/src/components/settings/account-section.tsx
 msgid "Cancel editing"
 msgstr "Annulla modifica"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Canceled"
+msgstr ""
 
 #: apps/native/src/app/title/[id].tsx
 #: apps/web/src/components/titles/cast-carousel.tsx
@@ -1034,6 +1042,10 @@ msgstr "Eliminati {0, plural, one {# file} other {# file}}, liberati {freed}"
 msgid "Description hidden to avoid spoilers. Show"
 msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Details"
+msgstr ""
+
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Device code expired. Please try again."
 msgstr "Il codice del dispositivo è scaduto. Riprova."
@@ -1160,6 +1172,10 @@ msgstr "Abilita il tipo di notifica <0>Playback Stop</0>"
 #: apps/web/src/components/settings/integration-configs.tsx
 msgid "Enable the <0>Playback</0> event category"
 msgstr "Abilita la categoria evento <0>Playback</0>"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Ended"
+msgstr ""
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "English"
@@ -1774,6 +1790,10 @@ msgstr "Importazione da {source} in corso"
 #: apps/web/src/components/dashboard/stats-display.tsx
 msgid "In Library"
 msgstr "In libreria"
+
+#: apps/web/src/lib/title-status.ts
+msgid "In production"
+msgstr ""
 
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
@@ -2465,6 +2485,10 @@ msgstr "o"
 #~ msgid "OR"
 #~ msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Original language"
+msgstr ""
+
 #: apps/native/src/app/+not-found.tsx
 msgid "Page Not Found"
 msgstr "Pagina non trovata"
@@ -2540,6 +2564,14 @@ msgstr "Persona"
 msgid "Person not found"
 msgstr "Persona non trovata"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Pilot"
+msgstr ""
+
+#: apps/web/src/lib/title-status.ts
+msgid "Planned"
+msgstr ""
+
 #: apps/web/src/components/titles/trailer-dialog.tsx
 msgid "Play trailer"
 msgstr "Riproduci trailer"
@@ -2582,6 +2614,10 @@ msgstr "Popolarità"
 msgid "Portuguese"
 msgstr "Portoghese"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Post-production"
+msgstr ""
+
 #: apps/web/src/components/landing-page.tsx
 msgid "Powered by <0><1/><2>Sofa</2></0>"
 msgstr ""
@@ -2616,6 +2652,10 @@ msgstr "Principale"
 #: apps/web/src/components/people/person-hero.tsx
 msgid "Producer"
 msgstr "Produttore"
+
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Production budget"
+msgstr ""
 
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #: apps/web/src/components/settings/account-section.tsx
@@ -2858,6 +2898,10 @@ msgstr "Registrazione aperta"
 msgid "Release Date"
 msgstr "Data di uscita"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Released"
+msgstr ""
+
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
 msgid "Remove"
@@ -2999,10 +3043,18 @@ msgstr "Riprova"
 msgid "Return home"
 msgstr "Torna alla home"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Returning series"
+msgstr ""
+
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Review what was found and choose what to import."
 msgstr "Rivedi i risultati trovati e scegli cosa importare."
+
+#: apps/web/src/lib/title-status.ts
+msgid "Rumored"
+msgstr ""
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Run now"
@@ -3390,6 +3442,7 @@ msgstr "Avvio importazione..."
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/titles/title-details.tsx
 msgid "Status"
 msgstr "Stato"
 

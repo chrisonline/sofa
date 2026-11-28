@@ -555,6 +555,10 @@ msgstr "Backups."
 msgid "Blur episode images"
 msgstr "Episodenbilder weichzeichnen"
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Box office"
+msgstr "Einspielergebnis"
+
 #: apps/web/src/components/titles/title-availability.tsx
 #~ msgid "Buy"
 #~ msgstr ""
@@ -596,6 +600,10 @@ msgstr "Abbrechen"
 #: apps/web/src/components/settings/account-section.tsx
 msgid "Cancel editing"
 msgstr "Bearbeitung abbrechen"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Canceled"
+msgstr "Abgesetzt"
 
 #: apps/native/src/app/title/[id].tsx
 #: apps/web/src/components/titles/cast-carousel.tsx
@@ -1034,6 +1042,10 @@ msgstr "{0, plural, one {# Datei} other {# Dateien}} gelöscht, {freed} freigege
 msgid "Description hidden to avoid spoilers. Show"
 msgstr "Beschreibung wegen Spoilern ausgeblendet. Anzeigen"
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Details"
+msgstr "Details"
+
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Device code expired. Please try again."
 msgstr "Gerätecode abgelaufen. Bitte versuche es erneut."
@@ -1160,6 +1172,10 @@ msgstr "Benachrichtigungstyp <0>Playback Stop</0> aktivieren"
 #: apps/web/src/components/settings/integration-configs.tsx
 msgid "Enable the <0>Playback</0> event category"
 msgstr "Ereigniskategorie <0>Playback</0> aktivieren"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Ended"
+msgstr "Beendet"
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "English"
@@ -1774,6 +1790,10 @@ msgstr "Importiere von {source}"
 #: apps/web/src/components/dashboard/stats-display.tsx
 msgid "In Library"
 msgstr "In Bibliothek"
+
+#: apps/web/src/lib/title-status.ts
+msgid "In production"
+msgstr "In Produktion"
 
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
@@ -2465,6 +2485,10 @@ msgstr "oder"
 #~ msgid "OR"
 #~ msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Original language"
+msgstr "Originalsprache"
+
 #: apps/native/src/app/+not-found.tsx
 msgid "Page Not Found"
 msgstr "Seite nicht gefunden"
@@ -2540,6 +2564,14 @@ msgstr ""
 msgid "Person not found"
 msgstr "Person nicht gefunden"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Pilot"
+msgstr "Pilot"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Planned"
+msgstr "Geplant"
+
 #: apps/web/src/components/titles/trailer-dialog.tsx
 msgid "Play trailer"
 msgstr "Trailer abspielen"
@@ -2582,6 +2614,10 @@ msgstr "Beliebtheit"
 msgid "Portuguese"
 msgstr "Portugiesisch"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Post-production"
+msgstr "Postproduktion"
+
 #: apps/web/src/components/landing-page.tsx
 msgid "Powered by <0><1/><2>Sofa</2></0>"
 msgstr ""
@@ -2616,6 +2652,10 @@ msgstr "Primär"
 #: apps/web/src/components/people/person-hero.tsx
 msgid "Producer"
 msgstr "Produzent"
+
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Production budget"
+msgstr "Produktionsbudget"
 
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #: apps/web/src/components/settings/account-section.tsx
@@ -2858,6 +2898,10 @@ msgstr "Registrierung geöffnet"
 msgid "Release Date"
 msgstr "Erscheinungsdatum"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Released"
+msgstr "Veröffentlicht"
+
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
 msgid "Remove"
@@ -2999,10 +3043,18 @@ msgstr "Erneut versuchen"
 msgid "Return home"
 msgstr "Zur Startseite"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Returning series"
+msgstr "Wird fortgesetzt"
+
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Review what was found and choose what to import."
 msgstr "Überprüfe die gefundenen Einträge und wähle aus, was importiert werden soll."
+
+#: apps/web/src/lib/title-status.ts
+msgid "Rumored"
+msgstr "Gerücht"
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Run now"
@@ -3390,8 +3442,9 @@ msgstr "Import wird gestartet..."
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/titles/title-details.tsx
 msgid "Status"
-msgstr ""
+msgstr "Status"
 
 #: apps/native/src/hooks/use-title-actions.ts
 msgid "Status updated"

@@ -555,6 +555,10 @@ msgstr "个备份。"
 msgid "Blur episode images"
 msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Box office"
+msgstr ""
+
 #: apps/web/src/components/titles/title-availability.tsx
 #~ msgid "Buy"
 #~ msgstr ""
@@ -596,6 +600,10 @@ msgstr "取消"
 #: apps/web/src/components/settings/account-section.tsx
 msgid "Cancel editing"
 msgstr "取消编辑"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Canceled"
+msgstr ""
 
 #: apps/native/src/app/title/[id].tsx
 #: apps/web/src/components/titles/cast-carousel.tsx
@@ -1034,6 +1042,10 @@ msgstr "已删除 {0, plural, other {# 个文件}}，释放 {freed}"
 msgid "Description hidden to avoid spoilers. Show"
 msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Details"
+msgstr ""
+
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Device code expired. Please try again."
 msgstr "设备验证码已过期。请重试。"
@@ -1160,6 +1172,10 @@ msgstr "启用 <0>Playback Stop</0> 通知类型"
 #: apps/web/src/components/settings/integration-configs.tsx
 msgid "Enable the <0>Playback</0> event category"
 msgstr "启用 <0>Playback</0> 事件类别"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Ended"
+msgstr ""
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "English"
@@ -1774,6 +1790,10 @@ msgstr "正在从 {source} 导入"
 #: apps/web/src/components/dashboard/stats-display.tsx
 msgid "In Library"
 msgstr "媒体库中"
+
+#: apps/web/src/lib/title-status.ts
+msgid "In production"
+msgstr ""
 
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
@@ -2465,6 +2485,10 @@ msgstr "或"
 #~ msgid "OR"
 #~ msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Original language"
+msgstr ""
+
 #: apps/native/src/app/+not-found.tsx
 msgid "Page Not Found"
 msgstr "页面未找到"
@@ -2540,6 +2564,14 @@ msgstr "人物"
 msgid "Person not found"
 msgstr "未找到该人物"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Pilot"
+msgstr ""
+
+#: apps/web/src/lib/title-status.ts
+msgid "Planned"
+msgstr ""
+
 #: apps/web/src/components/titles/trailer-dialog.tsx
 msgid "Play trailer"
 msgstr "播放预告片"
@@ -2582,6 +2614,10 @@ msgstr "人气"
 msgid "Portuguese"
 msgstr "葡萄牙语"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Post-production"
+msgstr ""
+
 #: apps/web/src/components/landing-page.tsx
 msgid "Powered by <0><1/><2>Sofa</2></0>"
 msgstr ""
@@ -2616,6 +2652,10 @@ msgstr "主要"
 #: apps/web/src/components/people/person-hero.tsx
 msgid "Producer"
 msgstr "制片人"
+
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Production budget"
+msgstr ""
 
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #: apps/web/src/components/settings/account-section.tsx
@@ -2858,6 +2898,10 @@ msgstr "注册已开放"
 msgid "Release Date"
 msgstr "发行日期"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Released"
+msgstr ""
+
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
 msgid "Remove"
@@ -2999,10 +3043,18 @@ msgstr "重试"
 msgid "Return home"
 msgstr "返回主页"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Returning series"
+msgstr ""
+
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Review what was found and choose what to import."
 msgstr "查看已发现的内容，选择要导入的项目。"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Rumored"
+msgstr ""
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Run now"
@@ -3390,6 +3442,7 @@ msgstr "正在开始导入..."
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/titles/title-details.tsx
 msgid "Status"
 msgstr "状态"
 

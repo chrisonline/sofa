@@ -490,6 +490,11 @@ export const ResolvedTitleSchema = z
     tvdbId: z.number().nullable().describe("TVDB ID (TV shows only)"),
     originalLanguage: z.string().nullable().describe("Original language ISO 639-1 code (e.g. en)"),
     runtimeMinutes: z.number().nullable().describe("Runtime in minutes (movies only)"),
+    budget: z.number().nullable().describe("Production budget in US dollars (movies only)"),
+    revenue: z
+      .number()
+      .nullable()
+      .describe("Worldwide box office revenue in US dollars (movies only)"),
     colorPalette: ColorPaletteSchema.nullable(),
     trailerVideoKey: z.string().nullable().describe("YouTube video key for the trailer"),
     genres: z.array(z.string()).describe("Genre names"),
