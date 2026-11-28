@@ -18,7 +18,9 @@ import { Route as AppExploreRouteImport } from './routes/_app/explore'
 import { Route as AppHistoryRouteImport } from './routes/_app/history'
 import { Route as AppLibraryRouteImport } from './routes/_app/library'
 import { Route as AppOnboardingRouteImport } from './routes/_app/onboarding'
+import { Route as AppProgressRouteImport } from './routes/_app/progress'
 import { Route as AppSettingsRouteImport } from './routes/_app/settings'
+import { Route as AppStatsRouteImport } from './routes/_app/stats'
 import { Route as AppUpcomingRouteImport } from './routes/_app/upcoming'
 import { Route as AuthLoginRouteImport } from './routes/_auth/login'
 import { Route as AuthRegisterRouteImport } from './routes/_auth/register'
@@ -68,9 +70,19 @@ const AppOnboardingRoute = AppOnboardingRouteImport.update({
   path: '/onboarding',
   getParentRoute: () => AppRoute,
 } as any)
+const AppProgressRoute = AppProgressRouteImport.update({
+  id: '/progress',
+  path: '/progress',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppStatsRoute = AppStatsRouteImport.update({
+  id: '/stats',
+  path: '/stats',
   getParentRoute: () => AppRoute,
 } as any)
 const AppUpcomingRoute = AppUpcomingRouteImport.update({
@@ -107,7 +119,9 @@ export interface FileRoutesByFullPath {
   '/history': typeof AppHistoryRoute
   '/library': typeof AppLibraryRoute
   '/onboarding': typeof AppOnboardingRoute
+  '/progress': typeof AppProgressRoute
   '/settings': typeof AppSettingsRoute
+  '/stats': typeof AppStatsRoute
   '/upcoming': typeof AppUpcomingRoute
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
@@ -122,7 +136,9 @@ export interface FileRoutesByTo {
   '/history': typeof AppHistoryRoute
   '/library': typeof AppLibraryRoute
   '/onboarding': typeof AppOnboardingRoute
+  '/progress': typeof AppProgressRoute
   '/settings': typeof AppSettingsRoute
+  '/stats': typeof AppStatsRoute
   '/upcoming': typeof AppUpcomingRoute
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
@@ -140,7 +156,9 @@ export interface FileRoutesById {
   '/_app/history': typeof AppHistoryRoute
   '/_app/library': typeof AppLibraryRoute
   '/_app/onboarding': typeof AppOnboardingRoute
+  '/_app/progress': typeof AppProgressRoute
   '/_app/settings': typeof AppSettingsRoute
+  '/_app/stats': typeof AppStatsRoute
   '/_app/upcoming': typeof AppUpcomingRoute
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/register': typeof AuthRegisterRoute
@@ -157,7 +175,9 @@ export interface FileRouteTypes {
     | '/history'
     | '/library'
     | '/onboarding'
+    | '/progress'
     | '/settings'
+    | '/stats'
     | '/upcoming'
     | '/login'
     | '/register'
@@ -172,7 +192,9 @@ export interface FileRouteTypes {
     | '/history'
     | '/library'
     | '/onboarding'
+    | '/progress'
     | '/settings'
+    | '/stats'
     | '/upcoming'
     | '/login'
     | '/register'
@@ -189,7 +211,9 @@ export interface FileRouteTypes {
     | '/_app/history'
     | '/_app/library'
     | '/_app/onboarding'
+    | '/_app/progress'
     | '/_app/settings'
+    | '/_app/stats'
     | '/_app/upcoming'
     | '/_auth/login'
     | '/_auth/register'
@@ -269,11 +293,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppOnboardingRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/progress': {
+      id: '/_app/progress'
+      path: '/progress'
+      fullPath: '/progress'
+      preLoaderRoute: typeof AppProgressRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/settings': {
       id: '/_app/settings'
       path: '/settings'
       fullPath: '/settings'
       preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/stats': {
+      id: '/_app/stats'
+      path: '/stats'
+      fullPath: '/stats'
+      preLoaderRoute: typeof AppStatsRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/upcoming': {
@@ -320,7 +358,9 @@ interface AppRouteChildren {
   AppHistoryRoute: typeof AppHistoryRoute
   AppLibraryRoute: typeof AppLibraryRoute
   AppOnboardingRoute: typeof AppOnboardingRoute
+  AppProgressRoute: typeof AppProgressRoute
   AppSettingsRoute: typeof AppSettingsRoute
+  AppStatsRoute: typeof AppStatsRoute
   AppUpcomingRoute: typeof AppUpcomingRoute
   AppPeopleIdRoute: typeof AppPeopleIdRoute
   AppTitlesIdRoute: typeof AppTitlesIdRoute
@@ -332,7 +372,9 @@ const AppRouteChildren: AppRouteChildren = {
   AppHistoryRoute: AppHistoryRoute,
   AppLibraryRoute: AppLibraryRoute,
   AppOnboardingRoute: AppOnboardingRoute,
+  AppProgressRoute: AppProgressRoute,
   AppSettingsRoute: AppSettingsRoute,
+  AppStatsRoute: AppStatsRoute,
   AppUpcomingRoute: AppUpcomingRoute,
   AppPeopleIdRoute: AppPeopleIdRoute,
   AppTitlesIdRoute: AppTitlesIdRoute,

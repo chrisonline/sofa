@@ -10,6 +10,7 @@ import {
   BackupScheduleOutput,
   BackupsListOutput,
   ContinueWatchingOutput,
+  SeriesProgressOutput,
   CreateImportJobInput,
   CreateIntegrationInput,
   DeleteWatchInput,
@@ -66,6 +67,7 @@ import {
   UserInfoOutput,
   UserPlatformsOutput,
   UserPreferencesOutput,
+  UserStatisticsOutput,
   WatchHistoryInput,
   WatchHistoryListInput,
   WatchHistoryListOutput,
@@ -217,6 +219,19 @@ export const contract = {
       )
       .input(IdParam)
       .output(UserInfoOutput),
+    statistics: oc
+      .meta(
+        openapi({
+          method: "GET",
+          path: "/tracking/statistics",
+          tags: ["Tracking"],
+          summary: "Get watch statistics overview",
+          description:
+            "Fetch the user's all-time watch statistics: totals, watch time, monthly activity for the last 12 months, top genres and most watched shows.",
+          successDescription: "Watch statistics",
+        }),
+      )
+      .output(UserStatisticsOutput),
     stats: oc
       .meta(
         openapi({
@@ -341,6 +356,19 @@ export const contract = {
         }),
       )
       .output(ContinueWatchingOutput),
+    progress: oc
+      .meta(
+        openapi({
+          method: "GET",
+          path: "/library/progress",
+          tags: ["Library"],
+          summary: "Get series progress",
+          description:
+            "Fetch watch progress for every TV show in the user's library: aired and watched episode counts, remaining runtime, the next episode to watch and the next one to air.",
+          successDescription: "Progress of each show in the library",
+        }),
+      )
+      .output(SeriesProgressOutput),
     upcoming: oc
       .meta(
         openapi({

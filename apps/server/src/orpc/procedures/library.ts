@@ -1,5 +1,6 @@
 import { getContinueWatchingFeed, getUserStats, getUpcomingFeed } from "@sofa/core/discovery";
 import { getFilteredLibraryFeed, getLibraryGenresList } from "@sofa/core/library";
+import { getSeriesProgress } from "@sofa/core/stats";
 import { tmdbImageUrl } from "@sofa/tmdb/image";
 
 import { os } from "../context";
@@ -101,3 +102,13 @@ export const upcoming = os.library.upcoming.use(authed).handler(({ input, contex
     nextCursor: result.nextCursor,
   };
 });
+
+export const progress = os.library.progress.use(authed).handler(({ context }) => ({
+  items: getSeriesProgress(context.user.id).map((item) =>
+    Object.assign(item, {
+      posterPath: tmdbImageUrl(item.posterPath, "posters"),
+      lastWatchedAt: item.lastWatchedAt?.toISOString() ?? null,
+      addedAt: item.addedAt.toISOString(),
+    }),
+  ),
+}));

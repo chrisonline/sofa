@@ -30,6 +30,12 @@ msgstr "...and {remainingErrors} more"
 msgid "\"{titleName}\" is already in your library"
 msgstr "\"{titleName}\" is already in your library"
 
+#. placeholder {0}: s.episodes
+#. placeholder {1}: formatWatchTime(s.minutes)
+#: apps/web/src/components/stats/top-series-list.tsx
+#~ msgid "{0, plural, one {# episode} other {# episodes}} · {1}"
+#~ msgstr "{0, plural, one {# episode} other {# episodes}} · {1}"
+
 #. placeholder {0}: systemHealth.data.imageCache.imageCount
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 msgid "{0, plural, one {# image} other {# images}}"
@@ -69,6 +75,12 @@ msgstr ""
 #~ msgid "{0} ep{1}"
 #~ msgstr ""
 
+#. placeholder {0}: activeMonth.episodes
+#. placeholder {1}: activeMonth.movies
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+#~ msgid "{0} episodes, {1} movies"
+#~ msgstr "{0} episodes, {1} movies"
+
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #~ msgid "{0} images"
 #~ msgstr "{0} images"
@@ -81,9 +93,20 @@ msgstr ""
 #~ msgid "{0} items have no external IDs and will be resolved by title search, which may be less accurate."
 #~ msgstr ""
 
+#. placeholder {0}: formatWatchTime(item.remainingMinutes)
+#: apps/web/src/components/progress/progress-row.tsx
+#~ msgid "{0} left"
+#~ msgstr "{0} left"
+
 #: apps/web/src/components/settings/imports-section.tsx
 #~ msgid "{0} movies, {1} episodes"
 #~ msgstr ""
+
+#. placeholder {0}: episodeCode(item.nextAiring)
+#. placeholder {1}: formatShortDate(item.nextAiring.airDate)
+#: apps/web/src/components/progress/progress-row.tsx
+#~ msgid "{0} on {1}"
+#~ msgstr "{0} on {1}"
 
 #: apps/web/src/components/settings/imports-section.tsx
 #~ msgid "{0} ratings"
@@ -104,6 +127,18 @@ msgstr ""
 #: apps/web/src/components/dashboard/continue-watching-card.tsx
 #~ msgid "{0}/{1} episodes"
 #~ msgstr "{0}/{1} episodes"
+
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+msgid "{activeEpisodes, plural, one {# episode} other {# episodes}}, {activeMovies, plural, one {# movie} other {# movies}}"
+msgstr "{activeEpisodes, plural, one {# episode} other {# episodes}}, {activeMovies, plural, one {# movie} other {# movies}}"
+
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+#~ msgid "{activeEpisodes} episodes, {activeMovies} movies"
+#~ msgstr "{activeEpisodes} episodes, {activeMovies} movies"
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "{airingCode} on {airingDate}"
+msgstr "{airingCode} on {airingDate}"
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "{backupCount, plural, one {# backup} other {# backups}}"
@@ -141,6 +176,14 @@ msgstr "{count, plural, one {# ep} other {# eps}}"
 #~ msgid "{count} ep{suffix}"
 #~ msgstr "{count} ep{suffix}"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "{days, plural, one {about # day} other {about # days}}"
+msgstr "{days, plural, one {about # day} other {about # days}}"
+
+#: apps/web/src/components/stats/top-series-list.tsx
+msgid "{episodes, plural, one {# episode} other {# episodes}} · {time}"
+msgstr "{episodes, plural, one {# episode} other {# episodes}} · {time}"
+
 #: apps/web/src/components/settings/system-health-section.tsx
 #~ msgid "{healthyCount} of {0} jobs healthy"
 #~ msgstr ""
@@ -148,6 +191,10 @@ msgstr "{count, plural, one {# ep} other {# eps}}"
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "{healthyCount} of {activeJobCount} jobs healthy"
 msgstr "{healthyCount} of {activeJobCount} jobs healthy"
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "{hours} h"
+msgstr "{hours} h"
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "{jobLabel} triggered"
@@ -173,8 +220,18 @@ msgstr ""
 msgid "{movieCount} movies, {episodeCount} episodes"
 msgstr "{movieCount} movies, {episodeCount} episodes"
 
+#. placeholder {0}: formatWatchTime(data.movies.minutes)
+#: apps/web/src/routes/_app/stats.tsx
+#~ msgid "{movieWatches} watches · {0}"
+#~ msgstr "{movieWatches} watches · {0}"
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "{movieWatches} watches · {movieTime}"
+msgstr "{movieWatches} watches · {movieTime}"
+
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
+#: apps/web/src/routes/_app/stats.tsx
 msgid "{ratingCount} ratings"
 msgstr "{ratingCount} ratings"
 
@@ -182,9 +239,17 @@ msgstr "{ratingCount} ratings"
 msgid "{selectedCount} selected"
 msgstr "{selectedCount} selected"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "{seriesStarted} started"
+msgstr "{seriesStarted} started"
+
 #: apps/native/src/components/ui/star-rating.tsx
 msgid "{star, plural, one {# star} other {# stars}}"
 msgstr "{star, plural, one {# star} other {# stars}}"
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "{timeLeft} left"
+msgstr "{timeLeft} left"
 
 #: apps/web/src/components/library/library-toolbar.tsx
 msgid "{totalResults, plural, one {# result} other {# results}}"
@@ -193,6 +258,14 @@ msgstr "{totalResults, plural, one {# result} other {# results}}"
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "{unresolvedCount} items have no external IDs and will be resolved by title search, which may be less accurate."
 msgstr "{unresolvedCount} items have no external IDs and will be resolved by title search, which may be less accurate."
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "{watched} of {aired, plural, one {# episode} other {# episodes}}"
+msgstr "{watched} of {aired, plural, one {# episode} other {# episodes}}"
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "{watched} of {aired} episodes watched"
+msgstr "{watched} of {aired} episodes watched"
 
 #: apps/web/src/components/title-card.tsx
 msgid "{watched}/{total, plural, one {# episode} other {# episodes}}"
@@ -287,6 +360,10 @@ msgstr "80s"
 msgid "90s"
 msgstr "90s"
 
+#: apps/web/src/routes/_app/stats.tsx
+#~ msgid "about {days} days"
+#~ msgstr "about {days} days"
+
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #: apps/web/src/routes/_app/settings.tsx
 msgid "Account"
@@ -318,6 +395,10 @@ msgstr ""
 #: apps/web/src/components/settings/integration-configs.tsx
 msgid "Add a new webhook and paste the URL above"
 msgstr ""
+
+#: apps/web/src/routes/_app/progress.tsx
+msgid "Add a series to your library to track your progress here."
+msgstr "Add a series to your library to track your progress here."
 
 #: apps/web/src/routes/setup.tsx
 msgid "Add it to your environment"
@@ -384,6 +465,7 @@ msgstr ""
 #: apps/web/src/components/library/library-filters.tsx
 #: apps/web/src/components/people/filmography-grid.tsx
 #: apps/web/src/routes/_app/history.tsx
+#: apps/web/src/routes/_app/progress.tsx
 #: apps/web/src/routes/_app/upcoming.tsx
 msgid "All"
 msgstr ""
@@ -398,6 +480,10 @@ msgstr "All genres"
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "All providers"
 msgstr "All providers"
+
+#: apps/web/src/components/dashboard/stats-section.tsx
+msgid "All statistics"
+msgstr "All statistics"
 
 #: apps/web/src/components/settings/registration-section.tsx
 msgid "Allow new users to create accounts"
@@ -509,6 +595,10 @@ msgstr ""
 #: apps/web/src/components/library/library-filters.tsx
 #~ msgid "Available to stream"
 #~ msgstr "Available to stream"
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Average rating"
+msgstr "Average rating"
 
 #: apps/native/src/app/(auth)/register.tsx
 msgid "Back to Login"
@@ -623,8 +713,10 @@ msgstr ""
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/dashboard/upcoming-item.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/progress/progress-row.tsx
 #: apps/web/src/components/title-card.tsx
 #: apps/web/src/components/titles/status-button.tsx
+#: apps/web/src/routes/_app/progress.tsx
 msgid "Caught Up"
 msgstr "Caught Up"
 
@@ -757,8 +849,10 @@ msgstr "Command Palette"
 #: apps/web/src/components/dashboard/stats-display.tsx
 #: apps/web/src/components/dashboard/upcoming-item.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/progress/progress-row.tsx
 #: apps/web/src/components/title-card.tsx
 #: apps/web/src/components/titles/status-button.tsx
+#: apps/web/src/routes/_app/progress.tsx
 msgid "Completed"
 msgstr ""
 
@@ -1245,7 +1339,9 @@ msgstr ""
 
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
 #: apps/web/src/components/titles/title-seasons.tsx
+#: apps/web/src/routes/_app/stats.tsx
 msgid "Episodes"
 msgstr ""
 
@@ -1288,6 +1384,10 @@ msgstr "Errors ({errorCount})"
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Every {n}h"
 msgstr "Every {n}h"
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Everything you've watched, all time."
+msgstr "Everything you've watched, all time."
 
 #: apps/web/src/routes/_app/history.tsx
 msgid "Everything you've watched, newest first."
@@ -1695,6 +1795,10 @@ msgstr "History"
 msgid "Home"
 msgstr ""
 
+#: apps/web/src/routes/_app/progress.tsx
+msgid "How far you are in every series in your library."
+msgstr "How far you are in every series in your library."
+
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Image cache"
@@ -1894,6 +1998,10 @@ msgstr ""
 msgid "last <0/>"
 msgstr "last <0/>"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Last 12 months"
+msgstr "Last 12 months"
+
 #: apps/web/src/components/settings/integration-card.tsx
 #~ msgid "Last event {0}"
 #~ msgstr ""
@@ -1932,6 +2040,7 @@ msgstr ""
 
 #: apps/native/src/components/library/sort-menu.tsx
 #: apps/web/src/components/library/library-toolbar.tsx
+#: apps/web/src/routes/_app/progress.tsx
 msgid "Last watched"
 msgstr "Last watched"
 
@@ -2148,6 +2257,10 @@ msgstr "Min 8 characters…"
 msgid "Monday"
 msgstr ""
 
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+msgid "Month"
+msgstr "Month"
+
 #: apps/web/src/components/ui/breadcrumb.tsx
 msgid "More"
 msgstr "More"
@@ -2172,6 +2285,10 @@ msgstr ""
 msgid "Most popular"
 msgstr "Most popular"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Most watched series"
+msgstr "Most watched series"
+
 #: apps/web/src/components/command-palette.tsx
 msgid "movie"
 msgstr "movie"
@@ -2195,7 +2312,9 @@ msgstr ""
 #: apps/web/src/components/people/filmography-grid.tsx
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
 #: apps/web/src/routes/_app/history.tsx
+#: apps/web/src/routes/_app/stats.tsx
 #: apps/web/src/routes/_app/upcoming.tsx
 msgid "Movies"
 msgstr ""
@@ -2309,6 +2428,15 @@ msgstr ""
 msgid "Next Week"
 msgstr "Next Week"
 
+#. placeholder {0}: episodeCode(item.nextEpisode)
+#: apps/web/src/components/progress/progress-row.tsx
+#~ msgid "Next: {0}"
+#~ msgstr "Next: {0}"
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "Next: {nextCode}"
+msgstr "Next: {nextCode}"
+
 #: apps/native/src/components/dashboard/continue-watching-card.tsx
 msgid "Next: S{seasonNum} E{epNum}"
 msgstr "Next: S{seasonNum} E{epNum}"
@@ -2338,6 +2466,10 @@ msgstr ""
 #: apps/web/src/components/command-palette.tsx
 msgid "No results found."
 msgstr ""
+
+#: apps/web/src/routes/_app/progress.tsx
+msgid "No series with this status."
+msgstr "No series with this status."
 
 #: apps/native/src/components/explore/filterable-title-row.tsx
 #: apps/web/src/components/explore/filterable-title-row.tsx
@@ -2666,6 +2798,12 @@ msgstr ""
 #: apps/web/src/components/settings/account-section.tsx
 msgid "Profile picture updated"
 msgstr ""
+
+#: apps/web/src/components/nav-bar.tsx
+#: apps/web/src/routes/_app/progress.tsx
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Progress"
+msgstr "Progress"
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "Provider"
@@ -3214,6 +3352,10 @@ msgstr "Select your streaming services to personalize your experience"
 msgid "Self-hosted movie & TV tracker"
 msgstr ""
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Series completed"
+msgstr "Series completed"
+
 #: apps/web/src/routes/_app/settings.tsx
 msgid "Server"
 msgstr ""
@@ -3403,6 +3545,7 @@ msgstr ""
 #: apps/native/src/components/library/sort-menu.tsx
 #: apps/web/src/components/explore/discover-section.tsx
 #: apps/web/src/components/library/library-toolbar.tsx
+#: apps/web/src/routes/_app/progress.tsx
 msgid "Sort"
 msgstr "Sort"
 
@@ -3438,6 +3581,12 @@ msgstr ""
 #: apps/web/src/components/settings/import-dialog-parts.tsx
 msgid "Starting import..."
 msgstr ""
+
+#: apps/web/src/components/nav-bar.tsx
+#: apps/web/src/routes/_app/progress.tsx
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Statistics"
+msgstr "Statistics"
 
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
@@ -3632,6 +3781,7 @@ msgid "Times use the server's time zone ({timeZone})"
 msgstr "Times use the server's time zone ({timeZone})"
 
 #: apps/web/src/components/command-palette.tsx
+#: apps/web/src/routes/_app/progress.tsx
 msgid "Title"
 msgstr "Title"
 
@@ -3717,6 +3867,10 @@ msgstr "Tomorrow"
 #: packages/i18n/src/errors.ts
 msgid "Too many attempts. Wait a moment and try again."
 msgstr "Too many attempts. Wait a moment and try again."
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Top genres"
+msgstr "Top genres"
 
 #: apps/web/src/components/landing-page.tsx
 msgid "Track what you watch. Know what's next.<0/>Your library, your data, your rules."
@@ -3985,9 +4139,31 @@ msgstr "Watch not found"
 #~ msgid "Watch on {name}"
 #~ msgstr ""
 
+#: apps/web/src/components/stats/top-series-list.tsx
+msgid "Watch some episodes to see your top series."
+msgstr "Watch some episodes to see your top series."
+
+#: apps/web/src/components/stats/genre-bars.tsx
+msgid "Watch something to see your favorite genres."
+msgstr "Watch something to see your favorite genres."
+
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Watch time"
+msgstr "Watch time"
+
 #: apps/web/src/components/titles/title-seasons.tsx
 msgid "Watched"
 msgstr "Watched"
+
+#. placeholder {0}: formatRelativeTime(item.lastWatchedAt)
+#: apps/web/src/components/progress/progress-row.tsx
+#~ msgid "watched {0}"
+#~ msgstr "watched {0}"
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "watched {lastWatched}"
+msgstr "watched {lastWatched}"
 
 #: apps/native/src/components/titles/season-accordion.tsx
 #: apps/native/src/lib/title-actions.ts
@@ -4007,14 +4183,20 @@ msgstr ""
 msgid "Watched S{sNum} E{eNum}"
 msgstr "Watched S{sNum} E{eNum}"
 
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+msgid "Watches per month"
+msgstr "Watches per month"
+
 #: apps/native/src/app/(tabs)/(home)/upcoming.tsx
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/dashboard/upcoming-item.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/progress/progress-row.tsx
 #: apps/web/src/components/title-card.tsx
 #: apps/web/src/components/titles/status-button.tsx
+#: apps/web/src/routes/_app/progress.tsx
 #: apps/web/src/routes/_app/upcoming.tsx
 msgid "Watching"
 msgstr ""
@@ -4024,8 +4206,10 @@ msgstr ""
 #: apps/native/src/components/library/filter-sheet.tsx
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/progress/progress-row.tsx
 #: apps/web/src/components/settings/imports-section.tsx
 #: apps/web/src/components/titles/status-button.tsx
+#: apps/web/src/routes/_app/progress.tsx
 #: apps/web/src/routes/_app/upcoming.tsx
 msgid "Watchlist"
 msgstr ""

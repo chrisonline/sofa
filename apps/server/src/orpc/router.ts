@@ -22,6 +22,7 @@ export const implementedRouter = {
     rate: tracking.rate,
     userInfo: tracking.userInfo,
     stats: tracking.stats,
+    statistics: tracking.statistics,
     history: tracking.history,
     deleteWatch: tracking.deleteWatch,
     logWatch: tracking.logWatch,
@@ -31,6 +32,7 @@ export const implementedRouter = {
     genres: library.genres,
     stats: library.stats,
     continueWatching: library.continueWatching,
+    progress: library.progress,
     upcoming: library.upcoming,
   },
   discover: {

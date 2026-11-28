@@ -26,6 +26,7 @@
     "./preferences": "./src/preferences.ts",
     "./providers": "./src/providers.ts",
     "./settings": "./src/settings.ts",
+    "./stats": "./src/stats.ts",
     "./system-health": "./src/system-health.ts",
     "./telemetry": "./src/telemetry.ts",
     "./thumbhash": "./src/thumbhash.ts",
