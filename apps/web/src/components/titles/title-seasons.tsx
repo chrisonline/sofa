@@ -5,6 +5,7 @@ import {
   IconChevronDown,
   IconChevronUp,
   IconDeviceTvOld,
+  IconEye,
 } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
@@ -23,6 +24,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useSpoilerSettings } from "@/lib/spoilers";
 import type { Season } from "@sofa/api/schemas";
 import { formatShortDate } from "@sofa/i18n/format";
 
@@ -84,6 +86,12 @@ export function TitleSeasons({
     }
     return map;
   }, [seasons, watchedSet]);
+
+  // Spoiler protection applies only once the user has started the show
+  const spoilers = useSpoilerSettings();
+  const protectUnwatched = spoilers.enabled && watchedSet.size > 0;
+  const [revealedEpisodes, setRevealedEpisodes] = useState<ReadonlySet<string>>(new Set());
+  const revealEpisode = (id: string) => setRevealedEpisodes((prev) => new Set(prev).add(id));
 
   const [openSeason, setOpenSeason] = useState<number | null>(null);
   const [markAllOpen, setMarkAllOpen] = useState(false);
@@ -230,6 +238,25 @@ export function TitleSeasons({
                       const isWatched = watchedSet.has(ep.id);
                       const { stillPath } = ep;
                       const epNum = ep.episodeNumber;
+                      const isProtected =
+                        protectUnwatched && !isWatched && !revealedEpisodes.has(ep.id);
+                      const blurStill = isProtected && spoilers.blurImages && !!stillPath;
+                      const hideOverview = isProtected && spoilers.hideOverviews && !!ep.overview;
+                      const hideName = isProtected && spoilers.hideTitles;
+                      const stillAlt = hideName ? "" : (ep.name ?? "");
+                      const stillClass = `h-full w-full object-cover transition-[filter,transform] duration-300 ${blurStill ? "scale-110 blur-lg" : ""}`;
+                      const revealLabel = t`Show episode ${epNum} details`;
+                      const revealOverlay = blurStill && (
+                        <button
+                          type="button"
+                          onClick={() => revealEpisode(ep.id)}
+                          aria-label={revealLabel}
+                          title={revealLabel}
+                          className="absolute inset-0 flex items-center justify-center bg-black/20 text-white/80 transition-colors hover:bg-black/30 hover:text-white"
+                        >
+                          <IconEye aria-hidden={true} className="size-4" />
+                        </button>
+                      );
                       return (
                         <div
                           key={ep.id}
@@ -240,17 +267,18 @@ export function TitleSeasons({
                             <div className="bg-muted relative aspect-video w-full overflow-hidden sm:hidden">
                               <img
                                 src={stillPath}
-                                alt={ep.name ?? ""}
+                                alt={stillAlt}
                                 width={600}
                                 height={338}
                                 loading="lazy"
                                 decoding="async"
-                                className="h-full w-full object-cover"
+                                className={stillClass}
                               />
                               <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                               <span className="absolute start-3 bottom-2 font-mono text-[10px] text-white/70">
                                 E{String(ep.episodeNumber).padStart(2, "0")}
                               </span>
+                              {revealOverlay}
                             </div>
                           )}
                           <div className="flex gap-3 px-4 py-3">
@@ -292,16 +320,17 @@ export function TitleSeasons({
                             </button>
                             {/* Desktop: inline thumbnail */}
                             {stillPath && (
-                              <div className="bg-muted hidden h-14 w-24 shrink-0 overflow-hidden rounded-md sm:block">
+                              <div className="bg-muted relative hidden h-14 w-24 shrink-0 overflow-hidden rounded-md sm:block">
                                 <img
                                   src={stillPath}
-                                  alt={ep.name ?? ""}
+                                  alt={stillAlt}
                                   width={300}
                                   height={169}
                                   loading="lazy"
                                   decoding="async"
-                                  className="h-full w-full object-cover"
+                                  className={stillClass}
                                 />
+                                {revealOverlay}
                               </div>
                             )}
                             <div className="min-w-0 flex-1">
@@ -313,19 +342,41 @@ export function TitleSeasons({
                                   E{String(ep.episodeNumber).padStart(2, "0")}
                                 </span>
                                 <span className="hidden sm:inline"> </span>
-                                <span className="font-medium">
-                                  {ep.name ?? <Trans>Untitled</Trans>}
-                                </span>
+                                {hideName ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => revealEpisode(ep.id)}
+                                    title={revealLabel}
+                                    className="text-muted-foreground font-medium italic hover:underline"
+                                  >
+                                    <Trans>Episode {epNum}</Trans>
+                                  </button>
+                                ) : (
+                                  <span className="font-medium">
+                                    {ep.name ?? <Trans>Untitled</Trans>}
+                                  </span>
+                                )}
                               </p>
                               <p className="text-muted-foreground text-xs">
                                 {ep.airDate ? formatShortDate(ep.airDate) : ""}
                                 {ep.airDate && ep.runtimeMinutes ? " · " : ""}
                                 {ep.runtimeMinutes ? `${ep.runtimeMinutes}m` : ""}
                               </p>
-                              {ep.overview && (
-                                <p className="text-muted-foreground/70 mt-1 line-clamp-2 text-xs leading-relaxed">
-                                  {ep.overview}
-                                </p>
+                              {hideOverview ? (
+                                <button
+                                  type="button"
+                                  onClick={() => revealEpisode(ep.id)}
+                                  className="text-muted-foreground/60 hover:text-muted-foreground mt-1 flex items-center gap-1 text-xs italic"
+                                >
+                                  <IconEye aria-hidden={true} className="size-3" />
+                                  <Trans>Description hidden to avoid spoilers. Show</Trans>
+                                </button>
+                              ) : (
+                                ep.overview && (
+                                  <p className="text-muted-foreground/70 mt-1 line-clamp-2 text-xs leading-relaxed">
+                                    {ep.overview}
+                                  </p>
+                                )
                               )}
                             </div>
                           </div>

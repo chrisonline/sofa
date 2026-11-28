@@ -21,6 +21,7 @@ import { IntegrationsSection } from "@/components/settings/integrations-section"
 import { LanguageSection } from "@/components/settings/language-section";
 import { RegistrationSection } from "@/components/settings/registration-section";
 import { SettingsShell } from "@/components/settings/settings-shell";
+import { SpoilerSection } from "@/components/settings/spoiler-section";
 import { StreamingServicesSection } from "@/components/settings/streaming-services-section";
 import { SystemHealthCards } from "@/components/settings/system-health-section";
 import { UpdateCheckSection } from "@/components/settings/update-check-section";
@@ -39,6 +40,7 @@ export const Route = createFileRoute("/_app/settings")({
       context.queryClient.ensureQueryData(orpc.system.status.queryOptions()),
       context.queryClient.ensureQueryData(orpc.discover.platforms.queryOptions()),
       context.queryClient.ensureQueryData(orpc.account.platforms.queryOptions()),
+      context.queryClient.ensureQueryData(orpc.account.preferences.queryOptions()),
     ];
     const isAdmin = context.session.user.role === "admin";
     if (isAdmin) {
@@ -98,6 +100,7 @@ function SettingsPage() {
             }}
           />
           <StreamingServicesSection />
+          <SpoilerSection />
           <LanguageSection />
         </div>
       </div>

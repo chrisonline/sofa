@@ -58,12 +58,14 @@ import {
   UpdateScheduleInput,
   UpdateStatusInput,
   UpdateUserPlatformsInput,
+  UpdateUserPreferencesInput,
   UpcomingInput,
   UpcomingOutput,
   UploadAvatarInput,
   UploadAvatarOutput,
   UserInfoOutput,
   UserPlatformsOutput,
+  UserPreferencesOutput,
   WatchHistoryInput,
   WatchHistoryListInput,
   WatchHistoryListOutput,
@@ -549,6 +551,32 @@ export const contract = {
       )
       .input(UpdateUserPlatformsInput)
       .output(z.void()),
+    preferences: oc
+      .meta(
+        openapi({
+          method: "GET",
+          path: "/account/preferences",
+          tags: ["Account"],
+          summary: "Get user preferences",
+          description: "Fetch the current user's preferences, such as spoiler protection.",
+          successDescription: "The user's preferences",
+        }),
+      )
+      .output(UserPreferencesOutput),
+    updatePreferences: oc
+      .meta(
+        openapi({
+          method: "PATCH",
+          path: "/account/preferences",
+          tags: ["Account"],
+          summary: "Update user preferences",
+          description:
+            "Update the current user's preferences. Only provided fields are changed; omitted fields keep their current values.",
+          successDescription: "The updated preferences",
+        }),
+      )
+      .input(UpdateUserPreferencesInput)
+      .output(UserPreferencesOutput),
     integrations: {
       list: oc
         .meta(

@@ -272,6 +272,33 @@ const cronJobName = z.enum([
   "telemetryReport",
 ]);
 
+const spoilerPreferencesFields = {
+  enabled: z
+    .boolean()
+    .describe("Protect unwatched episodes of series the user has started watching"),
+  blurImages: z.boolean().describe("Blur episode images of protected episodes"),
+  hideOverviews: z.boolean().describe("Hide episode descriptions of protected episodes"),
+  hideTitles: z.boolean().describe("Hide episode titles of protected episodes"),
+};
+
+export const SpoilerPreferences = z
+  .object(spoilerPreferencesFields)
+  .meta({ description: "Spoiler protection settings" });
+
+export const UserPreferencesOutput = z
+  .object({ spoilers: SpoilerPreferences })
+  .meta({ description: "The current user's preferences" });
+
+export const UpdateUserPreferencesInput = z
+  .object({
+    spoilers: z
+      .object(spoilerPreferencesFields)
+      .partial()
+      .optional()
+      .describe("Spoiler protection fields to change"),
+  })
+  .meta({ description: "Partial update to the current user's preferences" });
+
 export const TriggerJobInput = z
   .object({
     name: cronJobName.describe("Cron job to trigger"),

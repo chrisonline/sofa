@@ -551,6 +551,10 @@ msgstr ""
 msgid "backups."
 msgstr "Backups."
 
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Blur episode images"
+msgstr "Episodenbilder weichzeichnen"
+
 #: apps/web/src/components/titles/title-availability.tsx
 #~ msgid "Buy"
 #~ msgstr ""
@@ -1026,6 +1030,10 @@ msgstr "Backup löschen?"
 msgid "Deleted {0, plural, one {# file} other {# files}}, freed {freed}"
 msgstr "{0, plural, one {# Datei} other {# Dateien}} gelöscht, {freed} freigegeben"
 
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Description hidden to avoid spoilers. Show"
+msgstr "Beschreibung wegen Spoilern ausgeblendet. Anzeigen"
+
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Device code expired. Please try again."
 msgstr "Gerätecode abgelaufen. Bitte versuche es erneut."
@@ -1198,6 +1206,10 @@ msgstr "Folge {episodeNumber}"
 #: apps/native/src/components/titles/episode-row.tsx
 msgid "Episode {episodeNumber}, {episodeLabel}"
 msgstr "Folge {episodeNumber}, {episodeLabel}"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Episode {epNum}"
+msgstr "Folge {epNum}"
 
 #: packages/i18n/src/errors.ts
 msgid "Episode not found"
@@ -1483,6 +1495,10 @@ msgstr "Einstellung für geplante Backups konnte nicht aktualisiert werden"
 msgid "Failed to update setting"
 msgstr "Einstellung konnte nicht aktualisiert werden"
 
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Failed to update spoiler protection"
+msgstr "Spoilerschutz konnte nicht aktualisiert werden"
+
 #: apps/native/src/hooks/use-title-actions.ts
 #: apps/web/src/components/title-card.tsx
 #: apps/web/src/components/titles/use-title-actions.ts
@@ -1627,6 +1643,18 @@ msgstr "Systemstatus"
 #: apps/web/src/components/dashboard/welcome-header.tsx
 msgid "Here's what's happening with your library"
 msgstr "Das passiert in deiner Bibliothek"
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Hide details of unwatched episodes in series you've started. Click an episode to reveal it."
+msgstr "Blendet Details ungesehener Folgen in Serien aus, die du angefangen hast. Klicke auf eine Folge, um sie anzuzeigen."
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Hide episode descriptions"
+msgstr "Episodenbeschreibungen ausblenden"
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Hide episode titles"
+msgstr "Episodentitel ausblenden"
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "Highest rated"
@@ -3186,6 +3214,10 @@ msgstr "Einrichtungsanleitung"
 msgid "Setup required"
 msgstr "Einrichtung erforderlich"
 
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Show episode {epNum} details"
+msgstr "Details zu Folge {epNum} anzeigen"
+
 #: apps/native/src/components/ui/expandable-text.tsx
 #: apps/web/src/components/expandable-text.tsx
 msgid "Show less"
@@ -3329,6 +3361,10 @@ msgstr "Filmografie sortieren"
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "Spanish"
 msgstr "Spanisch"
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Spoiler protection"
+msgstr "Spoilerschutz"
 
 #: apps/web/src/components/dashboard/stats-section.tsx
 msgid "Start exploring"
@@ -3615,6 +3651,10 @@ msgstr "Geplante Backups umschalten"
 #: apps/web/src/components/ui/sidebar.tsx
 msgid "Toggle Sidebar"
 msgstr "Seitenleiste umschalten"
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Toggle spoiler protection"
+msgstr "Spoilerschutz ein- oder ausschalten"
 
 #: apps/native/src/lib/widgets.ts
 #: packages/i18n/src/date-buckets.ts

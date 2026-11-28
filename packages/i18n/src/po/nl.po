@@ -551,6 +551,10 @@ msgstr "Back-ups"
 msgid "backups."
 msgstr "back-ups."
 
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Blur episode images"
+msgstr ""
+
 #: apps/web/src/components/titles/title-availability.tsx
 #~ msgid "Buy"
 #~ msgstr ""
@@ -1026,6 +1030,10 @@ msgstr "Back-up verwijderen?"
 msgid "Deleted {0, plural, one {# file} other {# files}}, freed {freed}"
 msgstr "{0, plural, one {# bestand} other {# bestanden}} verwijderd, {freed} vrijgemaakt"
 
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Description hidden to avoid spoilers. Show"
+msgstr ""
+
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Device code expired. Please try again."
 msgstr "Apparaatcode verlopen. Probeer het opnieuw."
@@ -1198,6 +1206,10 @@ msgstr "Aflevering {episodeNumber}"
 #: apps/native/src/components/titles/episode-row.tsx
 msgid "Episode {episodeNumber}, {episodeLabel}"
 msgstr "Aflevering {episodeNumber}, {episodeLabel}"
+
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Episode {epNum}"
+msgstr ""
 
 #: packages/i18n/src/errors.ts
 msgid "Episode not found"
@@ -1483,6 +1495,10 @@ msgstr "Instelling voor geplande back-up bijwerken mislukt"
 msgid "Failed to update setting"
 msgstr "Instelling bijwerken mislukt"
 
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Failed to update spoiler protection"
+msgstr ""
+
 #: apps/native/src/hooks/use-title-actions.ts
 #: apps/web/src/components/title-card.tsx
 #: apps/web/src/components/titles/use-title-actions.ts
@@ -1627,6 +1643,18 @@ msgstr "Gezondheidsstatus"
 #: apps/web/src/components/dashboard/welcome-header.tsx
 msgid "Here's what's happening with your library"
 msgstr "Dit is wat er in je bibliotheek gebeurt"
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Hide details of unwatched episodes in series you've started. Click an episode to reveal it."
+msgstr ""
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Hide episode descriptions"
+msgstr ""
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Hide episode titles"
+msgstr ""
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "Highest rated"
@@ -3186,6 +3214,10 @@ msgstr "Installatie-instructies"
 msgid "Setup required"
 msgstr "Installatie vereist"
 
+#: apps/web/src/components/titles/title-seasons.tsx
+msgid "Show episode {epNum} details"
+msgstr ""
+
 #: apps/native/src/components/ui/expandable-text.tsx
 #: apps/web/src/components/expandable-text.tsx
 msgid "Show less"
@@ -3329,6 +3361,10 @@ msgstr "Filmografie sorteren"
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "Spanish"
 msgstr "Spaans"
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Spoiler protection"
+msgstr ""
 
 #: apps/web/src/components/dashboard/stats-section.tsx
 msgid "Start exploring"
@@ -3615,6 +3651,10 @@ msgstr "Geplande back-ups in-/uitschakelen"
 #: apps/web/src/components/ui/sidebar.tsx
 msgid "Toggle Sidebar"
 msgstr "Zijbalk in-/uitschakelen"
+
+#: apps/web/src/components/settings/spoiler-section.tsx
+msgid "Toggle spoiler protection"
+msgstr ""
 
 #: apps/native/src/lib/widgets.ts
 #: packages/i18n/src/date-buckets.ts

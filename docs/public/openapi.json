@@ -4922,6 +4922,155 @@
         }
       }
     },
+    "/account/preferences": {
+      "get": {
+        "operationId": "account.preferences",
+        "summary": "Get user preferences",
+        "description": "Fetch the current user's preferences, such as spoiler protection.",
+        "tags": [
+          "Account"
+        ],
+        "responses": {
+          "200": {
+            "description": "The user's preferences",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "spoilers": {
+                      "type": "object",
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "Protect unwatched episodes of series the user has started watching"
+                        },
+                        "blurImages": {
+                          "type": "boolean",
+                          "description": "Blur episode images of protected episodes"
+                        },
+                        "hideOverviews": {
+                          "type": "boolean",
+                          "description": "Hide episode descriptions of protected episodes"
+                        },
+                        "hideTitles": {
+                          "type": "boolean",
+                          "description": "Hide episode titles of protected episodes"
+                        }
+                      },
+                      "required": [
+                        "enabled",
+                        "blurImages",
+                        "hideOverviews",
+                        "hideTitles"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Spoiler protection settings"
+                    }
+                  },
+                  "required": [
+                    "spoilers"
+                  ],
+                  "additionalProperties": false,
+                  "description": "The current user's preferences"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "account.updatePreferences",
+        "summary": "Update user preferences",
+        "description": "Update the current user's preferences. Only provided fields are changed; omitted fields keep their current values.",
+        "tags": [
+          "Account"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "spoilers": {
+                    "description": "Spoiler protection fields to change",
+                    "type": "object",
+                    "properties": {
+                      "enabled": {
+                        "type": "boolean",
+                        "description": "Protect unwatched episodes of series the user has started watching"
+                      },
+                      "blurImages": {
+                        "type": "boolean",
+                        "description": "Blur episode images of protected episodes"
+                      },
+                      "hideOverviews": {
+                        "type": "boolean",
+                        "description": "Hide episode descriptions of protected episodes"
+                      },
+                      "hideTitles": {
+                        "type": "boolean",
+                        "description": "Hide episode titles of protected episodes"
+                      }
+                    }
+                  }
+                },
+                "description": "Partial update to the current user's preferences"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The updated preferences",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "spoilers": {
+                      "type": "object",
+                      "properties": {
+                        "enabled": {
+                          "type": "boolean",
+                          "description": "Protect unwatched episodes of series the user has started watching"
+                        },
+                        "blurImages": {
+                          "type": "boolean",
+                          "description": "Blur episode images of protected episodes"
+                        },
+                        "hideOverviews": {
+                          "type": "boolean",
+                          "description": "Hide episode descriptions of protected episodes"
+                        },
+                        "hideTitles": {
+                          "type": "boolean",
+                          "description": "Hide episode titles of protected episodes"
+                        }
+                      },
+                      "required": [
+                        "enabled",
+                        "blurImages",
+                        "hideOverviews",
+                        "hideTitles"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Spoiler protection settings"
+                    }
+                  },
+                  "required": [
+                    "spoilers"
+                  ],
+                  "additionalProperties": false,
+                  "description": "The current user's preferences"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/account/integrations": {
       "get": {
         "operationId": "account.integrations.list",

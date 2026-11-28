@@ -14,6 +14,7 @@ import {
   serializeIntegration,
 } from "@sofa/core/integrations";
 import { getUserPlatformIdList, updateUserPlatforms } from "@sofa/core/platforms";
+import { getUserPreferences, updateUserPreferences } from "@sofa/core/preferences";
 
 import { os } from "../context";
 import { authed } from "../middleware";
@@ -82,6 +83,16 @@ export const updatePlatformsHandler = os.account.updatePlatforms
   .handler(async ({ input, context }) => {
     updateUserPlatforms(context.user.id, input.platformIds);
   });
+
+// ─── Preferences ──────────────────────────────────────────────
+
+export const preferences = os.account.preferences
+  .use(authed)
+  .handler(({ context }) => getUserPreferences(context.user.id));
+
+export const updatePreferences = os.account.updatePreferences
+  .use(authed)
+  .handler(({ input, context }) => updateUserPreferences(context.user.id, input));
 
 // ─── Integrations ─────────────────────────────────────────────
 
