@@ -110,6 +110,7 @@ Set `BETTER_AUTH_URL` to the real external URL of your instance. This especially
 | `BETTER_AUTH_URL`            | Yes      | Public base URL of the app                                                                      |
 | `DATA_DIR`                   | No       | Root data directory. Defaults to `/data` in the container                                       |
 | `IMAGE_CACHE_ENABLED`        | No       | Defaults to enabled. Set to `false` to use TMDB images directly instead of caching them locally |
+| `TMDB_LANGUAGE`              | No       | Language for TMDB metadata, e.g. `de-DE`. Defaults to `en-US`, with English fallback for missing translations |
 | `LOG_LEVEL`                  | No       | `error`, `warn`, `info`, or `debug`                                                             |
 | `OIDC_CLIENT_ID`             | No       | Enable OIDC when set with the matching secret and issuer                                        |
 | `OIDC_CLIENT_SECRET`         | No       | OIDC client secret                                                                              |

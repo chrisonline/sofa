@@ -2,7 +2,7 @@ import createClient, { type Middleware } from "openapi-fetch";
 
 import { createLogger } from "@sofa/logger";
 
-import { resolveTmdbBase } from "./config";
+import { DEFAULT_TMDB_LANGUAGE, getTmdbLanguage, resolveTmdbBase } from "./config";
 import type { operations, paths } from "./schema";
 
 const log = createLogger("tmdb");
@@ -168,9 +168,40 @@ const loggingMiddleware: Middleware = {
   },
 };
 
+// Every request asks TMDB for the configured language unless the call already
+// set one (e.g. an explicit English fallback fetch).
+const TMDB_LANGUAGE = getTmdbLanguage();
+const IS_ENGLISH = TMDB_LANGUAGE.startsWith("en");
+
+const languageMiddleware: Middleware = {
+  async onRequest({ request }) {
+    const url = new URL(request.url);
+    if (url.searchParams.has("language")) return request;
+    url.searchParams.set("language", TMDB_LANGUAGE);
+    return new Request(url.toString(), request);
+  },
+};
+
 const client = createClient<paths>({ baseUrl });
 if (baseUrlRewriteMiddleware) client.use(baseUrlRewriteMiddleware);
-client.use(timeoutMiddleware, authMiddleware, loggingMiddleware);
+client.use(languageMiddleware, timeoutMiddleware, authMiddleware, loggingMiddleware);
+
+// ─── English fallback ───────────────────────────────────────────────
+// TMDB falls back to the original title when a translation is missing, but
+// leaves overviews and biographies empty. Fill those gaps from English.
+
+interface TmdbTranslations {
+  translations?: {
+    iso_639_1?: string;
+    data?: { overview?: string; biography?: string };
+  }[];
+}
+
+const TRANSLATIONS_APPEND = IS_ENGLISH ? "" : ",translations";
+
+function englishTranslation(translations: TmdbTranslations | undefined) {
+  return translations?.translations?.find((t) => t.iso_639_1 === "en")?.data;
+}
 
 // ─── Search ─────────────────────────────────────────────────────────
 
@@ -204,22 +235,28 @@ export async function getMovieDetails(tmdbId: number) {
   const { data, error } = await client.GET("/3/movie/{movie_id}", {
     params: {
       path: { movie_id: tmdbId },
-      query: { append_to_response: "release_dates" },
+      query: { append_to_response: `release_dates${TRANSLATIONS_APPEND}` },
     },
   });
   if (error) throw new Error(`TMDB API error: movie/${tmdbId}`);
-  return data as TmdbMovieDetails;
+  const movie = data as TmdbMovieDetails & { translations?: TmdbTranslations };
+  if (!movie.overview) movie.overview = englishTranslation(movie.translations)?.overview ?? "";
+  delete movie.translations;
+  return movie as TmdbMovieDetails;
 }
 
 export async function getTvDetails(tmdbId: number) {
   const { data, error } = await client.GET("/3/tv/{series_id}", {
     params: {
       path: { series_id: tmdbId },
-      query: { append_to_response: "content_ratings,external_ids" },
+      query: { append_to_response: `content_ratings,external_ids${TRANSLATIONS_APPEND}` },
     },
   });
   if (error) throw new Error(`TMDB API error: tv/${tmdbId}`);
-  return data as TmdbTvDetails;
+  const show = data as TmdbTvDetails & { translations?: TmdbTranslations };
+  if (!show.overview) show.overview = englishTranslation(show.translations)?.overview ?? "";
+  delete show.translations;
+  return show as TmdbTvDetails;
 }
 
 export async function getTvExternalIds(tmdbId: number) {
@@ -230,14 +267,42 @@ export async function getTvExternalIds(tmdbId: number) {
   return data;
 }
 
-export async function getTvSeasonDetails(tmdbId: number, seasonNumber: number) {
+async function fetchTvSeason(tmdbId: number, seasonNumber: number, language?: string) {
   const { data, error } = await client.GET("/3/tv/{series_id}/season/{season_number}", {
     params: {
       path: { series_id: tmdbId, season_number: seasonNumber },
+      ...(language ? { query: { language } } : {}),
     },
   });
   if (error) throw new Error(`TMDB API error: tv/${tmdbId}/season/${seasonNumber}`);
   return data;
+}
+
+export async function getTvSeasonDetails(tmdbId: number, seasonNumber: number) {
+  const season = await fetchTvSeason(tmdbId, seasonNumber);
+  if (IS_ENGLISH) return season;
+
+  const episodes = season.episodes ?? [];
+  const missingText = !season.overview || episodes.some((ep) => !ep.overview || !ep.name);
+  if (!missingText) return season;
+
+  // One extra request per season, only when some localized text is missing.
+  try {
+    const english = await fetchTvSeason(tmdbId, seasonNumber, DEFAULT_TMDB_LANGUAGE);
+    if (!season.overview) season.overview = english.overview ?? season.overview;
+    const englishEpisodes = new Map(
+      (english.episodes ?? []).map((ep) => [ep.episode_number, ep] as const),
+    );
+    for (const ep of episodes) {
+      const fallback = englishEpisodes.get(ep.episode_number);
+      if (!fallback) continue;
+      if (!ep.overview) ep.overview = fallback.overview ?? ep.overview;
+      if (!ep.name) ep.name = fallback.name ?? ep.name;
+    }
+  } catch (err) {
+    log.debug(`English fallback failed for tv/${tmdbId}/season/${seasonNumber}:`, err);
+  }
+  return season;
 }
 
 // ─── Watch Providers ────────────────────────────────────────────────
@@ -394,15 +459,23 @@ export async function discover(type: "movie" | "tv", params: Record<string, stri
 // ─── Videos ─────────────────────────────────────────────────────────
 
 export async function getVideos(tmdbId: number, type: "movie" | "tv") {
+  // With a non-English language TMDB only returns videos in that language, so
+  // also ask for English (and language-less) videos as trailer candidates.
+  const query = IS_ENGLISH
+    ? {}
+    : ({ include_video_language: `${TMDB_LANGUAGE.slice(0, 2)},en,null` } as Record<
+        string,
+        unknown
+      >);
   if (type === "movie") {
     const { data, error } = await client.GET("/3/movie/{movie_id}/videos", {
-      params: { path: { movie_id: tmdbId } },
+      params: { path: { movie_id: tmdbId }, query },
     });
     if (error) throw new Error(`TMDB API error: movie/${tmdbId}/videos`);
     return data;
   }
   const { data, error } = await client.GET("/3/tv/{series_id}/videos", {
-    params: { path: { series_id: tmdbId } },
+    params: { path: { series_id: tmdbId }, query },
   });
   if (error) throw new Error(`TMDB API error: tv/${tmdbId}/videos`);
   return data;
@@ -441,10 +514,18 @@ export async function getTvAggregateCredits(tmdbId: number) {
 
 export async function getPersonDetails(tmdbId: number) {
   const { data, error } = await client.GET("/3/person/{person_id}", {
-    params: { path: { person_id: tmdbId } },
+    params: {
+      path: { person_id: tmdbId },
+      ...(IS_ENGLISH ? {} : { query: { append_to_response: "translations" } }),
+    },
   });
   if (error) throw new Error(`TMDB API error: person/${tmdbId}`);
-  return data as TmdbPersonDetails;
+  const person = data as TmdbPersonDetails & { translations?: TmdbTranslations };
+  if (!person.biography) {
+    person.biography = englishTranslation(person.translations)?.biography ?? "";
+  }
+  delete person.translations;
+  return person as TmdbPersonDetails;
 }
 
 export async function getPersonCombinedCredits(tmdbId: number) {

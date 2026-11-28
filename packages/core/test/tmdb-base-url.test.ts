@@ -1,6 +1,11 @@
 import { describe, expect, test } from "vitest";
 
-import { resolveTmdbBase, tmdbApiUrl } from "@sofa/tmdb/config";
+import {
+  getTmdbLanguage,
+  getTmdbLanguageCode,
+  resolveTmdbBase,
+  tmdbApiUrl,
+} from "@sofa/tmdb/config";
 
 describe("resolveTmdbBase", () => {
   test.each([
@@ -28,5 +33,23 @@ describe("tmdbApiUrl", () => {
     // An explicit undefined would fall back to process.env.TMDB_API_BASE_URL,
     // so use "" (treated as unset) to stay independent of the environment.
     expect(tmdbApiUrl("/configuration", input ?? "")).toBe(expected);
+  });
+});
+
+describe("getTmdbLanguage", () => {
+  test.each([
+    ["", "en-US"],
+    ["  ", "en-US"],
+    ["de-DE", "de-DE"],
+    [" de-AT ", "de-AT"],
+    ["fr", "fr"],
+    ["german", "en-US"],
+    ["de_DE", "en-US"],
+  ])("resolves %j", (input, expected) => {
+    expect(getTmdbLanguage(input)).toBe(expected);
+  });
+
+  test("language code drops the region", () => {
+    expect(getTmdbLanguageCode("de-DE")).toBe("de");
   });
 });

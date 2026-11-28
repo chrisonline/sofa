@@ -43,6 +43,7 @@ import {
   getTvSeasonDetails,
   getVideos,
 } from "@sofa/tmdb/client";
+import { getTmdbLanguageCode } from "@sofa/tmdb/config";
 import { tmdbImageUrl } from "@sofa/tmdb/image";
 
 import { refreshAvailability } from "./availability";
@@ -873,13 +874,21 @@ export async function getOrFetchTitle(
   };
 }
 
-export function pickBestTrailer(videos: TmdbVideo[]): string | null {
+export function pickBestTrailer(
+  videos: TmdbVideo[],
+  languageCode = getTmdbLanguageCode(),
+): string | null {
   let candidates = videos.filter((v) => v.site === "YouTube");
   if (candidates.length === 0) return null;
 
-  // Prefer English, fall back to any language
-  const english = candidates.filter((v) => v.iso_639_1 === "en");
-  if (english.length > 0) candidates = english;
+  // Prefer the configured TMDB language, then English, then any language
+  for (const lang of [languageCode, "en"]) {
+    const matching = candidates.filter((v) => v.iso_639_1 === lang);
+    if (matching.length > 0) {
+      candidates = matching;
+      break;
+    }
+  }
 
   const byDate = (a: TmdbVideo, b: TmdbVideo) =>
     (b.published_at ?? "").localeCompare(a.published_at ?? "");

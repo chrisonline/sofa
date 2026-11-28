@@ -73,6 +73,16 @@ describe("pickBestTrailer", () => {
     expect(pickBestTrailer(videos)).toBeNull();
   });
 
+  test("prefers the configured language, then English", () => {
+    const videos = [
+      makeVideo({ key: "french", iso_639_1: "fr", type: "Trailer" }),
+      makeVideo({ key: "english", iso_639_1: "en", type: "Trailer" }),
+      makeVideo({ key: "german", iso_639_1: "de", type: "Trailer" }),
+    ];
+    expect(pickBestTrailer(videos, "de")).toBe("german");
+    expect(pickBestTrailer(videos.slice(0, 2), "de")).toBe("english");
+  });
+
   test("prefers English over other languages", () => {
     const videos = [
       makeVideo({ key: "french", iso_639_1: "fr", type: "Trailer" }),
