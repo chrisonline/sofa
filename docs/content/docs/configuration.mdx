@@ -134,6 +134,14 @@ When OIDC is enabled, account linking is active by default. If a user logs in vi
 
 The setting applies to the whole instance. When TMDB has no translation for an overview or biography, Sofa falls back to the English text, and trailers in your language are preferred over English ones. Titles already in your library switch over the next time their metadata is refreshed. To switch them right away, use the refresh button on a movie or show, or run **Full metadata refresh** under **Settings → System health** to re-fetch the whole library.
 
+## Streaming Region
+
+| Variable       | Default | Description |
+| -------------- | ------- | ----------- |
+| `WATCH_REGION` | `US`    | Country whose streaming providers are shown on title pages and used by the Explore filters, as an ISO 3166-1 code (e.g. `AT`, `DE`, `GB`) |
+
+Streaming availability comes from TMDB (powered by JustWatch) and differs per country. After changing the region, existing titles switch over at the next availability refresh (every 6 hours), or right away when you refresh a title.
+
 ## TMDB Overrides
 
 | Variable              | Default                        | Description                |

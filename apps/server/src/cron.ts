@@ -1,6 +1,6 @@
 import { Cron } from "croner";
 
-import { refreshAvailability } from "@sofa/core/availability";
+import { getTitleIdsWithOtherRegionOffers, refreshAvailability } from "@sofa/core/availability";
 import { createBackup, ensureBackupDir, pruneBackups } from "@sofa/core/backup";
 import { refreshCredits, syncCastProfileThumbHashes } from "@sofa/core/credits";
 import {
@@ -170,7 +170,13 @@ async function refreshAvailabilityJob() {
   log.debug(`Checking availability for ${libraryIds.length} library titles`);
   const stale = new Date(Date.now() - DAY);
 
-  const staleIds = getTitleIdsCheckedBefore(libraryIds, "availabilityCheckedAt", stale);
+  // Also refresh titles whose offers come from another region (WATCH_REGION changed)
+  const staleIds = [
+    ...new Set([
+      ...getTitleIdsCheckedBefore(libraryIds, "availabilityCheckedAt", stale),
+      ...getTitleIdsWithOtherRegionOffers(libraryIds),
+    ]),
+  ];
 
   await runIsolated(
     staleIds,
