@@ -5,14 +5,17 @@ import {
   getSeasonsByTitleIds,
 } from "@sofa/db/queries/discovery";
 import {
+  getEpisodeWatchesGroupedBy,
   getEpisodeWatchTotals,
+  getFirstWatchDate,
   getLibraryTvTitles,
-  getMonthlyEpisodeWatches,
-  getMonthlyMovieWatches,
+  getMovieWatchesGroupedBy,
   getMovieWatchTotals,
   getRatingTotals,
+  getTopWatchedActors,
   getTopWatchedGenres,
   getTopWatchedSeries,
+  getWatchYears,
 } from "@sofa/db/queries/stats";
 
 import { type DisplayStatus, getDisplayStatus, type StoredStatus } from "./display-status";
@@ -137,21 +140,55 @@ export function getSeriesProgress(userId: string, today = localDateString()): Se
 
 // ─── Statistics ─────────────────────────────────────────────────────
 
-export interface MonthlyActivity {
-  /** Calendar month, "YYYY-MM". */
-  month: string;
+export const STATS_PERIODS = [
+  "all",
+  "last12months",
+  "thisYear",
+  "thisMonth",
+  "last30days",
+  "year",
+] as const;
+export type StatsPeriod = (typeof STATS_PERIODS)[number];
+export type ActivityGranularity = "day" | "month" | "year";
+
+const BUCKET_FORMATS: Record<ActivityGranularity, string> = {
+  day: "%Y-%m-%d",
+  month: "%Y-%m",
+  year: "%Y",
+};
+
+export interface ActivityBucket {
+  /** "YYYY-MM-DD", "YYYY-MM" or "YYYY", depending on the granularity. */
+  bucket: string;
+  movies: number;
+  episodes: number;
+  minutes: number;
+}
+
+export interface WeekdayActivity {
+  /** ISO weekday: 1 = Monday … 7 = Sunday. */
+  weekday: number;
   movies: number;
   episodes: number;
   minutes: number;
 }
 
 export interface UserStatistics {
+  period: StatsPeriod;
+  year: number | null;
+  /** Range covered, ISO dates; `from` is null for all time. `to` is exclusive. */
+  from: string | null;
+  to: string;
+  /** Years with any watches, newest first (for picking a year). */
+  availableYears: number[];
   movies: { watched: number; watches: number; minutes: number };
   episodes: { watched: number; watches: number; minutes: number };
   series: { started: number; completed: number };
   ratings: { count: number; average: number | null };
   totalMinutes: number;
-  monthly: MonthlyActivity[];
+  granularity: ActivityGranularity;
+  activity: ActivityBucket[];
+  weekdays: WeekdayActivity[];
   topGenres: { name: string; count: number }[];
   topSeries: {
     id: string;
@@ -161,63 +198,217 @@ export interface UserStatistics {
     episodes: number;
     minutes: number;
   }[];
+  topActors: {
+    id: string;
+    name: string;
+    profilePath: string | null;
+    profileThumbHash: string | null;
+    count: number;
+  }[];
 }
 
-function monthKey(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-}
+const pad = (n: number) => String(n).padStart(2, "0");
+const dayKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const monthKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}`;
 
 /** The last `count` calendar months (oldest first), ending with the month of `now`. */
 export function lastMonths(count: number, now = new Date()): string[] {
-  return Array.from({ length: count }, (_, i) => {
-    const d = new Date(now.getFullYear(), now.getMonth() - (count - 1 - i), 1);
-    return monthKey(d);
-  });
+  return Array.from({ length: count }, (_, i) =>
+    monthKey(new Date(now.getFullYear(), now.getMonth() - (count - 1 - i), 1)),
+  );
 }
 
-export function getUserStatistics(userId: string, now = new Date()): UserStatistics {
-  const movies = getMovieWatchTotals(userId);
-  const eps = getEpisodeWatchTotals(userId);
-  const ratings = getRatingTotals(userId);
+/** Bucket keys covering [from, to) at the given granularity, oldest first. */
+export function bucketKeys(granularity: ActivityGranularity, from: Date, to: Date): string[] {
+  const keys: string[] = [];
+  if (granularity === "day") {
+    for (
+      let d = new Date(from);
+      d < to;
+      d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)
+    ) {
+      keys.push(dayKey(d));
+    }
+  } else if (granularity === "month") {
+    for (
+      let d = new Date(from.getFullYear(), from.getMonth(), 1);
+      d < to;
+      d = new Date(d.getFullYear(), d.getMonth() + 1, 1)
+    ) {
+      keys.push(monthKey(d));
+    }
+  } else {
+    for (
+      let y = from.getFullYear();
+      y < to.getFullYear() || (y === to.getFullYear() && to > new Date(y, 0, 1));
+      y++
+    ) {
+      keys.push(String(y));
+    }
+  }
+  return keys;
+}
 
-  const months = lastMonths(12, now);
-  const since = new Date(now.getFullYear(), now.getMonth() - 11, 1);
-  const monthly = new Map<string, MonthlyActivity>(
-    months.map((month) => [month, { month, movies: 0, episodes: 0, minutes: 0 }]),
+export interface ResolvedPeriod {
+  from: Date | null;
+  to: Date;
+  granularity: ActivityGranularity;
+  /** Where the activity chart starts (for all time: the first watch). */
+  chartFrom: Date;
+}
+
+/** Turn a period selection into a date range and chart granularity (server local time). */
+export function resolvePeriod(
+  period: StatsPeriod,
+  year: number | null,
+  now: Date,
+  firstWatch: Date | null,
+): ResolvedPeriod {
+  const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  switch (period) {
+    case "last30days": {
+      const from = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29);
+      return { from, to: tomorrow, granularity: "day", chartFrom: from };
+    }
+    case "thisMonth": {
+      const from = new Date(now.getFullYear(), now.getMonth(), 1);
+      const to = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      return { from, to, granularity: "day", chartFrom: from };
+    }
+    case "thisYear": {
+      const from = new Date(now.getFullYear(), 0, 1);
+      return {
+        from,
+        to: new Date(now.getFullYear() + 1, 0, 1),
+        granularity: "month",
+        chartFrom: from,
+      };
+    }
+    case "year": {
+      const y = year ?? now.getFullYear();
+      const from = new Date(y, 0, 1);
+      return { from, to: new Date(y + 1, 0, 1), granularity: "month", chartFrom: from };
+    }
+    case "last12months": {
+      const from = new Date(now.getFullYear(), now.getMonth() - 11, 1);
+      return {
+        from,
+        to: new Date(now.getFullYear(), now.getMonth() + 1, 1),
+        granularity: "month",
+        chartFrom: from,
+      };
+    }
+    case "all": {
+      const to = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      // Up to two years of history reads best by month; longer histories by year
+      const twoYearsAgo = new Date(now.getFullYear(), now.getMonth() - 23, 1);
+      const first = firstWatch ?? new Date(now.getFullYear(), now.getMonth(), 1);
+      if (first >= twoYearsAgo) {
+        const chartFrom =
+          new Date(now.getFullYear(), now.getMonth() - 11, 1) < first
+            ? new Date(now.getFullYear(), now.getMonth() - 11, 1)
+            : new Date(first.getFullYear(), first.getMonth(), 1);
+        return { from: null, to, granularity: "month", chartFrom };
+      }
+      return {
+        from: null,
+        to,
+        granularity: "year",
+        chartFrom: new Date(first.getFullYear(), 0, 1),
+      };
+    }
+  }
+}
+
+/** SQLite %w (0 = Sunday) → ISO weekday (1 = Monday … 7 = Sunday). */
+const isoWeekday = (sqliteWeekday: string) => ((Number(sqliteWeekday) + 6) % 7) + 1;
+
+export function getUserStatistics(
+  userId: string,
+  options: { period?: StatsPeriod; year?: number | null; now?: Date } = {},
+): UserStatistics {
+  const now = options.now ?? new Date();
+  const period = options.period ?? "all";
+  const year = period === "year" ? (options.year ?? now.getFullYear()) : null;
+  const resolved = resolvePeriod(period, year, now, getFirstWatchDate(userId));
+  const range = { from: resolved.from, to: resolved.to };
+
+  const movies = getMovieWatchTotals(userId, range);
+  const eps = getEpisodeWatchTotals(userId, range);
+  const ratings = getRatingTotals(userId, range);
+
+  // Activity chart
+  const format = BUCKET_FORMATS[resolved.granularity];
+  const activity = new Map<string, ActivityBucket>(
+    bucketKeys(resolved.granularity, resolved.chartFrom, resolved.to).map((bucket) => [
+      bucket,
+      { bucket, movies: 0, episodes: 0, minutes: 0 },
+    ]),
   );
-  for (const row of getMonthlyMovieWatches(userId, since)) {
-    const bucket = monthly.get(row.month);
-    if (!bucket) continue;
-    bucket.movies += row.count;
-    bucket.minutes += row.minutes;
+  for (const row of getMovieWatchesGroupedBy(userId, range, format)) {
+    const b = activity.get(row.key);
+    if (b) {
+      b.movies += row.count;
+      b.minutes += row.minutes;
+    }
   }
-  for (const row of getMonthlyEpisodeWatches(userId, since)) {
-    const bucket = monthly.get(row.month);
-    if (!bucket) continue;
-    bucket.episodes += row.count;
-    bucket.minutes += row.minutes;
+  for (const row of getEpisodeWatchesGroupedBy(userId, range, format)) {
+    const b = activity.get(row.key);
+    if (b) {
+      b.episodes += row.count;
+      b.minutes += row.minutes;
+    }
   }
+
+  // Weekdays, Monday first
+  const weekdays: WeekdayActivity[] = Array.from({ length: 7 }, (_, i) => ({
+    weekday: i + 1,
+    movies: 0,
+    episodes: 0,
+    minutes: 0,
+  }));
+  for (const row of getMovieWatchesGroupedBy(userId, range, "%w")) {
+    const w = weekdays[isoWeekday(row.key) - 1]!;
+    w.movies += row.count;
+    w.minutes += row.minutes;
+  }
+  for (const row of getEpisodeWatchesGroupedBy(userId, range, "%w")) {
+    const w = weekdays[isoWeekday(row.key) - 1]!;
+    w.episodes += row.count;
+    w.minutes += row.minutes;
+  }
+
+  // Same rule as the progress page: a show is completed once every aired episode is
+  // watched and it has ended (the stored status usually stays "in_progress" for shows).
+  // Within a period, count shows whose last watched episode falls into it.
+  const completed = getSeriesProgress(userId, localDateString(now)).filter(
+    (s) =>
+      s.userStatus === "completed" &&
+      (!range.from || (s.lastWatchedAt != null && s.lastWatchedAt >= range.from)) &&
+      (s.lastWatchedAt == null || s.lastWatchedAt < range.to),
+  ).length;
 
   const movieMinutes = movies?.minutes ?? 0;
   const episodeMinutes = eps?.minutes ?? 0;
   return {
+    period,
+    year,
+    from: resolved.from ? dayKey(resolved.from) : null,
+    to: dayKey(resolved.to),
+    availableYears: getWatchYears(userId),
     movies: { watched: movies?.titles ?? 0, watches: movies?.watches ?? 0, minutes: movieMinutes },
     episodes: { watched: eps?.episodes ?? 0, watches: eps?.watches ?? 0, minutes: episodeMinutes },
-    // Same rule as the progress page: a show is completed once every aired episode is
-    // watched and it has ended. The stored status usually stays "in_progress" for shows.
-    series: {
-      started: eps?.series ?? 0,
-      completed: getSeriesProgress(userId, localDateString(now)).filter(
-        (s) => s.userStatus === "completed",
-      ).length,
-    },
+    series: { started: eps?.series ?? 0, completed },
     ratings: {
       count: ratings?.count ?? 0,
       average: ratings?.average == null ? null : Math.round(ratings.average * 10) / 10,
     },
     totalMinutes: movieMinutes + episodeMinutes,
-    monthly: [...monthly.values()],
-    topGenres: getTopWatchedGenres(userId, 8),
-    topSeries: getTopWatchedSeries(userId, 5),
+    granularity: resolved.granularity,
+    activity: [...activity.values()],
+    weekdays,
+    topGenres: getTopWatchedGenres(userId, range, 8),
+    topSeries: getTopWatchedSeries(userId, range, 5),
+    topActors: getTopWatchedActors(userId, range, 6),
   };
 }

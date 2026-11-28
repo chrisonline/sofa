@@ -11,6 +11,7 @@ import {
   BackupsListOutput,
   ContinueWatchingOutput,
   SeriesProgressOutput,
+  StatisticsInput,
   CreateImportJobInput,
   CreateIntegrationInput,
   DeleteWatchInput,
@@ -206,10 +207,11 @@ export const contract = {
           tags: ["Tracking"],
           summary: "Get watch statistics overview",
           description:
-            "Fetch the user's all-time watch statistics: totals, watch time, monthly activity for the last 12 months, top genres and most watched shows.",
+            "Fetch the user's watch statistics for a time frame: totals, watch time, activity over time and by weekday, top genres, most watched shows and actors.",
           successDescription: "Watch statistics",
         }),
       )
+      .input(StatisticsInput)
       .output(UserStatisticsOutput),
     stats: oc
       .meta(
