@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro";
-import { IconDeviceTv } from "@tabler/icons-react";
+import { IconChartBar, IconDeviceTv } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 
@@ -36,6 +36,17 @@ export function StatsSection() {
         episodeStats={episodeStats}
         libraryStats={libraryStats}
       />
+      {!isEmpty && (
+        <div className="-mt-3 flex justify-end">
+          <Link
+            to="/stats"
+            className="text-primary hover:text-primary/80 inline-flex items-center gap-1 text-xs font-medium"
+          >
+            <IconChartBar aria-hidden={true} className="size-3.5" />
+            <Trans>All statistics</Trans>
+          </Link>
+        </div>
+      )}
       {isEmpty && (
         <div className="border-border/50 flex flex-col items-center gap-4 rounded-xl border border-dashed py-16 text-center">
           <div className="bg-primary/10 rounded-full p-4">

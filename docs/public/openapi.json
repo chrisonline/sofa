@@ -2416,6 +2416,231 @@
         }
       }
     },
+    "/tracking/statistics": {
+      "get": {
+        "operationId": "tracking.statistics",
+        "summary": "Get watch statistics overview",
+        "description": "Fetch the user's all-time watch statistics: totals, watch time, monthly activity for the last 12 months, top genres and most watched shows.",
+        "tags": [
+          "Tracking"
+        ],
+        "responses": {
+          "200": {
+            "description": "Watch statistics",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "movies": {
+                      "type": "object",
+                      "properties": {
+                        "watched": {
+                          "type": "number",
+                          "description": "Distinct items watched"
+                        },
+                        "watches": {
+                          "type": "number",
+                          "description": "Watch records, including rewatches"
+                        },
+                        "minutes": {
+                          "type": "number",
+                          "description": "Total runtime of all watches in minutes"
+                        }
+                      },
+                      "required": [
+                        "watched",
+                        "watches",
+                        "minutes"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Movie watch totals"
+                    },
+                    "episodes": {
+                      "type": "object",
+                      "properties": {
+                        "watched": {
+                          "type": "number",
+                          "description": "Distinct items watched"
+                        },
+                        "watches": {
+                          "type": "number",
+                          "description": "Watch records, including rewatches"
+                        },
+                        "minutes": {
+                          "type": "number",
+                          "description": "Total runtime of all watches in minutes"
+                        }
+                      },
+                      "required": [
+                        "watched",
+                        "watches",
+                        "minutes"
+                      ],
+                      "additionalProperties": false,
+                      "description": "Episode watch totals"
+                    },
+                    "series": {
+                      "type": "object",
+                      "properties": {
+                        "started": {
+                          "type": "number",
+                          "description": "Shows with at least one watched episode"
+                        },
+                        "completed": {
+                          "type": "number",
+                          "description": "Shows marked completed"
+                        }
+                      },
+                      "required": [
+                        "started",
+                        "completed"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "ratings": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "number",
+                          "description": "Number of rated titles"
+                        },
+                        "average": {
+                          "description": "Average rating in stars (1-5)",
+                          "type": [
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "count",
+                        "average"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "totalMinutes": {
+                      "type": "number",
+                      "description": "Total watch time in minutes"
+                    },
+                    "monthly": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "month": {
+                            "type": "string",
+                            "description": "Calendar month (YYYY-MM)"
+                          },
+                          "movies": {
+                            "type": "number",
+                            "description": "Movie watches"
+                          },
+                          "episodes": {
+                            "type": "number",
+                            "description": "Episode watches"
+                          },
+                          "minutes": {
+                            "type": "number",
+                            "description": "Watch time in minutes"
+                          }
+                        },
+                        "required": [
+                          "month",
+                          "movies",
+                          "episodes",
+                          "minutes"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Activity for the last 12 months, oldest first"
+                    },
+                    "topGenres": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "count": {
+                            "type": "number",
+                            "description": "Watched titles"
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "count"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Most watched genres"
+                    },
+                    "topSeries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "posterPath": {
+                            "description": "Poster image URL",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "posterThumbHash": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "episodes": {
+                            "type": "number",
+                            "description": "Watched episodes"
+                          },
+                          "minutes": {
+                            "type": "number",
+                            "description": "Watch time in minutes"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "posterPath",
+                          "posterThumbHash",
+                          "episodes",
+                          "minutes"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": "Shows with the most watched episodes"
+                    }
+                  },
+                  "required": [
+                    "movies",
+                    "episodes",
+                    "series",
+                    "ratings",
+                    "totalMinutes",
+                    "monthly",
+                    "topGenres",
+                    "topSeries"
+                  ],
+                  "additionalProperties": false,
+                  "description": "The user's watch statistics"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/tracking/history": {
       "get": {
         "operationId": "tracking.history",
@@ -3326,6 +3551,222 @@
                   ],
                   "additionalProperties": false,
                   "description": "TV shows the user is currently watching with next episode info"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/library/progress": {
+      "get": {
+        "operationId": "library.progress",
+        "summary": "Get series progress",
+        "description": "Fetch watch progress for every TV show in the user's library: aired and watched episode counts, remaining runtime, the next episode to watch and the next one to air.",
+        "tags": [
+          "Library"
+        ],
+        "responses": {
+          "200": {
+            "description": "Progress of each show in the library",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "description": "Title ID"
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "Show title"
+                          },
+                          "posterPath": {
+                            "description": "Poster image URL",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "posterThumbHash": {
+                            "description": "ThumbHash placeholder for the poster",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "tmdbStatus": {
+                            "description": "TMDB production status",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "userStatus": {
+                            "type": "string",
+                            "enum": [
+                              "in_watchlist",
+                              "watching",
+                              "caught_up",
+                              "completed"
+                            ],
+                            "description": "The user's status for the show"
+                          },
+                          "airedEpisodes": {
+                            "type": "number",
+                            "description": "Episodes aired so far (specials excluded)"
+                          },
+                          "watchedEpisodes": {
+                            "type": "number",
+                            "description": "Aired episodes the user has watched"
+                          },
+                          "totalEpisodes": {
+                            "type": "number",
+                            "description": "All known episodes, including unaired ones"
+                          },
+                          "remainingMinutes": {
+                            "type": "number",
+                            "description": "Runtime of aired, unwatched episodes"
+                          },
+                          "nextEpisode": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "Episode ID"
+                                  },
+                                  "seasonNumber": {
+                                    "type": "number",
+                                    "description": "Season number"
+                                  },
+                                  "episodeNumber": {
+                                    "type": "number",
+                                    "description": "Episode number within the season"
+                                  },
+                                  "name": {
+                                    "description": "Episode title",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "airDate": {
+                                    "description": "Air date (ISO 8601)",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "seasonNumber",
+                                  "episodeNumber",
+                                  "name",
+                                  "airDate"
+                                ],
+                                "additionalProperties": false,
+                                "description": "A reference to one episode"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "First aired, unwatched episode"
+                          },
+                          "nextAiring": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "description": "Episode ID"
+                                  },
+                                  "seasonNumber": {
+                                    "type": "number",
+                                    "description": "Season number"
+                                  },
+                                  "episodeNumber": {
+                                    "type": "number",
+                                    "description": "Episode number within the season"
+                                  },
+                                  "name": {
+                                    "description": "Episode title",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "airDate": {
+                                    "description": "Air date (ISO 8601)",
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "seasonNumber",
+                                  "episodeNumber",
+                                  "name",
+                                  "airDate"
+                                ],
+                                "additionalProperties": false,
+                                "description": "A reference to one episode"
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ],
+                            "description": "Next episode that hasn't aired yet"
+                          },
+                          "lastWatchedAt": {
+                            "description": "When an episode was last watched (ISO 8601)",
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "addedAt": {
+                            "type": "string",
+                            "description": "When the show was added to the library (ISO 8601)"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "posterPath",
+                          "posterThumbHash",
+                          "tmdbStatus",
+                          "userStatus",
+                          "airedEpisodes",
+                          "watchedEpisodes",
+                          "totalEpisodes",
+                          "remainingMinutes",
+                          "nextEpisode",
+                          "nextAiring",
+                          "lastWatchedAt",
+                          "addedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "required": [
+                    "items"
+                  ],
+                  "additionalProperties": false,
+                  "description": "Watch progress of every TV show in the user's library"
                 }
               }
             }

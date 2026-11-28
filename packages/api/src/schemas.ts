@@ -617,6 +617,91 @@ export const LibraryStatsOutput = z
   })
   .meta({ description: "Aggregate library statistics" });
 
+const EpisodeRefSchema = z
+  .object({
+    id: z.string().describe("Episode ID"),
+    seasonNumber: z.number().describe("Season number"),
+    episodeNumber: z.number().describe("Episode number within the season"),
+    name: z.string().nullable().describe("Episode title"),
+    airDate: z.string().nullable().describe("Air date (ISO 8601)"),
+  })
+  .meta({ description: "A reference to one episode" });
+
+export const SeriesProgressOutput = z
+  .object({
+    items: z.array(
+      z.object({
+        id: z.string().describe("Title ID"),
+        title: z.string().describe("Show title"),
+        posterPath: z.string().nullable().describe("Poster image URL"),
+        posterThumbHash: z.string().nullable().describe("ThumbHash placeholder for the poster"),
+        tmdbStatus: z.string().nullable().describe("TMDB production status"),
+        userStatus: z
+          .enum(["in_watchlist", "watching", "caught_up", "completed"])
+          .describe("The user's status for the show"),
+        airedEpisodes: z.number().describe("Episodes aired so far (specials excluded)"),
+        watchedEpisodes: z.number().describe("Aired episodes the user has watched"),
+        totalEpisodes: z.number().describe("All known episodes, including unaired ones"),
+        remainingMinutes: z.number().describe("Runtime of aired, unwatched episodes"),
+        nextEpisode: EpisodeRefSchema.nullable().describe("First aired, unwatched episode"),
+        nextAiring: EpisodeRefSchema.nullable().describe("Next episode that hasn't aired yet"),
+        lastWatchedAt: z
+          .string()
+          .nullable()
+          .describe("When an episode was last watched (ISO 8601)"),
+        addedAt: z.string().describe("When the show was added to the library (ISO 8601)"),
+      }),
+    ),
+  })
+  .meta({ description: "Watch progress of every TV show in the user's library" });
+
+const watchTotalsSchema = z.object({
+  watched: z.number().describe("Distinct items watched"),
+  watches: z.number().describe("Watch records, including rewatches"),
+  minutes: z.number().describe("Total runtime of all watches in minutes"),
+});
+
+export const UserStatisticsOutput = z
+  .object({
+    movies: watchTotalsSchema.describe("Movie watch totals"),
+    episodes: watchTotalsSchema.describe("Episode watch totals"),
+    series: z.object({
+      started: z.number().describe("Shows with at least one watched episode"),
+      completed: z.number().describe("Shows marked completed"),
+    }),
+    ratings: z.object({
+      count: z.number().describe("Number of rated titles"),
+      average: z.number().nullable().describe("Average rating in stars (1-5)"),
+    }),
+    totalMinutes: z.number().describe("Total watch time in minutes"),
+    monthly: z
+      .array(
+        z.object({
+          month: z.string().describe("Calendar month (YYYY-MM)"),
+          movies: z.number().describe("Movie watches"),
+          episodes: z.number().describe("Episode watches"),
+          minutes: z.number().describe("Watch time in minutes"),
+        }),
+      )
+      .describe("Activity for the last 12 months, oldest first"),
+    topGenres: z
+      .array(z.object({ name: z.string(), count: z.number().describe("Watched titles") }))
+      .describe("Most watched genres"),
+    topSeries: z
+      .array(
+        z.object({
+          id: z.string(),
+          title: z.string(),
+          posterPath: z.string().nullable().describe("Poster image URL"),
+          posterThumbHash: z.string().nullable(),
+          episodes: z.number().describe("Watched episodes"),
+          minutes: z.number().describe("Watch time in minutes"),
+        }),
+      )
+      .describe("Shows with the most watched episodes"),
+  })
+  .meta({ description: "The user's watch statistics" });
+
 export const ContinueWatchingOutput = z
   .object({
     items: z.array(

@@ -30,6 +30,12 @@ msgstr "...그 외 {remainingErrors}개 더"
 msgid "\"{titleName}\" is already in your library"
 msgstr ""
 
+#. placeholder {0}: s.episodes
+#. placeholder {1}: formatWatchTime(s.minutes)
+#: apps/web/src/components/stats/top-series-list.tsx
+#~ msgid "{0, plural, one {# episode} other {# episodes}} · {1}"
+#~ msgstr ""
+
 #. placeholder {0}: systemHealth.data.imageCache.imageCount
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 msgid "{0, plural, one {# image} other {# images}}"
@@ -69,6 +75,12 @@ msgstr "{0, plural, other {# 타이틀}}"
 #~ msgid "{0} ep{1}"
 #~ msgstr ""
 
+#. placeholder {0}: activeMonth.episodes
+#. placeholder {1}: activeMonth.movies
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+#~ msgid "{0} episodes, {1} movies"
+#~ msgstr ""
+
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #~ msgid "{0} images"
 #~ msgstr "{0} images"
@@ -81,8 +93,19 @@ msgstr "{0, plural, other {# 타이틀}}"
 #~ msgid "{0} items have no external IDs and will be resolved by title search, which may be less accurate."
 #~ msgstr ""
 
+#. placeholder {0}: formatWatchTime(item.remainingMinutes)
+#: apps/web/src/components/progress/progress-row.tsx
+#~ msgid "{0} left"
+#~ msgstr ""
+
 #: apps/web/src/components/settings/imports-section.tsx
 #~ msgid "{0} movies, {1} episodes"
+#~ msgstr ""
+
+#. placeholder {0}: episodeCode(item.nextAiring)
+#. placeholder {1}: formatShortDate(item.nextAiring.airDate)
+#: apps/web/src/components/progress/progress-row.tsx
+#~ msgid "{0} on {1}"
 #~ msgstr ""
 
 #: apps/web/src/components/settings/imports-section.tsx
@@ -104,6 +127,18 @@ msgstr "{0, plural, other {# 타이틀}}"
 #: apps/web/src/components/dashboard/continue-watching-card.tsx
 #~ msgid "{0}/{1} episodes"
 #~ msgstr "{0}/{1} episodes"
+
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+msgid "{activeEpisodes, plural, one {# episode} other {# episodes}}, {activeMovies, plural, one {# movie} other {# movies}}"
+msgstr ""
+
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+#~ msgid "{activeEpisodes} episodes, {activeMovies} movies"
+#~ msgstr ""
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "{airingCode} on {airingDate}"
+msgstr ""
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "{backupCount, plural, one {# backup} other {# backups}}"
@@ -141,6 +176,14 @@ msgstr "{count, plural, other {# 에피}}"
 #~ msgid "{count} ep{suffix}"
 #~ msgstr "{count} ep{suffix}"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "{days, plural, one {about # day} other {about # days}}"
+msgstr ""
+
+#: apps/web/src/components/stats/top-series-list.tsx
+msgid "{episodes, plural, one {# episode} other {# episodes}} · {time}"
+msgstr ""
+
 #: apps/web/src/components/settings/system-health-section.tsx
 #~ msgid "{healthyCount} of {0} jobs healthy"
 #~ msgstr ""
@@ -148,6 +191,10 @@ msgstr "{count, plural, other {# 에피}}"
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "{healthyCount} of {activeJobCount} jobs healthy"
 msgstr "{activeJobCount}개 작업 중 {healthyCount}개 정상"
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "{hours} h"
+msgstr ""
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "{jobLabel} triggered"
@@ -173,8 +220,18 @@ msgstr "{label} URL 재생성됨"
 msgid "{movieCount} movies, {episodeCount} episodes"
 msgstr "영화 {movieCount}편, 에피소드 {episodeCount}편"
 
+#. placeholder {0}: formatWatchTime(data.movies.minutes)
+#: apps/web/src/routes/_app/stats.tsx
+#~ msgid "{movieWatches} watches · {0}"
+#~ msgstr ""
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "{movieWatches} watches · {movieTime}"
+msgstr ""
+
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
+#: apps/web/src/routes/_app/stats.tsx
 msgid "{ratingCount} ratings"
 msgstr "평점 {ratingCount}개"
 
@@ -182,9 +239,17 @@ msgstr "평점 {ratingCount}개"
 msgid "{selectedCount} selected"
 msgstr "{selectedCount}개 선택됨"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "{seriesStarted} started"
+msgstr ""
+
 #: apps/native/src/components/ui/star-rating.tsx
 msgid "{star, plural, one {# star} other {# stars}}"
 msgstr "{star, plural, other {# 별}}"
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "{timeLeft} left"
+msgstr ""
 
 #: apps/web/src/components/library/library-toolbar.tsx
 msgid "{totalResults, plural, one {# result} other {# results}}"
@@ -193,6 +258,14 @@ msgstr "{totalResults, plural, other {# 결과}}"
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "{unresolvedCount} items have no external IDs and will be resolved by title search, which may be less accurate."
 msgstr "{unresolvedCount}개 항목에 외부 ID가 없어 제목 검색으로 처리되며, 정확도가 낮을 수 있습니다."
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "{watched} of {aired, plural, one {# episode} other {# episodes}}"
+msgstr ""
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "{watched} of {aired} episodes watched"
+msgstr ""
 
 #: apps/web/src/components/title-card.tsx
 msgid "{watched}/{total, plural, one {# episode} other {# episodes}}"
@@ -287,6 +360,10 @@ msgstr "80년대"
 msgid "90s"
 msgstr "90년대"
 
+#: apps/web/src/routes/_app/stats.tsx
+#~ msgid "about {days} days"
+#~ msgstr ""
+
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #: apps/web/src/routes/_app/settings.tsx
 msgid "Account"
@@ -318,6 +395,10 @@ msgstr "<0>Generic Destination</0>을 추가하고 위의 URL을 붙여넣으세
 #: apps/web/src/components/settings/integration-configs.tsx
 msgid "Add a new webhook and paste the URL above"
 msgstr "새 웹훅을 추가하고 위의 URL을 붙여넣으세요"
+
+#: apps/web/src/routes/_app/progress.tsx
+msgid "Add a series to your library to track your progress here."
+msgstr ""
 
 #: apps/web/src/routes/setup.tsx
 msgid "Add it to your environment"
@@ -384,6 +465,7 @@ msgstr "나이 {age}"
 #: apps/web/src/components/library/library-filters.tsx
 #: apps/web/src/components/people/filmography-grid.tsx
 #: apps/web/src/routes/_app/history.tsx
+#: apps/web/src/routes/_app/progress.tsx
 #: apps/web/src/routes/_app/upcoming.tsx
 msgid "All"
 msgstr "전체"
@@ -398,6 +480,10 @@ msgstr "모든 장르"
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "All providers"
 msgstr "모든 제공업체"
+
+#: apps/web/src/components/dashboard/stats-section.tsx
+msgid "All statistics"
+msgstr ""
 
 #: apps/web/src/components/settings/registration-section.tsx
 msgid "Allow new users to create accounts"
@@ -510,6 +596,10 @@ msgstr "이용 가능 여부"
 #~ msgid "Available to stream"
 #~ msgstr "Available to stream"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Average rating"
+msgstr ""
+
 #: apps/native/src/app/(auth)/register.tsx
 msgid "Back to Login"
 msgstr "로그인으로 돌아가기"
@@ -611,8 +701,10 @@ msgstr "따라잡기"
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/dashboard/upcoming-item.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/progress/progress-row.tsx
 #: apps/web/src/components/title-card.tsx
 #: apps/web/src/components/titles/status-button.tsx
+#: apps/web/src/routes/_app/progress.tsx
 msgid "Caught Up"
 msgstr "시청 완료"
 
@@ -745,8 +837,10 @@ msgstr "명령 팔레트"
 #: apps/web/src/components/dashboard/stats-display.tsx
 #: apps/web/src/components/dashboard/upcoming-item.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/progress/progress-row.tsx
 #: apps/web/src/components/title-card.tsx
 #: apps/web/src/components/titles/status-button.tsx
+#: apps/web/src/routes/_app/progress.tsx
 msgid "Completed"
 msgstr "완료됨"
 
@@ -1217,7 +1311,9 @@ msgstr "에피소드 시청 완료"
 
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
 #: apps/web/src/components/titles/title-seasons.tsx
+#: apps/web/src/routes/_app/stats.tsx
 msgid "Episodes"
 msgstr "에피소드"
 
@@ -1260,6 +1356,10 @@ msgstr "오류 ({errorCount})"
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Every {n}h"
 msgstr "매 {n}시간"
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Everything you've watched, all time."
+msgstr ""
 
 #: apps/web/src/routes/_app/history.tsx
 msgid "Everything you've watched, newest first."
@@ -1643,6 +1743,10 @@ msgstr ""
 msgid "Home"
 msgstr "홈"
 
+#: apps/web/src/routes/_app/progress.tsx
+msgid "How far you are in every series in your library."
+msgstr ""
+
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Image cache"
@@ -1838,6 +1942,10 @@ msgstr "최근 {value}개"
 msgid "last <0/>"
 msgstr "마지막 <0/>"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Last 12 months"
+msgstr ""
+
 #: apps/web/src/components/settings/integration-card.tsx
 #~ msgid "Last event {0}"
 #~ msgstr ""
@@ -1876,6 +1984,7 @@ msgstr "마지막 실행 성공"
 
 #: apps/native/src/components/library/sort-menu.tsx
 #: apps/web/src/components/library/library-toolbar.tsx
+#: apps/web/src/routes/_app/progress.tsx
 msgid "Last watched"
 msgstr ""
 
@@ -2088,6 +2197,10 @@ msgstr "최소 8자…"
 msgid "Monday"
 msgstr "월요일"
 
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+msgid "Month"
+msgstr ""
+
 #: apps/web/src/components/ui/breadcrumb.tsx
 msgid "More"
 msgstr "더 보기"
@@ -2112,6 +2225,10 @@ msgstr "추가 설정"
 msgid "Most popular"
 msgstr "인기 순"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Most watched series"
+msgstr ""
+
 #: apps/web/src/components/command-palette.tsx
 msgid "movie"
 msgstr "영화"
@@ -2135,7 +2252,9 @@ msgstr "영화"
 #: apps/web/src/components/people/filmography-grid.tsx
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
 #: apps/web/src/routes/_app/history.tsx
+#: apps/web/src/routes/_app/stats.tsx
 #: apps/web/src/routes/_app/upcoming.tsx
 msgid "Movies"
 msgstr "영화"
@@ -2249,6 +2368,15 @@ msgstr "다음 실행"
 msgid "Next Week"
 msgstr ""
 
+#. placeholder {0}: episodeCode(item.nextEpisode)
+#: apps/web/src/components/progress/progress-row.tsx
+#~ msgid "Next: {0}"
+#~ msgstr ""
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "Next: {nextCode}"
+msgstr ""
+
 #: apps/native/src/components/dashboard/continue-watching-card.tsx
 msgid "Next: S{seasonNum} E{epNum}"
 msgstr "다음: S{seasonNum} E{epNum}"
@@ -2278,6 +2406,10 @@ msgstr "\"{debouncedQuery}\"에 대한 결과가 없습니다"
 #: apps/web/src/components/command-palette.tsx
 msgid "No results found."
 msgstr "결과를 찾을 수 없습니다."
+
+#: apps/web/src/routes/_app/progress.tsx
+msgid "No series with this status."
+msgstr ""
 
 #: apps/native/src/components/explore/filterable-title-row.tsx
 #: apps/web/src/components/explore/filterable-title-row.tsx
@@ -2586,6 +2718,12 @@ msgstr "프로필 사진이 삭제되었습니다"
 #: apps/web/src/components/settings/account-section.tsx
 msgid "Profile picture updated"
 msgstr "프로필 사진이 업데이트되었습니다"
+
+#: apps/web/src/components/nav-bar.tsx
+#: apps/web/src/routes/_app/progress.tsx
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Progress"
+msgstr ""
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "Provider"
@@ -3114,6 +3252,10 @@ msgstr "경험을 맞춤화하려면 스트리밍 서비스를 선택하세요"
 msgid "Self-hosted movie & TV tracker"
 msgstr "자체 호스팅 영화 & TV 트래커"
 
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Series completed"
+msgstr ""
+
 #: apps/web/src/routes/_app/settings.tsx
 msgid "Server"
 msgstr "서버"
@@ -3299,6 +3441,7 @@ msgstr "Sonarr 목록 URL"
 #: apps/native/src/components/library/sort-menu.tsx
 #: apps/web/src/components/explore/discover-section.tsx
 #: apps/web/src/components/library/library-toolbar.tsx
+#: apps/web/src/routes/_app/progress.tsx
 msgid "Sort"
 msgstr "정렬"
 
@@ -3330,6 +3473,12 @@ msgstr "시작 시간"
 #: apps/web/src/components/settings/import-dialog-parts.tsx
 msgid "Starting import..."
 msgstr "가져오기 시작 중..."
+
+#: apps/web/src/components/nav-bar.tsx
+#: apps/web/src/routes/_app/progress.tsx
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Statistics"
+msgstr ""
 
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
@@ -3523,6 +3672,7 @@ msgid "Times use the server's time zone ({timeZone})"
 msgstr ""
 
 #: apps/web/src/components/command-palette.tsx
+#: apps/web/src/routes/_app/progress.tsx
 msgid "Title"
 msgstr "제목"
 
@@ -3603,6 +3753,10 @@ msgstr ""
 
 #: packages/i18n/src/errors.ts
 msgid "Too many attempts. Wait a moment and try again."
+msgstr ""
+
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Top genres"
 msgstr ""
 
 #: apps/web/src/components/landing-page.tsx
@@ -3872,6 +4026,28 @@ msgstr ""
 #~ msgid "Watch on {name}"
 #~ msgstr ""
 
+#: apps/web/src/components/stats/top-series-list.tsx
+msgid "Watch some episodes to see your top series."
+msgstr ""
+
+#: apps/web/src/components/stats/genre-bars.tsx
+msgid "Watch something to see your favorite genres."
+msgstr ""
+
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+#: apps/web/src/routes/_app/stats.tsx
+msgid "Watch time"
+msgstr ""
+
+#. placeholder {0}: formatRelativeTime(item.lastWatchedAt)
+#: apps/web/src/components/progress/progress-row.tsx
+#~ msgid "watched {0}"
+#~ msgstr ""
+
+#: apps/web/src/components/progress/progress-row.tsx
+msgid "watched {lastWatched}"
+msgstr ""
+
 #: apps/native/src/components/titles/season-accordion.tsx
 #: apps/native/src/lib/title-actions.ts
 #: apps/web/src/components/titles/use-title-actions.ts
@@ -3890,14 +4066,20 @@ msgstr "S{seasonNum} E{epNum} 시청 완료"
 msgid "Watched S{sNum} E{eNum}"
 msgstr "S{sNum} E{eNum} 시청 완료"
 
+#: apps/web/src/components/stats/monthly-activity-chart.tsx
+msgid "Watches per month"
+msgstr ""
+
 #: apps/native/src/app/(tabs)/(home)/upcoming.tsx
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/dashboard/upcoming-item.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/progress/progress-row.tsx
 #: apps/web/src/components/title-card.tsx
 #: apps/web/src/components/titles/status-button.tsx
+#: apps/web/src/routes/_app/progress.tsx
 #: apps/web/src/routes/_app/upcoming.tsx
 msgid "Watching"
 msgstr "시청 중"
@@ -3907,8 +4089,10 @@ msgstr "시청 중"
 #: apps/native/src/components/library/filter-sheet.tsx
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/progress/progress-row.tsx
 #: apps/web/src/components/settings/imports-section.tsx
 #: apps/web/src/components/titles/status-button.tsx
+#: apps/web/src/routes/_app/progress.tsx
 #: apps/web/src/routes/_app/upcoming.tsx
 msgid "Watchlist"
 msgstr "관심 목록"

@@ -6,6 +6,7 @@ import {
   IconHome,
   IconLogout,
   IconSearch,
+  IconProgress,
   IconSettings,
 } from "@tabler/icons-react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
@@ -123,9 +124,11 @@ export function NavBar({
   const navLinks = [
     { href: "/dashboard", label: t`Home` },
     { href: "/library", label: t`Library` },
+    { href: "/progress", label: t`Progress` },
     { href: "/explore", label: t`Explore` },
     { href: "/upcoming", label: t`Upcoming` },
     { href: "/history", label: t`History` },
+    { href: "/stats", label: t`Statistics` },
   ] as const;
 
   const initial = userName?.charAt(0).toUpperCase() ?? "?";
@@ -290,7 +293,7 @@ export function MobileTabBar() {
     { href: "/library", label: t`Library`, icon: IconBooks },
     { href: "/explore", label: t`Explore`, icon: IconCompass },
     { href: "/upcoming", label: t`Upcoming`, icon: IconCalendarEvent },
-    { href: "/settings", label: t`Settings`, icon: IconSettings },
+    { href: "/progress", label: t`Progress`, icon: IconProgress },
   ] as const;
 
   const activeIndex = mobileTabs.findIndex((tab) => isLinkActive(pathname, tab.href));

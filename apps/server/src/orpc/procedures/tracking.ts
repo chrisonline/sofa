@@ -4,6 +4,7 @@ import { AppErrorCode } from "@sofa/api/errors";
 import type { WatchScopeType } from "@sofa/api/schemas";
 import { getWatchCount, getWatchHistory } from "@sofa/core/discovery";
 import { getOrFetchTitleByTmdbId } from "@sofa/core/metadata";
+import { getUserStatistics } from "@sofa/core/stats";
 import {
   getDisplayStatusesByTitleIds,
   deleteWatch as deleteWatchRecord,
@@ -166,4 +167,12 @@ export const logWatch = os.tracking.logWatch.use(authed).handler(({ input, conte
       data: { code },
     });
   }
+});
+
+export const statistics = os.tracking.statistics.use(authed).handler(({ context }) => {
+  const result = getUserStatistics(context.user.id);
+  for (const series of result.topSeries) {
+    series.posterPath = tmdbImageUrl(series.posterPath, "posters");
+  }
+  return result;
 });
