@@ -1,4 +1,4 @@
-import { and, eq, inArray, ne } from "drizzle-orm";
+import { and, count, eq, inArray, ne } from "drizzle-orm";
 
 import { db } from "../client";
 import { platformTmdbIds, platforms, titleAvailability } from "../schema";
@@ -54,7 +54,17 @@ export function ensurePlatformForTmdbProvider(
       .get();
 
     if (existing) {
-      tx.update(platforms).set({ logoPath }).where(eq(platforms.id, existing.platformId)).run();
+      // A platform that groups several TMDB providers (e.g. Netflix, Netflix Kids and
+      // Netflix with Ads) keeps its curated logo; taking the logo of whichever provider
+      // was fetched last would make it flip between titles.
+      const providerCount = tx
+        .select({ n: count() })
+        .from(platformTmdbIds)
+        .where(eq(platformTmdbIds.platformId, existing.platformId))
+        .get();
+      if ((providerCount?.n ?? 0) <= 1) {
+        tx.update(platforms).set({ logoPath }).where(eq(platforms.id, existing.platformId)).run();
+      }
       return existing.platformId;
     }
 
