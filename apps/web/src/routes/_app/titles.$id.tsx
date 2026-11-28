@@ -4,6 +4,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { TitleActions } from "@/components/titles/title-actions";
 import { TitleAvailability } from "@/components/titles/title-availability";
 import { TitleCast } from "@/components/titles/title-cast";
+import { TitleDetails } from "@/components/titles/title-details";
 import { TitleHero } from "@/components/titles/title-hero";
 import { TitleKeyboardShortcuts } from "@/components/titles/title-keyboard-shortcuts";
 import { TitleProvider } from "@/components/titles/title-provider";
@@ -69,6 +70,8 @@ function TitleDetailPage() {
         </TitleHero>
 
         {title.type === "tv" && seasons.length > 0 && <TitleSeasons />}
+
+        <TitleDetails title={title} />
 
         <TitleCast cast={cast} titleType={title.type} />
 

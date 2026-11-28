@@ -551,6 +551,10 @@ msgstr "Copias de seguridad"
 msgid "backups."
 msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Box office"
+msgstr ""
+
 #: apps/web/src/components/titles/title-availability.tsx
 #~ msgid "Buy"
 #~ msgstr ""
@@ -592,6 +596,10 @@ msgstr "Cancelar"
 #: apps/web/src/components/settings/account-section.tsx
 msgid "Cancel editing"
 msgstr "Cancelar edición"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Canceled"
+msgstr ""
 
 #: apps/native/src/app/title/[id].tsx
 #: apps/web/src/components/titles/cast-carousel.tsx
@@ -1026,6 +1034,10 @@ msgstr "¿Eliminar copia de seguridad?"
 msgid "Deleted {0, plural, one {# file} other {# files}}, freed {freed}"
 msgstr "{0, plural, one {# archivo eliminado} other {# archivos eliminados}}, liberado {freed}"
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Details"
+msgstr ""
+
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Device code expired. Please try again."
 msgstr "El código del dispositivo ha expirado. Por favor, inténtalo de nuevo."
@@ -1152,6 +1164,10 @@ msgstr "Activa el tipo de notificación <0>Playback Stop</0>"
 #: apps/web/src/components/settings/integration-configs.tsx
 msgid "Enable the <0>Playback</0> event category"
 msgstr "Activa la categoría de evento <0>Playback</0>"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Ended"
+msgstr ""
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "English"
@@ -1738,6 +1754,10 @@ msgstr "Importando desde {source}"
 #: apps/web/src/components/dashboard/stats-display.tsx
 msgid "In Library"
 msgstr "En la biblioteca"
+
+#: apps/web/src/lib/title-status.ts
+msgid "In production"
+msgstr ""
 
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
@@ -2425,6 +2445,10 @@ msgstr "o"
 #~ msgid "OR"
 #~ msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Original language"
+msgstr ""
+
 #: apps/native/src/app/+not-found.tsx
 msgid "Page Not Found"
 msgstr "Página no encontrada"
@@ -2500,6 +2524,14 @@ msgstr "Persona"
 msgid "Person not found"
 msgstr "Persona no encontrada"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Pilot"
+msgstr ""
+
+#: apps/web/src/lib/title-status.ts
+msgid "Planned"
+msgstr ""
+
 #: apps/web/src/components/titles/trailer-dialog.tsx
 msgid "Play trailer"
 msgstr "Reproducir tráiler"
@@ -2542,6 +2574,10 @@ msgstr "Popularidad"
 msgid "Portuguese"
 msgstr "Portugués"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Post-production"
+msgstr ""
+
 #: apps/web/src/components/landing-page.tsx
 msgid "Powered by <0><1/><2>Sofa</2></0>"
 msgstr ""
@@ -2576,6 +2612,10 @@ msgstr "Principal"
 #: apps/web/src/components/people/person-hero.tsx
 msgid "Producer"
 msgstr "Productor"
+
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Production budget"
+msgstr ""
 
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #: apps/web/src/components/settings/account-section.tsx
@@ -2810,6 +2850,10 @@ msgstr "Registro abierto"
 msgid "Release Date"
 msgstr "Fecha de estreno"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Released"
+msgstr ""
+
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
 msgid "Remove"
@@ -2951,10 +2995,18 @@ msgstr "Reintentar"
 msgid "Return home"
 msgstr "Volver al inicio"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Returning series"
+msgstr ""
+
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Review what was found and choose what to import."
 msgstr "Revisa lo encontrado y elige qué importar."
+
+#: apps/web/src/lib/title-status.ts
+msgid "Rumored"
+msgstr ""
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Run now"
@@ -3334,6 +3386,7 @@ msgstr "Iniciando importación..."
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/titles/title-details.tsx
 msgid "Status"
 msgstr "Estado"
 

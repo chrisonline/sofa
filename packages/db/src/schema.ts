@@ -113,6 +113,8 @@ export const titles = sqliteTable(
     imdbId: text("imdbId"),
     originalLanguage: text("originalLanguage"),
     runtimeMinutes: int("runtimeMinutes"),
+    budget: int("budget"),
+    revenue: int("revenue"),
     colorPalette: text("colorPalette"),
     trailerVideoKey: text("trailerVideoKey"),
     // When each enrichment was last fetched from TMDB, even if TMDB returned nothing.

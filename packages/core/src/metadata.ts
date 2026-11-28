@@ -209,6 +209,8 @@ async function fetchTitleByTmdbId(tmdbId: number, type: "movie" | "tv") {
           imdbId: movie.imdb_id ?? null,
           originalLanguage: movie.original_language ?? null,
           runtimeMinutes: movie.runtime ?? null,
+          budget: movie.budget || null,
+          revenue: movie.revenue || null,
           lastFetchedAt: new Date(),
         });
         upsertGenresTransaction(existing.id, movie.genres ?? []);
@@ -263,6 +265,8 @@ async function fetchTitleByTmdbId(tmdbId: number, type: "movie" | "tv") {
       imdbId: movie.imdb_id ?? null,
       originalLanguage: movie.original_language ?? null,
       runtimeMinutes: movie.runtime ?? null,
+      budget: movie.budget || null,
+      revenue: movie.revenue || null,
       lastFetchedAt: now,
     });
     if (!row) return undefined;
@@ -324,6 +328,8 @@ export async function refreshTitle(titleId: string) {
       imdbId: movie.imdb_id ?? null,
       originalLanguage: movie.original_language ?? null,
       runtimeMinutes: movie.runtime ?? null,
+      budget: movie.budget || null,
+      revenue: movie.revenue || null,
       lastFetchedAt: now,
     });
     upsertGenresTransaction(titleId, movie.genres ?? []);
@@ -796,6 +802,8 @@ export async function getOrFetchTitle(
         imdbId: movie.imdb_id ?? null,
         originalLanguage: movie.original_language ?? null,
         runtimeMinutes: movie.runtime ?? null,
+        budget: movie.budget || null,
+        revenue: movie.revenue || null,
         lastFetchedAt: new Date(),
       });
       upsertGenresTransaction(id, movie.genres ?? []);
@@ -860,6 +868,8 @@ export async function getOrFetchTitle(
     tvdbId: title.tvdbId,
     originalLanguage: title.originalLanguage,
     runtimeMinutes: title.runtimeMinutes,
+    budget: title.budget,
+    revenue: title.revenue,
     colorPalette: palette,
     trailerVideoKey: title.trailerVideoKey,
     genres: titleGenreRows.map((r) => r.name),

@@ -218,6 +218,20 @@
               "null"
             ]
           },
+          "budget": {
+            "description": "Production budget in US dollars (movies only)",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "revenue": {
+            "description": "Worldwide box office revenue in US dollars (movies only)",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "colorPalette": {
             "anyOf": [
               {
@@ -313,6 +327,8 @@
           "tvdbId",
           "originalLanguage",
           "runtimeMinutes",
+          "budget",
+          "revenue",
           "colorPalette",
           "trailerVideoKey",
           "genres"

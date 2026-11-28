@@ -551,6 +551,10 @@ msgstr "النسخ الاحتياطية"
 msgid "backups."
 msgstr "نسخ احتياطية."
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Box office"
+msgstr ""
+
 #: apps/web/src/components/titles/title-availability.tsx
 #~ msgid "Buy"
 #~ msgstr ""
@@ -592,6 +596,10 @@ msgstr "إلغاء"
 #: apps/web/src/components/settings/account-section.tsx
 msgid "Cancel editing"
 msgstr "إلغاء التعديل"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Canceled"
+msgstr ""
 
 #: apps/native/src/app/title/[id].tsx
 #: apps/web/src/components/titles/cast-carousel.tsx
@@ -1026,6 +1034,10 @@ msgstr "حذف النسخة الاحتياطية؟"
 msgid "Deleted {0, plural, one {# file} other {# files}}, freed {freed}"
 msgstr "تم حذف {0, plural, zero {# ملفات} one {# ملف} two {# ملفين} few {# ملفات} many {# ملف} other {# ملف}}، تم تحرير {freed}"
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Details"
+msgstr ""
+
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Device code expired. Please try again."
 msgstr "انتهت صلاحية رمز الجهاز. يرجى المحاولة مرة أخرى."
@@ -1152,6 +1164,10 @@ msgstr "فعّل نوع الإشعار <0>Playback Stop</0>"
 #: apps/web/src/components/settings/integration-configs.tsx
 msgid "Enable the <0>Playback</0> event category"
 msgstr "فعّل فئة الحدث <0>Playback</0>"
+
+#: apps/web/src/lib/title-status.ts
+msgid "Ended"
+msgstr ""
 
 #: apps/web/src/components/explore/discover-section.tsx
 msgid "English"
@@ -1738,6 +1754,10 @@ msgstr "جارٍ الاستيراد من {source}"
 #: apps/web/src/components/dashboard/stats-display.tsx
 msgid "In Library"
 msgstr "في المكتبة"
+
+#: apps/web/src/lib/title-status.ts
+msgid "In production"
+msgstr ""
 
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
@@ -2425,6 +2445,10 @@ msgstr "أو"
 #~ msgid "OR"
 #~ msgstr ""
 
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Original language"
+msgstr ""
+
 #: apps/native/src/app/+not-found.tsx
 msgid "Page Not Found"
 msgstr "الصفحة غير موجودة"
@@ -2500,6 +2524,14 @@ msgstr "شخص"
 msgid "Person not found"
 msgstr "الشخص غير موجود"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Pilot"
+msgstr ""
+
+#: apps/web/src/lib/title-status.ts
+msgid "Planned"
+msgstr ""
+
 #: apps/web/src/components/titles/trailer-dialog.tsx
 msgid "Play trailer"
 msgstr "تشغيل الإعلان"
@@ -2542,6 +2574,10 @@ msgstr "الشعبية"
 msgid "Portuguese"
 msgstr "البرتغالية"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Post-production"
+msgstr ""
+
 #: apps/web/src/components/landing-page.tsx
 msgid "Powered by <0><1/><2>Sofa</2></0>"
 msgstr ""
@@ -2576,6 +2612,10 @@ msgstr "أساسي"
 #: apps/web/src/components/people/person-hero.tsx
 msgid "Producer"
 msgstr "منتج"
+
+#: apps/web/src/components/titles/title-details.tsx
+msgid "Production budget"
+msgstr ""
 
 #: apps/native/src/app/(tabs)/(settings)/index.tsx
 #: apps/web/src/components/settings/account-section.tsx
@@ -2810,6 +2850,10 @@ msgstr "تم فتح التسجيل"
 msgid "Release Date"
 msgstr "تاريخ الإصدار"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Released"
+msgstr ""
+
 #: apps/native/src/components/titles/status-action-button.tsx
 #: apps/web/src/components/titles/status-button.tsx
 msgid "Remove"
@@ -2951,10 +2995,18 @@ msgstr "إعادة المحاولة"
 msgid "Return home"
 msgstr "العودة إلى الرئيسية"
 
+#: apps/web/src/lib/title-status.ts
+msgid "Returning series"
+msgstr ""
+
 #: apps/web/src/components/settings/account-section.tsx
 #: apps/web/src/components/settings/imports-section.tsx
 msgid "Review what was found and choose what to import."
 msgstr "راجع ما تم العثور عليه واختر ما تريد استيراده."
+
+#: apps/web/src/lib/title-status.ts
+msgid "Rumored"
+msgstr ""
 
 #: apps/web/src/components/settings/system-health-section.tsx
 msgid "Run now"
@@ -3334,6 +3386,7 @@ msgstr "جارٍ بدء الاستيراد..."
 #: apps/native/src/app/(tabs)/(library)/index.tsx
 #: apps/native/src/components/library/filter-sheet.tsx
 #: apps/web/src/components/library/library-filters.tsx
+#: apps/web/src/components/titles/title-details.tsx
 msgid "Status"
 msgstr "الحالة"
 
