@@ -92,7 +92,11 @@ describe("getUserStatistics", () => {
     insertMovieWatch(USER, "m-1", new Date(2026, 4, 2)); // rewatch
     insertRating(USER, "m-1", 4);
 
-    const { episodeIds } = insertTvShow("tv-1", 11, 1, 3, { title: "Show" });
+    const { episodeIds } = insertTvShow("tv-1", 11, 1, 3, {
+      title: "Show",
+      status: "Ended",
+      airDates: ["2025-01-01", "2025-01-08", "2025-01-15"],
+    });
     testDb.update(episodes).set({ runtimeMinutes: 45 }).run();
     insertStatus(USER, "tv-1", "completed");
     for (const id of episodeIds) insertEpisodeWatch(USER, id, new Date(2026, 5, 10));
@@ -115,6 +119,25 @@ describe("getUserStatistics", () => {
     const june = stats.monthly.at(-1);
     expect(june).toEqual({ month: "2026-06", movies: 1, episodes: 3, minutes: 255 });
     expect(stats.monthly.at(-2)).toMatchObject({ month: "2026-05", movies: 1, episodes: 0 });
+  });
+
+  test("a fully watched, ended show counts as completed even if stored as in progress", () => {
+    const { episodeIds } = insertTvShow("tv-ended", 20, 1, 2, {
+      status: "Ended",
+      airDates: ["2020-01-01", "2020-01-08"],
+    });
+    insertStatus(USER, "tv-ended", "in_progress");
+    for (const id of episodeIds) insertEpisodeWatch(USER, id);
+
+    const { episodeIds: running } = insertTvShow("tv-running", 21, 1, 2, {
+      status: "Returning Series",
+      airDates: ["2020-01-01", "2020-01-08"],
+    });
+    insertStatus(USER, "tv-running", "in_progress");
+    for (const id of running) insertEpisodeWatch(USER, id);
+
+    // The running show is caught up, not completed
+    expect(getUserStatistics(USER).series).toEqual({ started: 2, completed: 1 });
   });
 
   test("an empty account has zero totals and 12 empty months", () => {

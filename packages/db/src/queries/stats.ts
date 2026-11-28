@@ -63,17 +63,6 @@ export function getEpisodeWatchTotals(userId: string) {
     .get();
 }
 
-export function getCompletedSeriesCount(userId: string): number {
-  return (
-    db
-      .select({ n: count() })
-      .from(userTitleStatus)
-      .innerJoin(titles, and(eq(userTitleStatus.titleId, titles.id), eq(titles.type, "tv")))
-      .where(and(eq(userTitleStatus.userId, userId), eq(userTitleStatus.status, "completed")))
-      .get()?.n ?? 0
-  );
-}
-
 export function getRatingTotals(userId: string) {
   return db
     .select({
