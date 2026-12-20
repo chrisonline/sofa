@@ -185,7 +185,7 @@ describe("discover.popular", () => {
 
     const result = await call(implementedRouter.discover.popular, { type: "tv", page: 2 }, ctx);
 
-    expect(tmdb.getPopular).toHaveBeenCalledWith("tv", 2);
+    expect(tmdb.getPopular).toHaveBeenCalledWith("tv", 2, "US");
     expect(result.items).toHaveLength(1);
     expect(result.items[0]).toMatchObject({ tmdbId: 1399, type: "tv", title: "Game of Thrones" });
     expect(result.items[0]?.id).toBeTruthy();
