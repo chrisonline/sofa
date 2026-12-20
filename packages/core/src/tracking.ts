@@ -390,13 +390,20 @@ export interface WatchHistoryEntry {
  */
 export function listWatchHistory(
   userId: string,
-  input: { limit: number; cursor?: string; type?: "movie" | "tv"; source?: WatchSource },
+  input: {
+    limit: number;
+    cursor?: string;
+    type?: "movie" | "tv";
+    source?: WatchSource;
+    since?: Date;
+  },
 ): { items: WatchHistoryEntry[]; nextCursor: string | null } {
-  const { limit, type, source } = input;
+  const { limit, type, source, since } = input;
   const key = input.cursor ? decodeWatchHistoryCursor(input.cursor) : null;
   const opts = {
     limit: limit + 1,
     source,
+    since,
     before: key ? { watchedAt: new Date(key.t), id: key.i } : undefined,
   };
 

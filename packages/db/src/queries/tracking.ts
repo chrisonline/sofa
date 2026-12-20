@@ -1,4 +1,4 @@
-import { and, desc, eq, inArray, lt, or, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, lt, or, sql } from "drizzle-orm";
 
 import { localDateString } from "@sofa/config";
 
@@ -387,12 +387,15 @@ type WatchSource = "manual" | "import" | "plex" | "jellyfin" | "emby";
 export interface WatchHistoryQueryOptions {
   limit: number;
   source?: WatchSource;
+  /** Only watches at or after this time */
+  since?: Date;
   before?: { watchedAt: Date; id: string };
 }
 
 export function getMovieWatchHistory(userId: string, opts: WatchHistoryQueryOptions) {
   const conditions = [eq(userMovieWatches.userId, userId)];
   if (opts.source) conditions.push(eq(userMovieWatches.source, opts.source));
+  if (opts.since) conditions.push(gte(userMovieWatches.watchedAt, opts.since));
   if (opts.before) {
     conditions.push(
       or(
@@ -426,6 +429,7 @@ export function getMovieWatchHistory(userId: string, opts: WatchHistoryQueryOpti
 export function getEpisodeWatchHistory(userId: string, opts: WatchHistoryQueryOptions) {
   const conditions = [eq(userEpisodeWatches.userId, userId)];
   if (opts.source) conditions.push(eq(userEpisodeWatches.source, opts.source));
+  if (opts.since) conditions.push(gte(userEpisodeWatches.watchedAt, opts.since));
   if (opts.before) {
     conditions.push(
       or(

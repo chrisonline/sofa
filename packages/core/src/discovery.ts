@@ -29,23 +29,25 @@ import { getDisplayStatusesByTitleIds } from "./tracking";
 
 export type TimePeriod = "today" | "this_week" | "this_month" | "this_year";
 
-export function periodStartTimestamp(period: TimePeriod, now: Date = new Date()): number {
-  let start: Date;
+/** Start of the current calendar day, week (Monday), month or year in server local time. */
+export function periodStart(period: TimePeriod, now: Date = new Date()): Date {
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const day = now.getDate();
   switch (period) {
-    case "today": // 24 hourly buckets, oldest = the hour 23 hours ago
-      start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours() - 23);
-      break;
-    case "this_week": // 7 daily buckets incl. today
-      start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
-      break;
-    case "this_month": // 30 daily buckets incl. today
-      start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 29);
-      break;
-    case "this_year": // 12 monthly buckets incl. this month
-      start = new Date(now.getFullYear(), now.getMonth() - 11, 1);
-      break;
+    case "today":
+      return new Date(year, month, day);
+    case "this_week":
+      return new Date(year, month, day - ((now.getDay() + 6) % 7));
+    case "this_month":
+      return new Date(year, month, 1);
+    case "this_year":
+      return new Date(year, 0, 1);
   }
-  return Math.floor(start.getTime() / 1000);
+}
+
+export function periodStartTimestamp(period: TimePeriod, now: Date = new Date()): number {
+  return Math.floor(periodStart(period, now).getTime() / 1000);
 }
 
 export function getWatchCount(
@@ -77,45 +79,33 @@ export function getWatchHistory(
   table: "movies" | "episodes",
   period: TimePeriod,
 ): HistoryBucket[] {
-  const startTs = periodStartTimestamp(period);
   const now = new Date();
+  const start = periodStart(period, now);
+  const startTs = Math.floor(start.getTime() / 1000);
 
+  // Buckets run from the start of the period up to now, not into the future
   let fmt: string;
   let buckets: string[];
 
   switch (period) {
     case "today":
       fmt = "%H";
-      buckets = Array.from({ length: 24 }, (_, i) => {
-        const d = new Date(now);
-        d.setHours(now.getHours() - 23 + i);
-        return d.getHours().toString().padStart(2, "0");
-      });
+      buckets = Array.from({ length: now.getHours() + 1 }, (_, i) => i.toString().padStart(2, "0"));
       break;
-    case "this_week": {
+    case "this_week":
+    case "this_month":
       fmt = "%Y-%m-%d";
-      buckets = Array.from({ length: 7 }, (_, i) => {
-        const d = new Date(now);
-        d.setDate(now.getDate() - 6 + i);
-        return toLocalDateBucket(d);
-      });
+      buckets = [];
+      for (let d = start; d <= now; d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1)) {
+        buckets.push(toLocalDateBucket(d));
+      }
       break;
-    }
-    case "this_month": {
-      fmt = "%Y-%m-%d";
-      buckets = Array.from({ length: 30 }, (_, i) => {
-        const d = new Date(now);
-        d.setDate(now.getDate() - 29 + i);
-        return toLocalDateBucket(d);
-      });
-      break;
-    }
     case "this_year":
       fmt = "%Y-%m";
-      buckets = Array.from({ length: 12 }, (_, i) => {
-        const d = new Date(now.getFullYear(), now.getMonth() - 11 + i, 1);
-        return `${d.getFullYear()}-${(d.getMonth() + 1).toString().padStart(2, "0")}`;
-      });
+      buckets = Array.from(
+        { length: now.getMonth() + 1 },
+        (_, i) => `${now.getFullYear()}-${(i + 1).toString().padStart(2, "0")}`,
+      );
       break;
   }
 

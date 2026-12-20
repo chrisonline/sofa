@@ -3175,6 +3175,14 @@ msgstr "Minder weergeven"
 msgid "Show more"
 msgstr "Meer weergeven"
 
+#: apps/web/src/components/dashboard/stats-display.tsx
+msgid "Show watched episodes"
+msgstr ""
+
+#: apps/web/src/components/dashboard/stats-display.tsx
+msgid "Show watched movies"
+msgstr ""
+
 #: apps/web/src/components/ui/sidebar.tsx
 msgid "Sidebar"
 msgstr "Zijbalk"
@@ -3432,6 +3440,7 @@ msgstr "deze maand"
 
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 msgid "This Month"
 msgstr "Deze maand"
 
@@ -3456,6 +3465,7 @@ msgstr "deze week"
 
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 #: packages/i18n/src/date-buckets.ts
 msgid "This Week"
 msgstr "Deze week"
@@ -3503,6 +3513,7 @@ msgstr "dit jaar"
 
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 msgid "This Year"
 msgstr "Dit jaar"
 
@@ -3572,6 +3583,7 @@ msgstr "vandaag"
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/native/src/lib/widgets.ts
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 #: packages/i18n/src/date-buckets.ts
 msgid "Today"
 msgstr "Vandaag"

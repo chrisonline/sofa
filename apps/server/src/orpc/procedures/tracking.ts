@@ -2,7 +2,7 @@ import { ORPCError } from "@orpc/server";
 
 import { AppErrorCode } from "@sofa/api/errors";
 import type { WatchScopeType } from "@sofa/api/schemas";
-import { getWatchCount, getWatchHistory } from "@sofa/core/discovery";
+import { getWatchCount, getWatchHistory, periodStart } from "@sofa/core/discovery";
 import { getOrFetchTitleByTmdbId } from "@sofa/core/metadata";
 import {
   getDisplayStatusesByTitleIds,
@@ -130,7 +130,11 @@ export const stats = os.tracking.stats.use(authed).handler(({ input, context }) 
 });
 
 export const history = os.tracking.history.use(authed).handler(({ input, context }) => {
-  const result = listWatchHistory(context.user.id, input);
+  const { period, ...filters } = input;
+  const result = listWatchHistory(context.user.id, {
+    ...filters,
+    since: period ? periodStart(period) : undefined,
+  });
   return {
     items: result.items.map((item) => ({
       watchId: item.watchId,

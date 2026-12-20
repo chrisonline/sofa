@@ -20,8 +20,13 @@ const historySearchSchema = z.object({
     .enum(["all", "manual", "import", "plex", "jellyfin", "emby"])
     .optional()
     .catch(undefined),
+  period: z
+    .enum(["all", "today", "this_week", "this_month", "this_year"])
+    .optional()
+    .catch(undefined),
 });
 
+type PeriodFilter = "today" | "this_week" | "this_month" | "this_year";
 type SourceFilter = "manual" | "import" | "plex" | "jellyfin" | "emby";
 
 export const Route = createFileRoute("/_app/history")({
@@ -72,6 +77,7 @@ function HistoryPage() {
 
   const typeFilter = search.type ?? "all";
   const sourceFilter = search.source ?? "all";
+  const periodFilter = search.period ?? "all";
 
   const { data, isPending, fetchNextPage, hasNextPage, isFetchingNextPage, isFetchNextPageError } =
     useInfiniteQuery(
@@ -83,6 +89,7 @@ function HistoryPage() {
           cursor: pageParam,
           ...(typeFilter !== "all" ? { type: typeFilter } : {}),
           ...(sourceFilter !== "all" ? { source: sourceFilter } : {}),
+          ...(periodFilter !== "all" ? { period: periodFilter } : {}),
         }),
         initialPageParam: undefined as string | undefined,
         getNextPageParam: (lastPage) => lastPage.nextCursor ?? undefined,
@@ -116,6 +123,16 @@ function HistoryPage() {
     });
   }
 
+  function setPeriodFilter(value: string) {
+    void navigate({
+      search: (prev) => ({
+        ...prev,
+        period: value === "all" ? undefined : (value as PeriodFilter),
+      }),
+      replace: true,
+    });
+  }
+
   const header = (
     <div>
       <h1 className="font-display text-2xl tracking-tight">{t`History`}</h1>
@@ -127,6 +144,18 @@ function HistoryPage() {
 
   const filterToggles = (
     <div className="flex flex-wrap gap-3">
+      <ToggleGroup
+        value={[periodFilter]}
+        onValueChange={(values) => setPeriodFilter(values.find((v) => v !== periodFilter) ?? "all")}
+        variant="outline"
+        size="sm"
+      >
+        <ToggleGroupItem value="all">{t`All`}</ToggleGroupItem>
+        <ToggleGroupItem value="today">{t`Today`}</ToggleGroupItem>
+        <ToggleGroupItem value="this_week">{t`This Week`}</ToggleGroupItem>
+        <ToggleGroupItem value="this_month">{t`This Month`}</ToggleGroupItem>
+        <ToggleGroupItem value="this_year">{t`This Year`}</ToggleGroupItem>
+      </ToggleGroup>
       <ToggleGroup
         value={[typeFilter]}
         onValueChange={(values) => setTypeFilter(values.find((v) => v !== typeFilter) ?? "all")}

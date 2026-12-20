@@ -2360,7 +2360,7 @@
                 "this_month",
                 "this_year"
               ],
-              "description": "Time range for the histogram"
+              "description": "Current calendar day, week (from Monday), month or year, up to now"
             },
             "allowEmptyValue": true,
             "allowReserved": true,
@@ -2474,6 +2474,22 @@
                 "plex",
                 "jellyfin",
                 "emby"
+              ]
+            },
+            "allowEmptyValue": true,
+            "allowReserved": true
+          },
+          {
+            "in": "query",
+            "name": "period",
+            "schema": {
+              "description": "Only watches from the current calendar day, week (from Monday), month or year",
+              "type": "string",
+              "enum": [
+                "today",
+                "this_week",
+                "this_month",
+                "this_year"
               ]
             },
             "allowEmptyValue": true,

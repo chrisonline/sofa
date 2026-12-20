@@ -125,12 +125,14 @@ export const DiscoverInput = z
 
 // ─── Watch history input ──────────────────────────────────────
 
+const timePeriod = z.enum(["today", "this_week", "this_month", "this_year"]);
+
 export const WatchHistoryInput = z
   .object({
     type: z.enum(["movie", "episode"]).describe("What to count: movie watches or episode watches"),
-    period: z
-      .enum(["today", "this_week", "this_month", "this_year"])
-      .describe("Time range for the histogram"),
+    period: timePeriod.describe(
+      "Current calendar day, week (from Monday), month or year, up to now",
+    ),
   })
   .meta({ description: "Filters for watch history chart data" });
 
@@ -144,6 +146,9 @@ export const WatchHistoryListInput = z
     cursor: z.string().optional().describe("Opaque cursor from a previous response's nextCursor"),
     type: z.enum(["movie", "tv"]).optional().describe("Only movies or only TV episodes"),
     source: watchSource.optional().describe("Only watches logged by this source"),
+    period: timePeriod
+      .optional()
+      .describe("Only watches from the current calendar day, week (from Monday), month or year"),
   })
   .meta({ description: "Filters and pagination for watch history" });
 
