@@ -3453,6 +3453,14 @@ msgstr "折りたたむ"
 msgid "Show more"
 msgstr "もっと見る"
 
+#: apps/web/src/components/dashboard/stats-display.tsx
+msgid "Show watched episodes"
+msgstr ""
+
+#: apps/web/src/components/dashboard/stats-display.tsx
+msgid "Show watched movies"
+msgstr ""
+
 #: apps/web/src/components/ui/sidebar.tsx
 msgid "Sidebar"
 msgstr "サイドバー"
@@ -3726,6 +3734,7 @@ msgstr ""
 
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 msgid "This Month"
 msgstr "今月"
 
@@ -3750,6 +3759,7 @@ msgstr "今週"
 
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 #: packages/i18n/src/date-buckets.ts
 msgid "This Week"
 msgstr "今週"
@@ -3801,6 +3811,7 @@ msgstr ""
 
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 msgid "This Year"
 msgstr "今年"
 
@@ -3875,6 +3886,7 @@ msgstr "今日"
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/native/src/lib/widgets.ts
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 #: packages/i18n/src/date-buckets.ts
 msgid "Today"
 msgstr "今日"

@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { IconBooks, IconCheck, IconDeviceTvOld, IconMovie } from "@tabler/icons-react";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 
 import {
@@ -50,6 +51,8 @@ interface StatCardProps {
   label: React.ReactNode;
   loading?: boolean;
   sparklineData?: HistoryBucket[];
+  /** Opens the watches behind the number */
+  history?: { type: "movie" | "tv"; period: TimePeriod; label: string };
 }
 
 function StatCard({
@@ -60,18 +63,28 @@ function StatCard({
   index,
   label,
   sparklineData,
+  history,
 }: StatCardProps) {
   return (
     <div
-      className="animate-stagger-item border-border/30 bg-card/50 relative overflow-hidden rounded-xl border p-4"
+      className={`animate-stagger-item border-border/30 bg-card/50 relative overflow-hidden rounded-xl border p-4 ${history ? "hover:border-border focus-within:border-border transition-colors" : ""}`}
       style={{ "--stagger-index": index } as React.CSSProperties}
     >
       {sparklineData && <Sparkline data={sparklineData} color={color} />}
-      <div className="relative z-10 flex items-center gap-2">
-        <div className={`flex h-6 w-6 items-center justify-center rounded-md ${bgColor}`}>
+      {/* Covers the card; only the period select in the label sits above it */}
+      {history && (
+        <Link
+          to="/history"
+          search={{ type: history.type, period: history.period }}
+          aria-label={history.label}
+          className="focus-visible:ring-ring absolute inset-0 z-20 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-inset"
+        />
+      )}
+      <div className="flex items-center gap-2">
+        <div className={`relative flex h-6 w-6 items-center justify-center rounded-md ${bgColor}`}>
           <Icon aria-hidden={true} className={`size-[13px] ${color}`} />
         </div>
-        <span className="text-muted-foreground text-[10px] font-medium tracking-wider uppercase">
+        <span className="text-muted-foreground relative text-[10px] font-medium tracking-wider uppercase">
           {label}
         </span>
       </div>
@@ -103,7 +116,7 @@ function PeriodSelect({
       onValueChange={(v) => v && onPeriodChange(v as TimePeriod)}
       modal={false}
     >
-      <SelectTrigger className={`${inlineTriggerClass} text-foreground/80 uppercase`}>
+      <SelectTrigger className={`${inlineTriggerClass} text-foreground/80 relative z-30 uppercase`}>
         <SelectValue>
           {(value: TimePeriod | null) => (value ? periodLabels[value] : null)}
         </SelectValue>
@@ -194,6 +207,7 @@ export function StatsDisplay({ movieStats, episodeStats, libraryStats }: StatsDi
         value={movieCount}
         index={0}
         sparklineData={movieHistory}
+        history={{ type: "movie", period: moviePeriod, label: t`Show watched movies` }}
         label={
           <PeriodSelector type="movies" period={moviePeriod} onPeriodChange={setMoviePeriod} />
         }
@@ -205,6 +219,7 @@ export function StatsDisplay({ movieStats, episodeStats, libraryStats }: StatsDi
         value={episodeCount}
         index={1}
         sparklineData={episodeHistory}
+        history={{ type: "tv", period: episodePeriod, label: t`Show watched episodes` }}
         label={
           <PeriodSelector
             type="episodes"

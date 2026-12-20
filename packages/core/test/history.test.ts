@@ -47,6 +47,20 @@ function ids(items: { watchId: string }[]) {
 }
 
 describe("listWatchHistory", () => {
+  test("since keeps only watches at or after that time, across pages", () => {
+    movieWatch("w1", "user-1", "m1", 1000);
+    movieWatch("w2", "user-1", "m2", 2000);
+    episodeWatch("w3", "user-1", "tv-1-s1e1", 1999);
+    episodeWatch("w4", "user-1", "tv-1-s1e2", 3000);
+
+    const since = new Date(2000 * 1000);
+    const first = listWatchHistory("user-1", { limit: 1, since });
+    expect(ids(first.items)).toEqual(["w4"]);
+    const second = listWatchHistory("user-1", { limit: 1, since, cursor: first.nextCursor! });
+    expect(ids(second.items)).toEqual(["w2"]);
+    expect(second.nextCursor).toBeNull();
+  });
+
   test("merges movies and episodes newest-first with episode details", () => {
     movieWatch("w1", "user-1", "m1", 1000);
     episodeWatch("w2", "user-1", "tv-1-s1e1", 3000);

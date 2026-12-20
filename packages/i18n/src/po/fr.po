@@ -3453,6 +3453,14 @@ msgstr "Afficher moins"
 msgid "Show more"
 msgstr "Afficher plus"
 
+#: apps/web/src/components/dashboard/stats-display.tsx
+msgid "Show watched episodes"
+msgstr ""
+
+#: apps/web/src/components/dashboard/stats-display.tsx
+msgid "Show watched movies"
+msgstr ""
+
 #: apps/web/src/components/ui/sidebar.tsx
 msgid "Sidebar"
 msgstr "Barre latérale"
@@ -3726,6 +3734,7 @@ msgstr ""
 
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 msgid "This Month"
 msgstr "Ce mois-ci"
 
@@ -3750,6 +3759,7 @@ msgstr "cette semaine"
 
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 #: packages/i18n/src/date-buckets.ts
 msgid "This Week"
 msgstr "Cette semaine"
@@ -3801,6 +3811,7 @@ msgstr ""
 
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 msgid "This Year"
 msgstr "Cette année"
 
@@ -3875,6 +3886,7 @@ msgstr "aujourd'hui"
 #: apps/native/src/components/dashboard/stats-card.tsx
 #: apps/native/src/lib/widgets.ts
 #: apps/web/src/components/dashboard/stats-display.tsx
+#: apps/web/src/routes/_app/history.tsx
 #: packages/i18n/src/date-buckets.ts
 msgid "Today"
 msgstr "Aujourd'hui"

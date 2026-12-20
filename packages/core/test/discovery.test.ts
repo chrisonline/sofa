@@ -23,6 +23,7 @@ import {
   getUserStats,
   getWatchCount,
   getWatchHistory,
+  periodStart,
   periodStartTimestamp,
 } from "../src/discovery";
 
@@ -104,30 +105,50 @@ describe("getWatchHistory", () => {
   test("returns all-zero buckets when no watches", () => {
     insertUser();
     const history = getWatchHistory("user-1", "movies", "this_month");
-    expect(history).toHaveLength(30);
+    expect(history).toHaveLength(1);
     expect(history.every((b) => b.count === 0)).toBe(true);
-  });
-
-  test("returns correct bucket count for today period", () => {
-    insertUser();
-    const history = getWatchHistory("user-1", "episodes", "today");
-    expect(history).toHaveLength(24);
-  });
-
-  test("returns correct bucket count for this_year period", () => {
-    insertUser();
-    const history = getWatchHistory("user-1", "movies", "this_year");
-    expect(history).toHaveLength(12);
   });
 });
 
-describe("getWatchHistory year buckets", () => {
-  test("yields 12 distinct consecutive months on Oct 31", () => {
-    vi.setSystemTime(new Date(2026, 9, 31, 12));
+describe("calendar periods", () => {
+  // Wednesday
+  const now = new Date(2026, 6, 15, 12, 30);
+
+  test("start at the beginning of the current day, week, month and year", () => {
+    expect(periodStart("today", now)).toEqual(new Date(2026, 6, 15));
+    expect(periodStart("this_week", now)).toEqual(new Date(2026, 6, 13));
+    expect(periodStart("this_month", now)).toEqual(new Date(2026, 6, 1));
+    expect(periodStart("this_year", now)).toEqual(new Date(2026, 0, 1));
+  });
+
+  test("the week starts on Monday, also on a Sunday and across months", () => {
+    expect(periodStart("this_week", new Date(2026, 6, 19, 23))).toEqual(new Date(2026, 6, 13));
+    expect(periodStart("this_week", new Date(2026, 6, 13))).toEqual(new Date(2026, 6, 13));
+    expect(periodStart("this_week", new Date(2026, 7, 1, 12))).toEqual(new Date(2026, 6, 27));
+  });
+
+  test("this month leaves out last month's movies", () => {
+    vi.setSystemTime(now);
     insertUser();
-    expect(getWatchHistory("user-1", "movies", "this_year").map((b) => b.bucket)).toEqual([
-      "2025-11",
-      "2025-12",
+    insertTitle({ id: "june", tmdbId: 1 });
+    insertTitle({ id: "july", tmdbId: 2 });
+    insertMovieWatch("user-1", "june", new Date(2026, 5, 30, 20));
+    insertMovieWatch("user-1", "july", new Date(2026, 6, 1, 20));
+
+    expect(getWatchCount("user-1", "movies", "this_month")).toBe(1);
+  });
+
+  test("buckets run from the start of the period up to now", () => {
+    vi.setSystemTime(now);
+    insertUser();
+    const buckets = (period: "today" | "this_week" | "this_month" | "this_year") =>
+      getWatchHistory("user-1", "movies", period).map((b) => b.bucket);
+
+    expect(buckets("today")).toHaveLength(13);
+    expect(buckets("this_week")).toEqual(["2026-07-13", "2026-07-14", "2026-07-15"]);
+    expect(buckets("this_month")).toHaveLength(15);
+    expect(buckets("this_month")[0]).toBe("2026-07-01");
+    expect(buckets("this_year")).toEqual([
       "2026-01",
       "2026-02",
       "2026-03",
@@ -135,28 +156,6 @@ describe("getWatchHistory year buckets", () => {
       "2026-05",
       "2026-06",
       "2026-07",
-      "2026-08",
-      "2026-09",
-      "2026-10",
-    ]);
-  });
-
-  test("yields 12 distinct consecutive months on Mar 30", () => {
-    vi.setSystemTime(new Date(2027, 2, 30, 12));
-    insertUser();
-    expect(getWatchHistory("user-1", "movies", "this_year").map((b) => b.bucket)).toEqual([
-      "2026-04",
-      "2026-05",
-      "2026-06",
-      "2026-07",
-      "2026-08",
-      "2026-09",
-      "2026-10",
-      "2026-11",
-      "2026-12",
-      "2027-01",
-      "2027-02",
-      "2027-03",
     ]);
   });
 });
