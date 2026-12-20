@@ -4387,4 +4387,3 @@ msgstr "Il tuo nome"
 #: apps/web/src/components/auth-form.tsx
 msgid "Your name…"
 msgstr "Il tuo nome…"
-

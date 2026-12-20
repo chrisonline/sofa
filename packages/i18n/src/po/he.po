@@ -4387,4 +4387,3 @@ msgstr "שמך"
 #: apps/web/src/components/auth-form.tsx
 msgid "Your name…"
 msgstr "השם שלך…"
-
